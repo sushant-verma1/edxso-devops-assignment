@@ -1,0 +1,196 @@
+TIMESTAMP: 2026-12-29T04:55:32.1735180+05:30
+PROJECT: edxso-test-browser-fcb4c73de2; ORIGIN: http://localhost:18437; GROUP: browser; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+54966acd6903b9212f245afe03bf74249327f15d
+COMMAND: git status --short
+?? docs/evidence/g1/round3-browser-final.txt
+?? docs/evidence/g1/round3-core.txt
+?? docs/evidence/g1/round3-queue.txt
+?? docs/evidence/g1/round3-recovery.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-browser-fcb4c73de2 up -d --build
+ Image edxso-test-browser-fcb4c73de2-migrate Building 
+ Image edxso-test-browser-fcb4c73de2-api Building 
+ Image edxso-test-browser-fcb4c73de2-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.1s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [migrate 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#5 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 transferring context: 10.63kB 0.0s done
+#6 DONE 0.0s
+
+#7 [worker 2/7] WORKDIR /srv/app
+#7 CACHED
+
+#8 [worker 3/7] COPY package*.json ./
+#8 CACHED
+
+#9 [migrate 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [migrate 5/7] COPY apps ./apps
+#10 DONE 0.0s
+
+#11 [api 6/7] COPY packages/db ./packages/db
+#11 DONE 0.0s
+
+#12 [worker 7/7] RUN npm run build
+#12 0.329 
+#12 0.329 > edxso-phase-zero@0.0.0 build
+#12 0.329 > vite build --config apps/web/vite.config.mjs
+#12 0.329 
+#12 0.566 vite v8.4.6 building client environment for production...
+#12 0.580 transforming...
+#12 0.639 ✓ 15 modules transformed.
+#12 0.674 rendering chunks...
+#12 0.715 computing gzip size...
+#12 0.719 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#12 0.719 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#12 0.719 dist/web/assets/index-CzLPDkq_.js   225.73 kB │ gzip: 70.86 kB
+#12 0.719 
+#12 0.720 ✓ built in 152ms
+#12 DONE 0.8s
+
+#13 [worker] exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:08683dc41a4729d263adb72a7f4d5199270d4901e40daa1bda9adc54a99d6a0c 0.0s done
+#13 exporting config sha256:4cedaf63f9d60022b3d28adb975001e2fbe08a172ffbecc6bcf8a50f0e046207 0.0s done
+#13 exporting attestation manifest sha256:acdb9d9366989ebac90aac8e94e65682d861bb5447b6cab8fb38fe87a07f31a7
+#13 exporting attestation manifest sha256:acdb9d9366989ebac90aac8e94e65682d861bb5447b6cab8fb38fe87a07f31a7 0.0s done
+#13 exporting manifest list sha256:aef22299a24e4fff1c0664832573b15293f0aae2321174acfc4903ba03a9fe61 0.0s done
+#13 naming to docker.io/library/edxso-test-browser-fcb4c73de2-worker:latest 0.0s done
+#13 unpacking to docker.io/library/edxso-test-browser-fcb4c73de2-worker:latest
+#13 unpacking to docker.io/library/edxso-test-browser-fcb4c73de2-worker:latest 0.1s done
+#13 DONE 0.5s
+
+#14 [api] exporting to image
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:a5ae1fca818127eabd8b844f1f3e0d1596ffa74a0f8823e660b8cd3962fae938 0.0s done
+#14 exporting config sha256:af71a0f4e21fd5175d91afe69b1fa918711029800ee49883ebff58ed3036854e 0.0s done
+#14 exporting attestation manifest sha256:341d623ded3bea16821fb1e951c229370a49d966a561509c20e2e7d2a1a564f3 0.0s done
+#14 exporting manifest list sha256:f2d8b0c360bfe3f857723c92fd82cd027306255ade8b5777d7699ce6b353c166 0.0s done
+#14 naming to docker.io/library/edxso-test-browser-fcb4c73de2-api:latest done
+#14 unpacking to docker.io/library/edxso-test-browser-fcb4c73de2-api:latest 0.1s done
+#14 DONE 0.5s
+
+#15 [migrate] exporting to image
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:446196ccbb85830816399a89b0e4d6bfa449783e2ce2c994cb59fe27321274b1 0.0s done
+#15 exporting config sha256:da2eb6a2ac24f6aa7fadd661eaaab59574e7ee7fd2d5ffa1c66553293174cdd2 0.0s done
+#15 exporting attestation manifest sha256:bce6d6a9470fc14eec8b4f3dd2c10ca515dabe4b2750411a1acd1f1aa5bbbe6d 0.0s done
+#15 exporting manifest list sha256:0cc41e6d0f52666c29871ce30c4a9bc05da0cb558f6d70d092d73f6dd498ae5e 0.0s done
+#15 naming to docker.io/library/edxso-test-browser-fcb4c73de2-migrate:latest done
+#15 unpacking to docker.io/library/edxso-test-browser-fcb4c73de2-migrate:latest 0.1s done
+#15 DONE 0.5s
+
+#16 [api] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [worker] resolving provenance for metadata file
+#17 DONE 0.1s
+
+#18 [migrate] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image edxso-test-browser-fcb4c73de2-migrate Built 
+ Image edxso-test-browser-fcb4c73de2-api Built 
+ Image edxso-test-browser-fcb4c73de2-worker Built 
+ Network edxso-test-browser-fcb4c73de2_frontend Creating 
+ Volume edxso-test-browser-fcb4c73de2_pg_data Creating 
+ Network edxso-test-browser-fcb4c73de2_private Creating 
+ Volume edxso-test-browser-fcb4c73de2_pg_data Creating 
+ Network edxso-test-browser-fcb4c73de2_frontend Creating 
+ Volume edxso-test-browser-fcb4c73de2_redis_data Creating 
+ Volume edxso-test-browser-fcb4c73de2_redis_data Creating 
+ Network edxso-test-browser-fcb4c73de2_private Creating 
+ Volume edxso-test-browser-fcb4c73de2_pg_data Created 
+ Volume edxso-test-browser-fcb4c73de2_pg_data Created 
+ Volume edxso-test-browser-fcb4c73de2_redis_data Created 
+ Volume edxso-test-browser-fcb4c73de2_redis_data Created 
+ Network edxso-test-browser-fcb4c73de2_frontend Created 
+ Network edxso-test-browser-fcb4c73de2_frontend Created 
+ Network edxso-test-browser-fcb4c73de2_private Created 
+ Network edxso-test-browser-fcb4c73de2_private Created 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Creating 
+ Container edxso-test-browser-fcb4c73de2-db-1 Creating 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Created 
+ Container edxso-test-browser-fcb4c73de2-db-1 Created 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Creating 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Created 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Creating 
+ Container edxso-test-browser-fcb4c73de2-api-1 Creating 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Created 
+ Container edxso-test-browser-fcb4c73de2-api-1 Created 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Starting 
+ Container edxso-test-browser-fcb4c73de2-db-1 Starting 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Started 
+ Container edxso-test-browser-fcb4c73de2-db-1 Started 
+ Container edxso-test-browser-fcb4c73de2-db-1 Waiting 
+ Container edxso-test-browser-fcb4c73de2-db-1 Healthy 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Starting 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Started 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Waiting 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Waiting 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Exited 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Exited 
+ Container edxso-test-browser-fcb4c73de2-api-1 Starting 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Starting 
+ Container edxso-test-browser-fcb4c73de2-api-1 Started 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Started 
+COMMAND: node tests/integration/browser-review.mjs
+{"scenario":"delayed_logout_blocks_polling_auth_and_stale_result","result":"PASS"}
+{"scenario":"cross_tab_account_switch_clears_prior_private_state","result":"PASS"}
+{"scenario":"unconfirmed_logout_blocks_until_retry","result":"PASS"}
+{"scenario":"lost_retry_response_reuses_key_and_creates_one_job","result":"PASS"}
+GROUP browser PASS
+COMMAND: docker compose -p edxso-test-browser-fcb4c73de2 down --volumes (only resources created by this run)
+ Container edxso-test-browser-fcb4c73de2-worker-1 Stopping 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Stopping 
+ Container edxso-test-browser-fcb4c73de2-api-1 Stopping 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Stopped 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Removing 
+ Container edxso-test-browser-fcb4c73de2-redis-1 Removed 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Stopped 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Removing 
+ Container edxso-test-browser-fcb4c73de2-worker-1 Removed 
+ Container edxso-test-browser-fcb4c73de2-api-1 Stopped 
+ Container edxso-test-browser-fcb4c73de2-api-1 Removing 
+ Container edxso-test-browser-fcb4c73de2-api-1 Removed 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Stopping 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Stopped 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Removing 
+ Container edxso-test-browser-fcb4c73de2-migrate-1 Removed 
+ Container edxso-test-browser-fcb4c73de2-db-1 Stopping 
+ Container edxso-test-browser-fcb4c73de2-db-1 Stopped 
+ Container edxso-test-browser-fcb4c73de2-db-1 Removing 
+ Container edxso-test-browser-fcb4c73de2-db-1 Removed 
+ Volume edxso-test-browser-fcb4c73de2_redis_data Removing 
+ Network edxso-test-browser-fcb4c73de2_private Removing 
+ Volume edxso-test-browser-fcb4c73de2_pg_data Removing 
+ Network edxso-test-browser-fcb4c73de2_frontend Removing 
+ Volume edxso-test-browser-fcb4c73de2_redis_data Removed 
+ Volume edxso-test-browser-fcb4c73de2_pg_data Removed 
+ Network edxso-test-browser-fcb4c73de2_private Removed 
+ Network edxso-test-browser-fcb4c73de2_frontend Removed 
+ENVIRONMENT_RESTORED PASS
