@@ -1,0 +1,43 @@
+# Proposed trust boundaries
+
+No boundary has been implemented or tested.
+
+```mermaid
+flowchart LR
+  subgraph external[Untrusted browser]
+    V[Visitor / authenticated user]
+  end
+  subgraph edge[Edge boundary]
+    E[Proxy, WAF, rate limits, challenge]
+  end
+  subgraph app[Private application network]
+    API[API: session, CSRF, ownership, RBAC]
+    DIS[Dispatcher / reconciler]
+    W[Worker]
+    Q[(Redis)]
+  end
+  subgraph data[Restricted data boundary]
+    DB[(Postgres: RLS and restricted roles; private result)]
+  end
+  subgraph ops[Private operations boundary]
+    SYN[Browser synthetic]
+    MON[Metrics, dashboard and alerts]
+    OP[Operator]
+  end
+  subgraph build[CI boundary]
+    CI[Least-privilege CI and scanners]
+  end
+  V --> E --> API
+  API -->|API role; transaction-local identity| DB
+  DIS -->|service operations| DB
+  DIS --> Q --> W
+  W -->|scoped worker operations| DB
+  SYN --> E
+  API --> MON
+  W --> MON
+  SYN --> MON
+  OP --> MON
+  CI -. signed-off artifacts .-> app
+```
+
+No client is trusted to supply identity, balance, job status or role. RLS is defense in depth against application query mistakes, not protection from a compromised API credential that can set arbitrary identity. The DB, queue, worker, result records and metrics have no public route. CI receives only scoped ephemeral credentials where required; external publishing is separately approved.

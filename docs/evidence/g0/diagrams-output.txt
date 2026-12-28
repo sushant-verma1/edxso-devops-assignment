@@ -1,0 +1,8 @@
+COMMAND: node docs/architecture/render.cjs with PLAYWRIGHT_MODULE and BROWSER_EXE set as in checkpoint
+system: SVG and PNG rendered
+security: SVG and PNG rendered
+EXIT: 0
+COMMAND: bundled Python/Pillow inspect dimensions
+docs\architecture\system.png (3200, 1374)
+docs\architecture\security.png (3200, 812)
+EXIT: 0

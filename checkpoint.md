@@ -1,0 +1,165 @@
+# Checkpoint register — EDXSO Assignment 1
+
+**Project:** Simulated AI video generation / DevSecOps demo  
+**Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
+**Receipt timestamp (IST):** TBD by candidate  
+**Submission deadline (IST):** Receipt + 72h, TBD  
+**Current phase:** Phase 0 — PARTIAL; candidate review and environment verification pending  
+**Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
+**Next action:** Review proposed design, restore Docker engine, verify/pin dependencies, and approve Phase 1.
+
+## Status conventions
+- **NOT STARTED** — work not yet performed.
+- **IN PROGRESS** — actively implementing or validating.
+- **PASS** — gate criteria met with reproducible evidence and actual observed results.
+- **FAIL** — gate test executed and unmet; specify corrective action.
+- **BLOCKED** — cannot proceed due to missing access/resource/decision; specify dependency and fallback.
+- **PARTIAL** — some criteria met; cannot be called PASS.
+
+## Mandatory independent review at every phase gate
+
+Before any G0–G5 gate is passed, and whenever an architectural review, security review, implementation verification or checkpoint approval is needed, the primary agent must check model and effort availability and spawn a dedicated **GPT-6.3 Astra with High reasoning effort** assessment reviewer, explicitly setting both. The reviewer acts as a strict EDXSO evaluator, independently reads the assignment and applicable repository, implementation, test results and evidence, challenges assumptions and unsupported claims, assesses the official weighted criteria, ranks findings Critical/High/Medium/Low, and issues PASS/PARTIAL/FAIL/BLOCKED with reasons and actionable remediation. The reviewer does not modify implementation files.
+
+Record reviewer model and reasoning effort, scope, verdict, findings, remediation and supporting evidence in each gate report. The primary agent resolves findings and requests a fresh independent review before passing the gate. If GPT-6.3 Astra or High effort is unavailable, inform the candidate and mark the review and gate BLOCKED; do not silently substitute either. Unresolved findings or unmet criteria prevent a gate PASS. Candidate approval of major architecture, external deployment and final submission remains separate, as does independent candidate verification.
+
+### G0 independent review register
+- Reviewer: GPT-6.3 Astra, dedicated assessment reviewer; spawned for G0.
+- First verdict: **PARTIAL**. Reviewer independently inspected the PDF and repository, reproduced the missing Docker engine and missing Git repository, and assessed all seven weighted EDXSO criteria; no runtime evidence exists. No Critical findings.
+- High: (1) published-outbox Redis loss recovery unspecified; (2) Docker/toolchain, supported versions, lockfile and image pins unverified. Medium: unstable fingerprint across changed prices/defaults; insufficient route/role/ownership inventory; probe timeout, funding, alert budgets and concealed-denial metrics insufficiently specific. Low: stale handoff/evidence wording, disclosure of review, and diagram rendering before submission.
+- Primary remediation: DB watchdog, generation and due-time fencing and loss/race tests added to design and verification plan; fingerprint now covers stable client intent and retry parent with original effective terms persisted; concrete route/exposure matrix, ownership constraints and function ownership design added; probe timing, funding and denial metrics specified. Stale handoff and evidence wording updated; review disclosed. Diagram rendering remains a pre-submission verification task.
+- Still open: Docker Linux engine unavailable; package-manager discrepancy; exact supported package/image/connector versions, lockfile and image digests not verified; no runtime verification. These cannot honestly be marked resolved by design edits. G0 remains PARTIAL. Fresh independent review of the changes and remaining blockers: PENDING.
+- Fresh GPT-6.3 Astra review: **PARTIAL**; confirmed first-review design remediation for idempotency, routes, ownership, function privileges and denial metrics. High: environment, version pins and Git history still blocked/unverified. Medium: watchdog could churn a healthy backlog; probe timing omitted one scrape/evaluation interval and funding budget. Low: diagram rendering and exact-command evidence remain. Primary added queue-aware watchdog/backlog tests, explicit job fields, corrected 200-second pre-jitter budget and fictional credit budget. These are proposed, not tested. Another fresh review of those changes is pending; G0 remains PARTIAL.
+- Third GPT-6.3 Astra review: **PARTIAL**, no Critical findings. High environment/toolchain/Git blockage remains. Medium: distinguish expired claim replay from generation change and bound outage deferral; primary specified same-generation replay, absolute-age release and tests. Low: align 404 denial alert and record receiver timestamp; primary updated both. Diagram rendering and sanitized exact-command output remain open. All changes remain proposed and untested; fresh review requested. Candidate approval remains separate.
+- Fourth, fresh GPT-6.3 Astra review: **PARTIAL**, no Critical findings. The reviewer found the prior design findings addressed at design level; none is runtime-verified. High remains: unavailable Docker engine, inconsistent npm selection, unverified supported versions, lockfile and image digests, and absent Git history. Low remains: render diagrams and retain sanitized exact-command evidence. These must be resolved and independently reviewed again before G0 PASS. Candidate approval remains pending.
+- Candidate architectural approval and independent verification: PENDING.
+
+Never check off a gate because files merely exist, static code appears plausible, or tests are written but unrun. Record severity/impact of any limitation. Preserve failed baseline results rather than erasing them.
+
+## Phase gates
+
+| Gate | Target window | Initial status | Required verified result | Evidence / commit |
+|---|---|---|---|---|
+| G0 | 0–8h | PARTIAL | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Pending |
+| G1 | 8–24h | NOT STARTED | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | Pending |
+| G2 | 24–38h | NOT STARTED | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Pending |
+| G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
+| G4 | 48–64h | NOT STARTED | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
+| G5 | 64–72h | NOT STARTED | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
+
+## Verification checklist
+
+Use actual test cases, commands, commit IDs, output paths and results in the gate reports below.
+
+### Functional and resilience
+- [ ] Register/login/logout and one-time initial balance.
+- [ ] Valid POST /api/generate returns 202 and job ID promptly, no synchronous generation.
+- [ ] Separate worker executes a real configured 30–90-second simulation; GET job/status/result matches actual lifecycle.
+- [ ] Concurrent balance reservations cannot overspend, DB invariants verified.
+- [ ] Same key & same request returns same job; same key & different payload rejected.
+- [ ] Duplicate worker delivery produces one settlement, never double charges.
+- [ ] Automatic retry bounded, same reservation; failed manual retry does not charge old job.
+- [ ] Terminal failure releases reservation; no failed job deduction.
+- [ ] API/dispatcher crash after durable commit, Redis outage and publish replay recover.
+- [ ] Worker crash/restart and stale lease/fencing prevent stale settlement.
+- [ ] Successful result is durable and authorized; abandoned jobs reconcile and no credit remains stranded.
+
+### Security and IP
+- [ ] Unauthenticated, expired and revoked session denied.
+- [ ] User A cannot list/get/retry/read result of user B; normal user denied admin endpoint.
+- [ ] Mutation CSRF/origin controls, request validation, bounded inputs and pagination exercised.
+- [ ] Direct DB restricted roles tested: least privilege, RLS read/write isolation, pool identity reset, scoped worker access.
+- [ ] Production bundle/network inspection distinguishes public config from sensitive secrets/IP; no accidental exposure.
+- [ ] Storage access controls, traversal and direct-origin/private services inaccessible externally.
+- [ ] WAF rules, rate limits and challenge behavior validated; limits documented.
+- [ ] Controlled fictional-content scraping baseline and mitigated results retained.
+- [ ] At least two actual findings fixed and retested with before/after evidence.
+- [ ] Dependency/secret/image scans run; documented release gate demonstrated; no sensitive fixtures shipped.
+
+### Observability
+- [ ] Request rate, error rate, latency, queue depth/age, job failure/retry rate and worker health visible.
+- [ ] JSON request/job-correlated logs, sensitive details redacted.
+- [ ] >=3 actionable operational alerts configured and >=2 security alerts configured.
+- [ ] Real live dashboard screenshot and alert firing screenshot/recording.
+- [ ] A broken built-frontend API route with healthy backend causes browser synthetic alert within five minutes; recovery verified.
+- [ ] Runbooks describe actions and owner role for each alert.
+
+### Performance
+- [ ] Baseline run uses 50 concurrent users, documented host/config and valid synthetic accounts.
+- [ ] Before/after comparable workload, environment, recorded commits and differences.
+- [ ] Throughput, latency, failure split, queue length/peak/drain and job completions reported; raw sanitized output kept.
+- [ ] Measured bottleneck/change explanation and credit-invariant checks included.
+- [ ] No invented performance numbers, no disguised rate-limit rejection, no confused 202 vs successful generation.
+
+### Final submission
+- [ ] Public repo content complete, free-tier/test-only and secret scan checked.
+- [ ] System architecture and separate security architecture/trust-boundary diagrams (readable PNG/PDF or editable source).
+- [ ] Visual security assessment mapping asset -> threat -> control -> evidence, findings register, >=2 remediations.
+- [ ] Load and security reports, exact methodology/environment, scripts and limitations.
+- [ ] 2–4 page postmortem: fictional incident timeline, summary, impact/root cause/detection gap, 5+ owner/prioritized actions and credit reconciliation/refund plan.
+- [ ] Setup, deployment, rollback and incident response runbooks.
+- [ ] AI disclosure records actual tool/task and human-independent verification status.
+- [ ] Candidate independently reviews critical flows and evidence, confirms link visibility and approves submission.
+
+## Evidence index (append real artifacts only)
+
+| ID | Gate/task | What was verified | Command / method | Environment / commit | Result | Path |
+|---|---|---|---|---|---|---|
+| G0-env-1 | G0 | Local executable versions and Docker connection inspected; no application/runtime test | Commands and observations in G0 report below | Local Windows; no Git commit | Docker engine unavailable; environment verification incomplete | checkpoint.md |
+
+Recommended evidence naming: docs/evidence/<gate>/<date>-<scenario>.<ext>. Preserve raw sanitized outputs, screenshot timestamps and source chart/diagram files. Never record secrets or real personal data.
+
+## Gate report template (copy for each attempted gate)
+
+### Gx — [Phase] — [date/time IST]
+- Status:
+- Branch/commit:
+- Environment (OS, Node, Docker/Compose, DB/Redis versions; hardware where relevant):
+- Work completed:
+- Deviations from plan and why:
+- Commands and observed results (pass/fail/blocked):
+- Evidence artifact paths:
+- Remaining risks / requirements not yet demonstrated:
+- AI tool/task entries updated:
+- Candidate independent verification: PENDING unless actually performed.
+- Next action:
+- Candidate approval to proceed: PENDING.
+- Independent reviewer and model:
+- Independent review verdict and severity-ranked findings:
+- Remediation, evidence, and fresh-review verdict:
+
+## Decision / blocker log
+
+| ID | Date | Decision or blocker | Impact | Owner | Resolution |
+|---|---|---|---|---|---|
+| D-001 | Pending | Proposed stack: React, Express, pg + SQL, Redis/BullMQ, Docker Compose. | Avoid unnecessary ORM abstraction for RLS/locks; review at G0. | Candidate | Proposed |
+| D-002 | Pending | Edge implementation: local WAF/rate limits/challenge; hosted Cloudflare optional only with authorization. | Must prove equivalent controls if no authorized domain; document limits. | Candidate | Proposed |
+| D-003 | Pending | Receipt time / actual deadline not yet supplied. | Time budget cannot be converted into exact calendar schedule. | Candidate | Open |
+| D-004 | Pending | Starting credits 100, generation cost 10, both fictional/configurable. | Test fixtures need sufficient credits; company did not mandate these values. | Candidate | Proposed |
+| D-005 | Pending | Manual retry is new linked job after failed original; automatic retry reuses reservation. | Keeps failed job immutable and avoids charging it. | Candidate | Proposed |
+
+## Handoff
+No application code or runtime verification has been performed. Phase 0 design and limited host checks are recorded below. Do not proceed beyond G0 until independent review requirements and candidate review/approval are satisfied.
+
+
+## G0 report — Phase 0
+- Status: PARTIAL. Design and traceability drafted; candidate review, runnable environment and pinned supported dependencies are not verified. No implementation was started.
+- Repository: initially empty; `git status --short --branch` and `git rev-parse --show-toplevel` both reported not a Git repository. No branch or commit. Git init not performed; `.git` is outside the writable permissions in this session.
+- Environment observed: Windows NT 10.0.26300.0; 12 logical processors as reported by .NET; .NET total available memory 16,831,897,600 bytes (not necessarily physical RAM); C: free 32,617,144,320 bytes at inspection. CIM hardware queries denied. Node v22.14.0; `npm.cmd --version` 11.10.0; `npm --version` returned 10.9.2 while its PowerShell wrapper also emitted an access-denied pipe error. Recheck package-manager resolution before use. Git 2.49.0.windows.1; Python 3.14.9. Docker CLI 29.7.2 build a7dcaa6; Compose v5.5.1; `docker info --format` failed: Linux engine named pipe missing. DB/Redis versions not installed or verified, and no containers started. No reliable actual receipt timestamp; deadline TBD.
+- PDF: `pdftotext` missing; normal Python lacks pypdf/pdfplumber/fitz; pip install attempt found no distribution from available index. Bundled Codex Python and pypdf successfully extracted all five pages. PDF visual rendering was not performed.
+- Work: source documents copied locally, proposed traceability, system and security Mermaid diagrams, design, attack surface, findings placeholder, verification plan, disclosure, README, .gitignore and placeholder env created. No tests, scans, dashboard, app or deployment exist. Official docs consulted for BullMQ IDs, Postgres transaction-local config/RLS, Node release lifecycle and Coraza connectors; concrete version compatibility remains unverified.
+- Blockers: Docker engine unavailable; dependency/image versions and image digests unresolved; npm discrepancies; Git initialization unavailable under current sandbox; independent candidate review and approval pending. No claim of runtime security or operational readiness.
+- Candidate decisions: approve credit cost/initial credit proposal (10/100), manual retry new job, DB result storage, local WAF/challenge approach and architecture; supply receipt time if known; approve Phase 1 separately. Hosted domain/deployment requires separate explicit approval.
+- Candidate independent verification: PENDING. Evidence consists only of commands and observed outputs described above, not runtime tests.
+- Next: candidate review; restore Docker engine and verify actual toolchain/version support, pin dependencies and digests, then with approval implement Phase 1 as specified in plan.md.
+
+## G0 environment remediation — current status
+
+The earlier G0 report and review entries are historical; the current results below supersede their Docker, npm and Git observations. Gate remains **PARTIAL pending the required fresh independent review** and candidate approval remains separate.
+
+- Docker Desktop was started by the candidate. Sandboxed `docker version` got named-pipe permission denied; outside the sandbox Docker Desktop 4.90.0 / engine 29.7.2 linux/amd64 and Compose v5.5.1 responded. No manual startup remains necessary. A disposable pinned Node container reported v24.24.0.
+- Host `C:\Program Files\nodejs\node.exe` reports v22.14.0; direct `C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js` reports 10.9.2. Unqualified PowerShell/npm.cmd wrappers may follow a prefix into the separately installed roaming npm 11.10.0; the PowerShell wrapper also saw a sandbox pipe denial. Use the explicit executable and CLI path in stack-versions.md. No system-wide installation or account configuration was changed.
+- Exact direct package selections and a transitive lockfile now exist; `npm install --ignore-scripts` succeeded and `npm ls --depth=0` reported the selected versions. Official metadata, supported engine ranges, selected image tags and immutable OCI index digests are in stack-versions.md and evidence. This verifies metadata/install, not application interoperability or security. The edge design substitutes the official bundled OWASP ModSecurity/CRS Nginx image for the unvalidated proposed Coraza connector; challenge integration and actual WAF rules remain future work.
+- Git initialization succeeded outside the sandbox; initial commit is created after the staged-content check. No remote or publication was created. Obtain its ID using `git log -1 --oneline`; later review records may be uncommitted until the next authorized local commit.
+- Both Mermaid sources rendered to SVG and 3200px-wide PNGs with pinned Mermaid and local Chromium; both were visually inspected at full resolution. Render using `docs/architecture/render.cjs`, with `PLAYWRIGHT_MODULE=C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright` and `BROWSER_EXE=C:\Users\user\.cache\puppeteer\chrome\win64-152.0.7977.75\chrome-win64\chrome.exe`; outputs are in docs/architecture. They remain proposed architecture, not deployment evidence.
+- Sanitized check outputs: docs/evidence/g0/environment-output.txt, npm-metadata.txt and image-version-output.txt. Commands are documented in the output and verify-environment.ps1. Evidence covers versions and manifests, not application tests, scans or security claims.
+- Required review: spawn a fresh GPT-6.3 Astra with High reasoning after these changes and record its verdict; candidate independent verification remains PENDING. No Phase 1 without G0 PASS and separate candidate approval.

@@ -1,0 +1,24 @@
+# Requirements traceability — planned, not implemented
+
+Source: EDXSO Assignment 1, pages 1–5. Paths below describe future artifacts unless they already exist. Each validation is planned, not an observed result.
+
+| Requirement | Planned artifact | Concrete verification |
+|---|---|---|
+| 1: async generate, ID, separate 30–90s worker, status, retry and safe credits | API, worker, SQL migrations, Redis/queue, recovery design in decisions/0001 | Real HTTP 202 before completion; time real worker; query DB for contention, duplicate delivery, crash, failure and abandoned-job recovery |
+| 2: IaC, network, secret references, reproducibility, setup/deployment/rollback | compose.yaml, scripts, .env.example, runbooks | Clean clone, startup/health, restore prior image, configuration and secret scan; no public deployment without approval |
+| 3: metrics, dashboard, >=3 actionable alerts, <=5m incident detection, correlated JSON logs | infra monitoring and browser probe, dashboard, alert rules, runbooks | Live dashboard and alert screenshots; record broken frontend activation, firing and recovery timestamps with healthy API; correlate real request/job logs |
+| 4: 50 concurrent users, throughput/latency/failures/queue, bottleneck and before/after | scripts/load, raw sanitized outputs, load report | Equivalent 50-VU runs with exact host/config/commit, queue peak/drain and completions; explain measured first bottleneck and change |
+| 5: fictional incident postmortem, five owner/prioritized actions, reconciliation | docs/reports/postmortem.md | Review 2–4 pages against PDF timeline, impact, root cause, detection gap, controls, refund procedure and actions |
+| 6: surface, bundle/network, auth, DB/storage, edge, scraping, findings | docs/security, scripts/security, attack surface, findings register | Owned two-user HTTP and restricted-role DB tests; bundle/network review; WAF/rate/challenge and scraping baseline/mitigated runs; fix and retest genuine findings |
+| 7: dependency/secret/image scans, CI release policy, >=2 security alerts, IR | CI workflow, scan configuration, alert rules, response runbook | Run tools and demonstrate gates; fire and inspect security alerts; review triage, containment, evidence, remediation, recovery and communication |
+| Part A visual | system diagram; live dashboard + alert screenshots | Render/read diagram; inspect timestamps and screenshot source |
+| Part B visual | separate trust-boundary diagram; visual asset/threat/control/evidence assessment; two remediations | Render/read map; before/after sanitized evidence and retests for two actual findings |
+| Part C submission | repository, visuals, reports, postmortem and runbooks | Candidate clean-clone rehearsal, secret review, link visibility and explicit approval before public publication/submission |
+| Safety and disclosure | docs/ai-disclosure.md, evidence index, checkpoint | Candidate records independent verification; only authorized local fictional targets; no secrets, invented results or paid resources |
+
+## Ambiguities and gaps
+- PDF permits equivalent edge controls; local WAF plus challenge needs feasibility proof and is not equivalent to a globally distributed Cloudflare service. WAF/challenge component and accessibility await validation.
+- PDF says report what broke first; if no failure occurs within the declared workload, report observed limiting factor and no failure honestly, rather than manufacture one.
+- Incident reports 312 failed generations, not unique customers or refund amount. Identify actual affected users from ledger data in the fictional response plan.
+- PDF permits editable diagram sources; PNG/PDF exports are optional in the PDF, although the planning documents propose exports. Receipt timestamp and submission deadline are unknown.
+- A simulated metadata artifact is proposed as the result; assignment requires a simulated job, not a real video. Free credits/cost are implementation choices.

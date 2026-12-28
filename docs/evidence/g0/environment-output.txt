@@ -1,0 +1,84 @@
+
+COMMAND: node --version (explicit Program Files path)
+v22.14.0
+EXIT: 0
+
+COMMAND: npm-cli.js --version (explicit Program Files path)
+10.9.2
+EXIT: 0
+
+COMMAND: npm-cli.js config get prefix
+C:\Users\user\AppData\Roaming\npm
+EXIT: 0
+
+COMMAND: npm-cli.js ls --depth=0
+edxso-phase-zero@0.0.0 C:\Users\user\Downloads\assesment
+├── bullmq@6.9.3
+├── express@5.3.0
+├── mermaid@13.0.0
+├── pg@8.23.1
+├── react-dom@19.3.1
+├── react@19.3.1
+├── typescript@7.1.2
+└── vite@8.4.6
+
+EXIT: 0
+
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+EXIT: 0
+
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+EXIT: 0
+
+COMMAND: git --version
+git version 2.49.0.windows.1
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect node:24.24.0-bookworm-slim
+Name:      docker.io/library/node:24.24.0-bookworm-slim
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect postgres:17.12-bookworm
+Name:      docker.io/library/postgres:17.12-bookworm
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect redis:8.4.0-bookworm
+Name:      docker.io/library/redis:8.4.0-bookworm
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect prom/prometheus:v3.8.1
+Name:      docker.io/prom/prometheus:v3.8.1
+MediaType: application/vnd.docker.distribution.manifest.list.v2+json
+Digest:    sha256:2b6f734e372c1b4717008f7d0a0152316aedd4d13ae17ef1e3268dbfaf68041b
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect grafana/grafana:12.3.1
+Name:      docker.io/grafana/grafana:12.3.1
+MediaType: application/vnd.docker.distribution.manifest.list.v2+json
+Digest:    sha256:2175aaa91c96733d86d31cf270d5310b278654b03f5718c59de12a865380a31f
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect grafana/k6:1.5.0
+Name:      docker.io/grafana/k6:1.5.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:2072ea9eafa596532d9aee0cc0e0a50cfb0e7fb703981a46179af5f4f22c5ea4
+EXIT: 0
+
+COMMAND: docker buildx imagetools inspect owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts
+Name:      docker.io/owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f
+EXIT: 0
+
+COMMAND: docker run pinned node image node --version
+v24.24.0
+EXIT: 0
+`nChecks above verify environment and registry metadata only; no application or security controls were tested.

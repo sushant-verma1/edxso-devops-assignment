@@ -1,0 +1,160 @@
+COMMAND: docker run --rm --entrypoint postgres postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8 --version
+Unable to find image 'postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8' locally
+docker.io/library/postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8: Pulling from library/postgres
+e0d4d13ac81e: Pulling fs layer
+115d93459873: Pulling fs layer
+e83aa9dfadac: Pulling fs layer
+9874add2db36: Pulling fs layer
+f439c8fcacb4: Pulling fs layer
+1dd8efd42225: Pulling fs layer
+1a22273b9e84: Pulling fs layer
+874fa737613a: Pulling fs layer
+4bf4895930ec: Pulling fs layer
+fd9b637ab687: Pulling fs layer
+3e74bd71323f: Pulling fs layer
+8f6e64552619: Pulling fs layer
+4bf4895930ec: Download complete
+f439c8fcacb4: Download complete
+e0d4d13ac81e: Download complete
+9874add2db36: Download complete
+1a22273b9e84: Download complete
+115d93459873: Download complete
+e83aa9dfadac: Download complete
+874fa737613a: Download complete
+3e74bd71323f: Download complete
+8f6e64552619: Download complete
+fd9b637ab687: Download complete
+874fa737613a: Pull complete
+9874add2db36: Pull complete
+115d93459873: Pull complete
+fd9b637ab687: Pull complete
+3472b64864e3: Download complete
+8f6e64552619: Pull complete
+4bf4895930ec: Pull complete
+1a22273b9e84: Pull complete
+b1b9bcb7cfda: Download complete
+1dd8efd42225: Download complete
+f439c8fcacb4: Pull complete
+e83aa9dfadac: Pull complete
+3e74bd71323f: Pull complete
+1dd8efd42225: Pull complete
+e0d4d13ac81e: Pull complete
+Digest: sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+Status: Downloaded newer image for postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)
+EXIT: 0
+COMMAND: docker run --rm --entrypoint redis-server redis:8.4.0-bookworm@sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78 --version
+Unable to find image 'redis:8.4.0-bookworm@sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78' locally
+docker.io/library/redis@sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78: Pulling from library/redis
+3fbbe47f70a5: Pulling fs layer
+d5660bc57090: Pulling fs layer
+b7433dbd5bd9: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4831516dd0cb: Pulling fs layer
+6e40528fcf5b: Pulling fs layer
+c9e6c0a87f42: Pulling fs layer
+4f4fb700ef54: Already exists
+6e40528fcf5b: Download complete
+d5660bc57090: Download complete
+3fbbe47f70a5: Download complete
+c9e6c0a87f42: Download complete
+b7433dbd5bd9: Download complete
+4831516dd0cb: Download complete
+2e1a7f36a6cf: Download complete
+b3840684203c: Download complete
+d5660bc57090: Pull complete
+c9e6c0a87f42: Pull complete
+4831516dd0cb: Pull complete
+4f4fb700ef54: Pull complete
+6e40528fcf5b: Pull complete
+3fbbe47f70a5: Pull complete
+b7433dbd5bd9: Pull complete
+Digest: sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78
+Status: Downloaded newer image for redis@sha256:c22af04bb576503bf16b3e34a1fd2fd82de0f765afd866d2e380145e0af30d78
+Redis server v=8.4.0 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=f9dfe271a234a9b6
+EXIT: 0
+COMMAND: docker run --rm --entrypoint nginx owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts@sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f -v
+Unable to find image 'owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts@sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f' locally
+docker.io/owasp/modsecurity-crs@sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f: Pulling from owasp/modsecurity-crs
+cc82693dc293: Pulling fs layer
+2b79da750931: Pulling fs layer
+9f53d0236eca: Pulling fs layer
+27a9aeec2356: Pulling fs layer
+b89744c57568: Pulling fs layer
+69299247d0db: Pulling fs layer
+a3501964b21d: Pulling fs layer
+9830ec5dc11e: Pulling fs layer
+647ffca7cb37: Pulling fs layer
+f197d9c4992a: Pulling fs layer
+dd59ae506292: Pulling fs layer
+56fb6185b573: Pulling fs layer
+53284f8c499e: Pulling fs layer
+5fef102f2c91: Pulling fs layer
+260b7a9f7c96: Pulling fs layer
+088105c72a3c: Pulling fs layer
+d6fc4a0a4ea0: Pulling fs layer
+bc6d87b70e0d: Pulling fs layer
+d679e04c9b90: Pulling fs layer
+c96e5e6e54b2: Pulling fs layer
+6a8b369e790d: Pulling fs layer
+d52311033c14: Pulling fs layer
+3d0b1ee39d64: Pulling fs layer
+6716ea8cee01: Pulling fs layer
+5b9a21778776: Pulling fs layer
+dd59ae506292: Download complete
+69299247d0db: Download complete
+9f53d0236eca: Download complete
+f197d9c4992a: Download complete
+647ffca7cb37: Download complete
+cc82693dc293: Download complete
+a3501964b21d: Download complete
+b89744c57568: Download complete
+27a9aeec2356: Download complete
+56fb6185b573: Download complete
+2b79da750931: Download complete
+9830ec5dc11e: Download complete
+53284f8c499e: Download complete
+088105c72a3c: Download complete
+260b7a9f7c96: Download complete
+d679e04c9b90: Download complete
+5fef102f2c91: Download complete
+d6fc4a0a4ea0: Download complete
+bc6d87b70e0d: Download complete
+c96e5e6e54b2: Download complete
+d52311033c14: Download complete
+3d0b1ee39d64: Download complete
+6a8b369e790d: Download complete
+5b9a21778776: Download complete
+6716ea8cee01: Download complete
+44136fa355b3: Already exists
+6cac2ab736c5: Download complete
+59016e1c0d2f: Download complete
+dd59ae506292: Pull complete
+69299247d0db: Pull complete
+9f53d0236eca: Pull complete
+cc82693dc293: Pull complete
+a3501964b21d: Pull complete
+b89744c57568: Pull complete
+27a9aeec2356: Pull complete
+56fb6185b573: Pull complete
+2b79da750931: Pull complete
+9830ec5dc11e: Pull complete
+53284f8c499e: Pull complete
+088105c72a3c: Pull complete
+260b7a9f7c96: Pull complete
+5fef102f2c91: Pull complete
+d6fc4a0a4ea0: Pull complete
+bc6d87b70e0d: Pull complete
+6a8b369e790d: Pull complete
+f197d9c4992a: Pull complete
+d679e04c9b90: Pull complete
+c96e5e6e54b2: Pull complete
+d52311033c14: Pull complete
+3d0b1ee39d64: Pull complete
+5b9a21778776: Pull complete
+6716ea8cee01: Pull complete
+647ffca7cb37: Pull complete
+Digest: sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f
+Status: Downloaded newer image for owasp/modsecurity-crs@sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f
+nginx version: nginx/1.30.9
+EXIT: 0
