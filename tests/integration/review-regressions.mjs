@@ -7,7 +7,12 @@ assert.equal((await c('/api/auth/register',{method:'POST',body:{email:`review-${
 const create=async prompt=>{const r=await c('/api/generate',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:{prompt}});assert.equal(r.status,202);return r.data.id;};
 const pass=scenario=>console.log(JSON.stringify({scenario,result:'PASS'}));
 try {
- docker('stop','redis');
+ docker('stop','worker','redis');
+ const cold=await create('Fictional cold-start outage release');
+ sql(`UPDATE app.jobs SET created_at=clock_timestamp()-interval '16 minutes' WHERE id='${cold}'`);
+ docker('up','-d','worker');assert.equal(docker('ps','--status','running','-q','redis'),'');
+ await until(()=>sql(`SELECT state FROM app.jobs WHERE id='${cold}'`)==='FAILED',30000);
+ assert.equal(sql(`SELECT count(*) FROM app.ledger WHERE job_id='${cold}' AND event='RELEASE'`),'1');pass('worker_cold_start_without_redis_releases_aged_job');
  const queued=await create('Fictional queued Redis inspection');
  sql(`UPDATE app.jobs SET available_at=clock_timestamp()-interval '4 minutes' WHERE id='${queued}'`);
  await sleep(7000);
@@ -37,6 +42,15 @@ try {
  await sleep(2000);const started=Date.now();const completion=sql(`BEGIN; SET LOCAL ROLE edxso_worker; SELECT app.worker_complete('${locked}',${fence}); ROLLBACK;`);const waited=Date.now()-started;
  await new Promise((resolve,reject)=>{if(lock.exitCode!==null)return lock.exitCode===0?resolve():reject(new Error('lock process failed'));lock.on('exit',code=>code===0?resolve():reject(new Error('lock process failed')));});
  assert.ok(waited>3000,'completion must wait on account lock');assert.equal(completion,'f');assert.equal(sql(`SELECT count(*) FROM app.ledger WHERE job_id='${locked}' AND event='SETTLE'`),'0');
- pass('lease_checked_after_delayed_lock');docker('up','-d','worker');
+ pass('lease_checked_after_delayed_account_lock');
+ for(const [table,operation] of [['jobs','heartbeat'],['reservations','complete']]){
+  sql(`UPDATE app.jobs SET lease_until=clock_timestamp()+interval '5 seconds' WHERE id='${locked}'`);
+  const predicate=table==='jobs'?`id='${locked}'`:`job_id='${locked}'`;
+  const holder=spawn('docker',['compose','-p',project,'exec','-T','db','psql','-X','-q','-v','ON_ERROR_STOP=1','-U','migration_owner','-d','edxso','-c',`BEGIN; SELECT 1 FROM app.${table} WHERE ${predicate} FOR UPDATE; SELECT pg_sleep(8); COMMIT;`],{stdio:'ignore'});
+  await sleep(2000);const before=Date.now();const result=sql(`BEGIN; SET LOCAL ROLE edxso_worker; SELECT app.worker_${operation}('${locked}',${fence}); ROLLBACK;`);const elapsed=Date.now()-before;
+  await new Promise((resolve,reject)=>{if(holder.exitCode!==null)return holder.exitCode===0?resolve():reject(new Error('lock process failed'));holder.on('exit',code=>code===0?resolve():reject(new Error('lock process failed')));});
+  assert.ok(elapsed>3000,'function must wait on the held row');assert.equal(result,'f');
+ }
+ assert.equal(sql(`SELECT count(*) FROM app.ledger WHERE job_id='${locked}' AND event='SETTLE'`),'0');pass('heartbeat_and_completion_recheck_after_job_and_reservation_locks');docker('up','-d','worker');
  assert.equal(sql("SELECT count(*) FROM app.credit_accounts a WHERE reserved<>(SELECT coalesce(sum(amount),0) FROM app.reservations r WHERE r.user_id=a.user_id AND r.state='ACTIVE') OR balance<reserved OR reserved<0"),'0');
 }finally{try{docker('start','redis');}catch{}try{docker('up','-d','worker');}catch{}}

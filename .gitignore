@@ -10,3 +10,4 @@ coverage/
 docs/evidence/private/
 .pdf-deps/
 .npm-cache/
+.serena/

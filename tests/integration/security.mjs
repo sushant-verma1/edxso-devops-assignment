@@ -23,6 +23,7 @@ assert.equal((await c('/api/auth/login',{method:'POST',body:{email,password}})).
 assert.equal(sql(`SELECT count(*) FROM app.sessions WHERE user_id='${id}' AND revoked_at IS NOT NULL`),'1');
 assert.equal(sql(`SELECT count(*) FROM app.sessions WHERE user_id='${id}' AND revoked_at IS NULL`),'1');
 console.log(JSON.stringify({scenario:'session_rotation_revokes_previous_session',result:'PASS'}));
+c.clearCookie('csrf');assert.equal((await c('/api/csrf')).status,200);assert.equal((await c('/api/me')).status,200);console.log(JSON.stringify({scenario:'authenticated_csrf_token_refresh',result:'PASS'}));
 assert.equal((await c('/api/auth/logout',{method:'POST',body:{}})).status,200);assert.equal((await c('/api/me')).status,401);
 await c('/api/csrf');assert.equal((await c('/api/auth/login',{method:'POST',body:{email,password}})).status,200);
 sql(`UPDATE app.sessions SET expires_at=now()-interval '1 minute' WHERE user_id='${id}'`);

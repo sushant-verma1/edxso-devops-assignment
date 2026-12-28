@@ -1,6 +1,6 @@
-# Requirements traceability — planned, not implemented
+# Requirements traceability — implementation and planned evidence
 
-Source: EDXSO Assignment 1, pages 1–5. Paths below describe future artifacts unless they already exist. Each validation is planned, not an observed result.
+Source: EDXSO Assignment 1, pages 1–5. Phase 1 code and real-service test evidence exist in `apps/`, `packages/db/`, `compose.yaml`, `tests/integration/` and `docs/evidence/g1/`; G1 remains under independent review. The table also includes later-phase artifacts and validation that remain planned. Consult checkpoint.md for observed results and limitations.
 
 | Requirement | Planned artifact | Concrete verification |
 |---|---|---|

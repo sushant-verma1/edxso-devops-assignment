@@ -17,7 +17,7 @@ try {
     if (!exists.rowCount) await client.query(`CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`);
   }
   await client.query('CREATE TABLE IF NOT EXISTS public.schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-  for (const version of ['001', '002', '003', '004']) {
+  for (const version of ['001', '002', '003', '004', '005', '006']) {
     const applied = await client.query('SELECT 1 FROM public.schema_migrations WHERE version=$1', [version]);
     if (!applied.rowCount) {
       await client.query(await readFile(new URL(`./migrations/${version}.sql`, import.meta.url), 'utf8'));
@@ -25,7 +25,7 @@ try {
     }
   }
   await client.query('COMMIT');
-  console.log(JSON.stringify({ service: 'migration', event: 'complete', version: '004' }));
+  console.log(JSON.stringify({ service: 'migration', event: 'complete', version: '006' }));
 } catch (error) {
   await client.query('ROLLBACK');
   console.error(JSON.stringify({ service: 'migration', event: 'failed', code: error.code || 'unknown' }));

@@ -28,4 +28,5 @@ assert.equal(job.data.state,'SUCCEEDED');assert.equal((await a(`/api/jobs/${firs
 assert.equal((await b(`/api/jobs/${first.data.id}/result`)).status,404);report('completed_result_cross_user_denied');
 const ledger=sql(`SELECT count(*) FROM app.ledger WHERE job_id='${first.data.id}' AND event='SETTLE'`);assert.equal(ledger,'1');
 const invariant=sql(`SELECT count(*) FROM app.credit_accounts a WHERE reserved<>(SELECT coalesce(sum(amount),0) FROM app.reservations r WHERE r.user_id=a.user_id AND r.state='ACTIVE') OR balance<reserved OR reserved<0`);assert.equal(invariant,'0');report('real_worker_settlement_and_invariant',`completed after ${Math.round((Date.now()-start)/1000)}s`);
+assert.equal(sql(`SELECT count(*) FROM app.credit_accounts a WHERE a.balance<>(SELECT coalesce(sum(CASE WHEN l.event='GRANT' THEN l.amount WHEN l.event='SETTLE' THEN -l.amount ELSE 0 END),0) FROM app.ledger l WHERE l.user_id=a.user_id)`),'0');report('materialized_balances_match_ledger');
 console.log(JSON.stringify({result:'PASS',scope:'G1 initial integration; outage and crash checks separate'}));
