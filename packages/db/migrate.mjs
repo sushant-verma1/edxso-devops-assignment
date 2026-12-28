@@ -7,22 +7,25 @@ const quote = value => `'${value.replaceAll("'", "''")}'`;
 await client.connect();
 try {
   await client.query('BEGIN');
+  await client.query('SELECT pg_advisory_xact_lock($1)', [193711001]);
   for (const [role, password] of [['edxso_api', required('DB_API_PASSWORD')], ['edxso_worker', required('DB_WORKER_PASSWORD')]]) {
     const exists = await client.query('SELECT 1 FROM pg_roles WHERE rolname=$1', [role]);
     if (!exists.rowCount) await client.query(`CREATE ROLE ${role} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS PASSWORD ${quote(password)}`);
   }
-  for (const role of ['edxso_schema_owner', 'edxso_function_owner']) {
+  for (const role of ['edxso_schema_owner', 'edxso_function_owner', 'edxso_auth_owner', 'edxso_credit_owner', 'edxso_worker_owner']) {
     const exists = await client.query('SELECT 1 FROM pg_roles WHERE rolname=$1', [role]);
     if (!exists.rowCount) await client.query(`CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`);
   }
   await client.query('CREATE TABLE IF NOT EXISTS public.schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-  const applied = await client.query('SELECT 1 FROM public.schema_migrations WHERE version=$1', ['001']);
-  if (!applied.rowCount) {
-    await client.query(await readFile(new URL('./migrations/001.sql', import.meta.url), 'utf8'));
-    await client.query('INSERT INTO public.schema_migrations(version) VALUES ($1)', ['001']);
+  for (const version of ['001', '002', '003', '004']) {
+    const applied = await client.query('SELECT 1 FROM public.schema_migrations WHERE version=$1', [version]);
+    if (!applied.rowCount) {
+      await client.query(await readFile(new URL(`./migrations/${version}.sql`, import.meta.url), 'utf8'));
+      await client.query('INSERT INTO public.schema_migrations(version) VALUES ($1)', [version]);
+    }
   }
   await client.query('COMMIT');
-  console.log(JSON.stringify({ service: 'migration', event: 'complete', version: '001' }));
+  console.log(JSON.stringify({ service: 'migration', event: 'complete', version: '004' }));
 } catch (error) {
   await client.query('ROLLBACK');
   console.error(JSON.stringify({ service: 'migration', event: 'failed', code: error.code || 'unknown' }));

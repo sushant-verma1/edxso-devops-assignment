@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {createRequire} from 'node:module';
+import {base,docker,sql,sleep,until} from './helpers.mjs';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXE});
+const email=`browser-review-${crypto.randomBytes(6).toString('hex')}@example.invalid`;
+const password=`fixture-${crypto.randomBytes(18).toString('hex')}`;
+try{
+ const page=await browser.newPage();await page.goto(base);
+ await page.getByLabel('Email').fill(email);await page.getByLabel('Password (12+ characters)').fill(password);await page.getByRole('button',{name:'Register'}).click();await page.getByRole('heading',{name:'Generate'}).waitFor();
+ const responsePromise=page.waitForResponse(r=>r.url().endsWith('/api/generate')&&r.request().method()==='POST');
+ await page.getByLabel('Prompt').fill('Fictional private browser prompt');await page.getByRole('button',{name:'Generate (10 credits)'}).click();const id=(await (await responsePromise).json()).id;
+ await until(()=>sql(`SELECT state FROM app.jobs WHERE id='${id}'`)==='SUCCEEDED',240000);
+ await page.getByRole('button',{name:'View result'}).first().waitFor({timeout:15000});
+ let release,seen;const held=new Promise(resolve=>{release=resolve}),arrived=new Promise(resolve=>{seen=resolve});
+ await page.route('**/api/jobs/*/result',async route=>{const response=await route.fetch();seen();await held;await route.fulfill({response});});
+ await page.getByLabel('Prompt').fill('Private draft that must be cleared');await page.getByRole('button',{name:'View result'}).first().click();await arrived;
+ await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Sign in or register'}).waitFor();release();await sleep(1000);
+ assert.equal(await page.getByRole('status').textContent(),'');assert.equal(await page.getByText('Private draft that must be cleared').count(),0);
+ console.log(JSON.stringify({scenario:'logout_clears_private_state_and_discards_delayed_result',result:'PASS'}));
+ await page.getByLabel('Email').fill(email);await page.getByLabel('Password (12+ characters)').fill(password);await page.getByRole('button',{name:'Sign in'}).click();await page.getByRole('heading',{name:'Generate'}).waitFor();
+ docker('stop','worker');const secondResponse=page.waitForResponse(r=>r.url().endsWith('/api/generate')&&r.request().method()==='POST');
+ await page.getByLabel('Prompt').fill('Fictional failed retry fixture');await page.getByRole('button',{name:'Generate (10 credits)'}).click();const failed=(await (await secondResponse).json()).id;
+ sql(`UPDATE app.jobs SET created_at=clock_timestamp()-interval '16 minutes' WHERE id='${failed}'`);
+ assert.equal(sql(`BEGIN; SET LOCAL ROLE edxso_worker; SELECT app.worker_recover('${failed}',1,'age'); COMMIT;`),'t');docker('up','-d','worker');
+ await page.getByRole('button',{name:'Retry'}).first().waitFor({timeout:15000});
+ let dialogCount=0;page.on('dialog',d=>d.accept(dialogCount++===0?'Fictional retry intent':'  Fictional retry intent  '));const keys=[];let first=true;
+ await page.route('**/api/jobs/*/retry',async route=>{keys.push(route.request().headers()['idempotency-key']);if(first){first=false;await route.fetch();await route.abort('failed');}else await route.continue();});
+ await page.getByRole('button',{name:'Retry'}).first().click();await until(async()=>keys.length===1,15000);await page.getByRole('status').getByText(/fetch|network/i).waitFor({timeout:15000});
+ await page.getByRole('button',{name:'Retry'}).first().click();await until(async()=>keys.length===2,15000);assert.equal(keys[0],keys[1]);
+ await until(()=>sql(`SELECT count(*) FROM app.jobs WHERE parent_id='${failed}'`)==='1',30000);
+ console.log(JSON.stringify({scenario:'lost_retry_response_reuses_key_and_creates_one_job',result:'PASS'}));
+}finally{try{docker('up','-d','worker');}catch{}await browser.close();}

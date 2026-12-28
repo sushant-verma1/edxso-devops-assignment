@@ -1,6 +1,6 @@
 # Proposed trust boundaries
 
-No boundary has been implemented or tested.
+This is the target trust-boundary architecture. Phase 1 implements and tests parts of the API, worker and database boundaries locally; edge WAF, challenge, CI and full monitoring remain proposed. Consult the checkpoint for tested scope and limitations.
 
 ```mermaid
 flowchart LR

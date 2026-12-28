@@ -19,5 +19,7 @@ Phase 1 authorized by candidate. Codex is implementing the local stack and tests
 | Date | Tool | Phase 1 contribution | Agent-run verification | Independent candidate verification |
 |---|---|---|---|---|
 | 2026-12-29 IST | OpenAI Codex, GPT-6-based assistant | Implemented Compose, DB migrations/roles/RLS, API/session/credits, outbox and worker recovery, frontend, initial metrics, scripts and tests. Application code uses JS/JSX instead of the preferred TypeScript. | Real local HTTP/Postgres/Redis/browser/crash tests and retained failed startup attempt in docs/evidence/g1; G1 independent review pending. | PENDING |
+| 2026-12-29 IST | GPT-6.3 Astra, High reasoning, independent reviewer | Reviewed G1 commit edb8682 and identified fencing, prolonged-outage, DB restart, frontend privacy/idempotency, least privilege and test-isolation findings. | Verdict PARTIAL; Codex remediation and isolated regression in progress. | PENDING |
+| 2026-12-29 IST | OpenAI Codex, GPT-6-based assistant | Remediated first G1 review findings with forward SQL migrations, split reconciliation, narrower role grants, frontend/session corrections and isolated test harness. | Real local regression evidence and preserved failed attempts are in docs/evidence/g1; fresh independent review pending. | PENDING |
 
 All implementation claims and future results require actual evidence. Candidate is responsible for the final submission and disclosure accuracy.

@@ -1,0 +1,188 @@
+TIMESTAMP: 2026-12-29T04:24:57.5484897+05:30
+PROJECT: edxso-test-queue-4bc673e3d1; ORIGIN: http://localhost:18436; GROUP: queue
+COMMAND: docker compose -p edxso-test-queue-4bc673e3d1 up -d --build
+ Image edxso-test-queue-4bc673e3d1-api Building 
+ Image edxso-test-queue-4bc673e3d1-worker Building 
+ Image edxso-test-queue-4bc673e3d1-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.52kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 304B 0.0s done
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [worker internal] load .dockerignore
+#4 transferring context: 88B done
+#4 DONE 0.0s
+
+#5 [worker 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#5 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 transferring context: 7.02kB 0.0s done
+#6 DONE 0.0s
+
+#7 [api 2/6] WORKDIR /srv/app
+#7 CACHED
+
+#8 [api 3/6] COPY package*.json ./
+#8 CACHED
+
+#9 [migrate 4/6] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [worker 5/6] COPY . .
+#10 DONE 0.1s
+
+#10 [migrate 5/6] COPY . .
+#10 DONE 0.1s
+
+#11 [migrate 6/6] RUN npm run build
+#11 0.317 
+#11 0.317 > edxso-phase-zero@0.0.0 build
+#11 0.317 > vite build --config apps/web/vite.config.mjs
+#11 0.317 
+#11 0.524 vite v8.4.6 building client environment for production...
+#11 0.534 transforming...
+#11 0.587 ✓ 15 modules transformed.
+#11 0.622 rendering chunks...
+#11 0.673 computing gzip size...
+#11 0.679 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#11 0.679 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#11 0.679 dist/web/assets/index-DhINAnfz.js   223.02 kB │ gzip: 70.01 kB
+#11 0.679 
+#11 0.680 ✓ built in 153ms
+#11 DONE 0.7s
+
+#12 [worker] exporting to image
+#12 exporting layers
+#12 exporting layers 0.2s done
+#12 exporting manifest sha256:14f7293d4cdb38d8a95a22d56279e93f261303d17978f262beb266e9e32ff558 0.0s done
+#12 exporting config sha256:552746fc593eb6e44f3b54181967966b0f27c46e5153919c139012ad702ccb4f 0.0s done
+#12 exporting attestation manifest sha256:4a2c033fc5c739f6da0ea974347f48590d6732d6f05355d4543d3e57333e6a52 0.0s done
+#12 exporting manifest list sha256:c75030cd686f92417fbd4abde790a5af3f9b888fc737cd9daff7b21f089a6ab4 0.0s done
+#12 naming to docker.io/library/edxso-test-queue-4bc673e3d1-worker:latest done
+#12 unpacking to docker.io/library/edxso-test-queue-4bc673e3d1-worker:latest
+#12 unpacking to docker.io/library/edxso-test-queue-4bc673e3d1-worker:latest 0.1s done
+#12 DONE 0.5s
+
+#13 [api] exporting to image
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:aba162b5d41d3fd78572b0cc89fd2b5a0a1dbc4281a130c49b3de62945e3d39d 0.0s done
+#13 exporting config sha256:340be0d227e520550b633030dcd3cd93c41171f331dc6610971eb4d2aeb94a9d 0.0s done
+#13 exporting attestation manifest sha256:5b7ca30044f21002f1fa7ebb878b7ffe3babb7159053430fc7b976463b836f63 0.0s done
+#13 exporting manifest list sha256:9d45437781165de95facfa9a6cff71c6718639c2892d5f07702b8cdde72a5c20 0.0s done
+#13 naming to docker.io/library/edxso-test-queue-4bc673e3d1-api:latest 0.0s done
+#13 unpacking to docker.io/library/edxso-test-queue-4bc673e3d1-api:latest 0.1s done
+#13 DONE 0.5s
+
+#14 [migrate] exporting to image
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:b9b2c78a924545a275df554c4bb03aa6a21dc3e41be83bb7a74ef2d18bc11cda 0.0s done
+#14 exporting config sha256:4fe63ab29a53116175857683d495e7e418641a6be7e41a443cf160e435b53211 0.0s done
+#14 exporting attestation manifest sha256:1e134f1839dd29fb07e3aa4d5033efbed87e32df1196cdae2c726c5f2d452319 0.0s done
+#14 exporting manifest list sha256:526bafa90bcd4e12819e02874ab844f7e6eabfee6b7cabf575a42918c8c4514c 0.0s done
+#14 naming to docker.io/library/edxso-test-queue-4bc673e3d1-migrate:latest done
+#14 unpacking to docker.io/library/edxso-test-queue-4bc673e3d1-migrate:latest 0.1s done
+#14 DONE 0.5s
+
+#15 [api] resolving provenance for metadata file
+#15 DONE 0.1s
+
+#16 [migrate] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [worker] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image edxso-test-queue-4bc673e3d1-worker Built 
+ Image edxso-test-queue-4bc673e3d1-api Built 
+ Image edxso-test-queue-4bc673e3d1-migrate Built 
+ Network edxso-test-queue-4bc673e3d1_frontend Creating 
+ Network edxso-test-queue-4bc673e3d1_private Creating 
+ Network edxso-test-queue-4bc673e3d1_frontend Creating 
+ Volume edxso-test-queue-4bc673e3d1_redis_data Creating 
+ Network edxso-test-queue-4bc673e3d1_private Creating 
+ Volume edxso-test-queue-4bc673e3d1_pg_data Creating 
+ Volume edxso-test-queue-4bc673e3d1_pg_data Creating 
+ Volume edxso-test-queue-4bc673e3d1_redis_data Creating 
+ Volume edxso-test-queue-4bc673e3d1_pg_data Created 
+ Volume edxso-test-queue-4bc673e3d1_pg_data Created 
+ Volume edxso-test-queue-4bc673e3d1_redis_data Created 
+ Volume edxso-test-queue-4bc673e3d1_redis_data Created 
+ Network edxso-test-queue-4bc673e3d1_frontend Created 
+ Network edxso-test-queue-4bc673e3d1_frontend Created 
+ Network edxso-test-queue-4bc673e3d1_private Created 
+ Network edxso-test-queue-4bc673e3d1_private Created 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Creating 
+ Container edxso-test-queue-4bc673e3d1-db-1 Creating 
+ Container edxso-test-queue-4bc673e3d1-db-1 Created 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Creating 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Created 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Created 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Creating 
+ Container edxso-test-queue-4bc673e3d1-api-1 Creating 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Created 
+ Container edxso-test-queue-4bc673e3d1-api-1 Created 
+ Container edxso-test-queue-4bc673e3d1-db-1 Starting 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Starting 
+ Container edxso-test-queue-4bc673e3d1-db-1 Started 
+ Container edxso-test-queue-4bc673e3d1-db-1 Waiting 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Started 
+ Container edxso-test-queue-4bc673e3d1-db-1 Healthy 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Starting 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Started 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Waiting 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Waiting 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Waiting 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Healthy 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Exited 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Starting 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Exited 
+ Container edxso-test-queue-4bc673e3d1-api-1 Starting 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Started 
+ Container edxso-test-queue-4bc673e3d1-api-1 Started 
+COMMAND: node tests/integration/outbox.mjs
+{"scenario":"api_crash_after_commit_outbox_replayed","result":"PASS"}
+{"scenario":"published_delivery_loss_recovered_without_backlog_churn","result":"PASS"}
+{"scenario":"recovered_delivery_settles_once","result":"PASS"}
+COMMAND: node tests/integration/dispatcher-crash.mjs
+{"scenario":"dispatcher_killed_after_publish_before_ack_replays_same_generation","result":"PASS","detail":"isolated fixture trigger delayed acknowledgement"}
+COMMAND: node tests/integration/duplicate.mjs
+{"scenario":"actual_duplicate_bullmq_delivery","result":"PASS","detail":"duplicate completed as a no-op; one settlement retained"}
+COMMAND: node tests/integration/fairness.mjs
+{"scenario":"fair_reconciliation_batches_cover_120_fixtures","result":"PASS"}
+GROUP queue PASS
+COMMAND: docker compose -p edxso-test-queue-4bc673e3d1 down --volumes (only resources created by this run)
+ Container edxso-test-queue-4bc673e3d1-worker-1 Stopping 
+ Container edxso-test-queue-4bc673e3d1-api-1 Stopping 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Stopped 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Removing 
+ Container edxso-test-queue-4bc673e3d1-worker-1 Removed 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Stopping 
+ Container edxso-test-queue-4bc673e3d1-api-1 Stopped 
+ Container edxso-test-queue-4bc673e3d1-api-1 Removing 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Stopped 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Removing 
+ Container edxso-test-queue-4bc673e3d1-api-1 Removed 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Stopping 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Stopped 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Removing 
+ Container edxso-test-queue-4bc673e3d1-redis-1 Removed 
+ Container edxso-test-queue-4bc673e3d1-migrate-1 Removed 
+ Container edxso-test-queue-4bc673e3d1-db-1 Stopping 
+ Container edxso-test-queue-4bc673e3d1-db-1 Stopped 
+ Container edxso-test-queue-4bc673e3d1-db-1 Removing 
+ Container edxso-test-queue-4bc673e3d1-db-1 Removed 
+ Network edxso-test-queue-4bc673e3d1_frontend Removing 
+ Volume edxso-test-queue-4bc673e3d1_redis_data Removing 
+ Network edxso-test-queue-4bc673e3d1_private Removing 
+ Volume edxso-test-queue-4bc673e3d1_pg_data Removing 
+ Volume edxso-test-queue-4bc673e3d1_redis_data Removed 
+ Volume edxso-test-queue-4bc673e3d1_pg_data Removed 
+ Network edxso-test-queue-4bc673e3d1_private Removed 
+ Network edxso-test-queue-4bc673e3d1_frontend Removed 

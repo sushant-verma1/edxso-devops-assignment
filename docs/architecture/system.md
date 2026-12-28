@@ -1,6 +1,6 @@
 # Proposed system architecture
 
-All components are proposed; no services are running or verified.
+This is the target architecture. Phase 1 combines the frontend static-file server and API in one container, publishes it on localhost and has a separate worker, PostgreSQL and Redis. The edge WAF, dashboard, alerts and CI are proposed future components; consult the checkpoint for actual test results.
 
 ```mermaid
 flowchart LR

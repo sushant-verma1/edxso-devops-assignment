@@ -1,0 +1,194 @@
+TIMESTAMP: 2026-12-29T04:34:39.3444106+05:30
+PROJECT: edxso-test-core-ade5245dac; ORIGIN: http://localhost:18434; GROUP: core; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: docker compose -p edxso-test-core-ade5245dac up -d --build
+ Image edxso-test-core-ade5245dac-migrate Building 
+ Image edxso-test-core-ade5245dac-api Building 
+ Image edxso-test-core-ade5245dac-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.51kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 304B done
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [api internal] load .dockerignore
+#4 transferring context: 120B done
+#4 DONE 0.0s
+
+#5 [worker 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#5 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 transferring context: 5.04kB 0.0s done
+#6 transferring context: 5.04kB 0.0s done
+#6 DONE 0.0s
+
+#7 [migrate 2/6] WORKDIR /srv/app
+#7 CACHED
+
+#8 [migrate 3/6] COPY package*.json ./
+#8 CACHED
+
+#9 [migrate 4/6] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [migrate 5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [api 6/6] RUN npm run build
+#11 0.268 
+#11 0.268 > edxso-phase-zero@0.0.0 build
+#11 0.268 > vite build --config apps/web/vite.config.mjs
+#11 0.268 
+#11 0.462 vite v8.4.6 building client environment for production...
+#11 0.472 transforming...
+#11 0.522 ✓ 15 modules transformed.
+#11 0.559 rendering chunks...
+#11 0.596 computing gzip size...
+#11 0.600 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#11 0.600 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#11 0.600 dist/web/assets/index-cWkctzMs.js   223.04 kB │ gzip: 70.01 kB
+#11 0.600 
+#11 0.600 ✓ built in 137ms
+#11 DONE 0.6s
+
+#12 [api] exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:071778be93fd7e15bbb18d67ae8325e0642ffd53d0c50bc4a79df487f9241509 0.0s done
+#12 exporting config sha256:cf695047a52a692527530dfff131f98189d9647d0067b604d71788e9cad2363e 0.0s done
+#12 exporting attestation manifest sha256:8301ae6201c30d5edbf0d2a96aa48c676bd8af4eb747d4a3ba3073949ab4e037 0.0s done
+#12 exporting manifest list sha256:93bf1e07523e8b921dec399ae4af25925f51c92535601fc10c6b29b2ead15d4d
+#12 exporting manifest list sha256:93bf1e07523e8b921dec399ae4af25925f51c92535601fc10c6b29b2ead15d4d 0.0s done
+#12 naming to docker.io/library/edxso-test-core-ade5245dac-api:latest 0.0s done
+#12 unpacking to docker.io/library/edxso-test-core-ade5245dac-api:latest
+#12 unpacking to docker.io/library/edxso-test-core-ade5245dac-api:latest 0.1s done
+#12 DONE 0.4s
+
+#13 [worker] exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:aa03547c11bd2ca4214a665d83d1db6e6096b5f18ddd8472ff4831c188074de1 0.0s done
+#13 exporting config sha256:d658ade3efdfdf6d4991529486b239f34eb995053815c414af990e865e134e21 0.0s done
+#13 exporting attestation manifest sha256:eebd106731243a1af73534f061fdc31244b95e1a86e8aa29c09f9a8893e5e9c7 0.0s done
+#13 exporting manifest list sha256:cd495defb8266977695b07f331a829b4553b34ae3ed46d4456fbab0db3f14ab9 0.0s done
+#13 naming to docker.io/library/edxso-test-core-ade5245dac-worker:latest done
+#13 unpacking to docker.io/library/edxso-test-core-ade5245dac-worker:latest 0.1s done
+#13 DONE 0.4s
+
+#14 [migrate] exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:4e3eb9f33c884ac3f796fa8ed1e6d6063f188ce86c74869506ac467f775db2e7 0.0s done
+#14 exporting config sha256:8aab913b15c0966abb7455b643596f27079ab41b2a8900fecda0456f8814bf47 0.0s done
+#14 exporting attestation manifest sha256:dec8c28677f55a5c6856e43870c6247270835a7a35b3b86ff020917572892cee 0.0s done
+#14 exporting manifest list sha256:634ca73b108debb712972acf083b15324b50aaf678caecd659d614be17a7103f 0.0s done
+#14 naming to docker.io/library/edxso-test-core-ade5245dac-migrate:latest done
+#14 unpacking to docker.io/library/edxso-test-core-ade5245dac-migrate:latest 0.1s done
+#14 DONE 0.4s
+
+#15 [worker] resolving provenance for metadata file
+#15 DONE 0.1s
+
+#16 [migrate] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [api] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image edxso-test-core-ade5245dac-api Built 
+ Image edxso-test-core-ade5245dac-worker Built 
+ Image edxso-test-core-ade5245dac-migrate Built 
+ Network edxso-test-core-ade5245dac_frontend Creating 
+ Volume edxso-test-core-ade5245dac_pg_data Creating 
+ Volume edxso-test-core-ade5245dac_pg_data Creating 
+ Network edxso-test-core-ade5245dac_frontend Creating 
+ Volume edxso-test-core-ade5245dac_redis_data Creating 
+ Network edxso-test-core-ade5245dac_private Creating 
+ Volume edxso-test-core-ade5245dac_redis_data Creating 
+ Network edxso-test-core-ade5245dac_private Creating 
+ Volume edxso-test-core-ade5245dac_redis_data Created 
+ Volume edxso-test-core-ade5245dac_redis_data Created 
+ Volume edxso-test-core-ade5245dac_pg_data Created 
+ Volume edxso-test-core-ade5245dac_pg_data Created 
+ Network edxso-test-core-ade5245dac_frontend Created 
+ Network edxso-test-core-ade5245dac_frontend Created 
+ Network edxso-test-core-ade5245dac_private Created 
+ Network edxso-test-core-ade5245dac_private Created 
+ Container edxso-test-core-ade5245dac-redis-1 Creating 
+ Container edxso-test-core-ade5245dac-db-1 Creating 
+ Container edxso-test-core-ade5245dac-redis-1 Created 
+ Container edxso-test-core-ade5245dac-db-1 Created 
+ Container edxso-test-core-ade5245dac-migrate-1 Creating 
+ Container edxso-test-core-ade5245dac-migrate-1 Created 
+ Container edxso-test-core-ade5245dac-worker-1 Creating 
+ Container edxso-test-core-ade5245dac-api-1 Creating 
+ Container edxso-test-core-ade5245dac-worker-1 Created 
+ Container edxso-test-core-ade5245dac-api-1 Created 
+ Container edxso-test-core-ade5245dac-redis-1 Starting 
+ Container edxso-test-core-ade5245dac-db-1 Starting 
+ Container edxso-test-core-ade5245dac-redis-1 Started 
+ Container edxso-test-core-ade5245dac-db-1 Started 
+ Container edxso-test-core-ade5245dac-db-1 Waiting 
+ Container edxso-test-core-ade5245dac-db-1 Healthy 
+ Container edxso-test-core-ade5245dac-migrate-1 Starting 
+ Container edxso-test-core-ade5245dac-migrate-1 Started 
+ Container edxso-test-core-ade5245dac-migrate-1 Waiting 
+ Container edxso-test-core-ade5245dac-migrate-1 Waiting 
+ Container edxso-test-core-ade5245dac-redis-1 Waiting 
+ Container edxso-test-core-ade5245dac-migrate-1 Exited 
+ Container edxso-test-core-ade5245dac-api-1 Starting 
+ Container edxso-test-core-ade5245dac-migrate-1 Exited 
+ Container edxso-test-core-ade5245dac-redis-1 Healthy 
+ Container edxso-test-core-ade5245dac-worker-1 Starting 
+ Container edxso-test-core-ade5245dac-api-1 Started 
+ Container edxso-test-core-ade5245dac-worker-1 Started 
+COMMAND: node tests/integration/g1.mjs
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 10ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 34s"}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+COMMAND: node tests/integration/security.mjs
+{"scenario":"csrf_restricted_roles_rls_pool_reset","result":"PASS"}
+{"scenario":"server_verified_admin_role","result":"PASS"}
+{"scenario":"session_rotation_revokes_previous_session","result":"PASS"}
+{"scenario":"logout_and_expired_session","result":"PASS"}
+COMMAND: node tests/integration/browser-review.mjs
+{"scenario":"logout_clears_private_state_and_discards_delayed_result","result":"PASS"}
+{"scenario":"lost_retry_response_reuses_key_and_creates_one_job","result":"PASS"}
+GROUP core PASS
+COMMAND: docker compose -p edxso-test-core-ade5245dac down --volumes (only resources created by this run)
+ Container edxso-test-core-ade5245dac-api-1 Stopping 
+ Container edxso-test-core-ade5245dac-worker-1 Stopping 
+ Container edxso-test-core-ade5245dac-worker-1 Stopped 
+ Container edxso-test-core-ade5245dac-worker-1 Removing 
+ Container edxso-test-core-ade5245dac-worker-1 Removed 
+ Container edxso-test-core-ade5245dac-redis-1 Stopping 
+ Container edxso-test-core-ade5245dac-api-1 Stopped 
+ Container edxso-test-core-ade5245dac-api-1 Removing 
+ Container edxso-test-core-ade5245dac-api-1 Removed 
+ Container edxso-test-core-ade5245dac-migrate-1 Stopping 
+ Container edxso-test-core-ade5245dac-migrate-1 Stopped 
+ Container edxso-test-core-ade5245dac-migrate-1 Removing 
+ Container edxso-test-core-ade5245dac-redis-1 Stopped 
+ Container edxso-test-core-ade5245dac-redis-1 Removing 
+ Container edxso-test-core-ade5245dac-migrate-1 Removed 
+ Container edxso-test-core-ade5245dac-db-1 Stopping 
+ Container edxso-test-core-ade5245dac-redis-1 Removed 
+ Container edxso-test-core-ade5245dac-db-1 Stopped 
+ Container edxso-test-core-ade5245dac-db-1 Removing 
+ Container edxso-test-core-ade5245dac-db-1 Removed 
+ Network edxso-test-core-ade5245dac_private Removing 
+ Volume edxso-test-core-ade5245dac_redis_data Removing 
+ Network edxso-test-core-ade5245dac_frontend Removing 
+ Volume edxso-test-core-ade5245dac_pg_data Removing 
+ Volume edxso-test-core-ade5245dac_redis_data Removed 
+ Volume edxso-test-core-ade5245dac_pg_data Removed 
+ Network edxso-test-core-ade5245dac_private Removed 
+ Network edxso-test-core-ade5245dac_frontend Removed 
