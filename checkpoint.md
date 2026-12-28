@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 0 — PARTIAL; fresh independent review and candidate approval pending  
+**Current phase:** Phase 0 — technical G0 PASS; candidate approval and independent verification pending  
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Obtain fresh GPT-6.3 Astra High independent review of the corrected stack, then await candidate approval before Phase 1.
+**Next action:** Await candidate approval before starting Phase 1; candidate independent verification remains pending.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -39,7 +39,7 @@ Never check off a gate because files merely exist, static code appears plausible
 
 | Gate | Target window | Initial status | Required verified result | Evidence / commit |
 |---|---|---|---|---|
-| G0 | 0–8h | PARTIAL | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Pending |
+| G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approval pending |
 | G1 | 8–24h | NOT STARTED | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | Pending |
 | G2 | 24–38h | NOT STARTED | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Pending |
 | G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
@@ -106,6 +106,7 @@ Use actual test cases, commands, commit IDs, output paths and results in the gat
 |---|---|---|---|---|---|---|
 | G0-env-1 | G0 | Local executable versions and Docker connection inspected; no application/runtime test | Commands and observations in G0 report below | Local Windows; no Git commit | Docker engine unavailable; environment verification incomplete | checkpoint.md |
 | G0-env-2 | G0 | Engine, version pins, image binaries, diagrams and module resolution checked; no application test | See exact commands and sanitized outputs in evidence directory | Windows, Docker Desktop 4.90.0; baseline bdb0bbf plus working-tree remediation | Docker and direct dependency checks successful; fresh review pending | docs/evidence/g0/ |
+| G0-review-1 | G0 | Fresh independent assessment of corrected design, pins, environment and diagrams | GPT-6.3 Astra, High reasoning; reviewer inspected assignment, repository and evidence | Reviewed commit 382fc260a643b7a719e9f49ad8293e9fc8371b1d | PASS; no unresolved G0 findings; human verification pending | This gate report and docs/evidence/g0/ |
 
 Recommended evidence naming: docs/evidence/<gate>/<date>-<scenario>.<ext>. Preserve raw sanitized outputs, screenshot timestamps and source chart/diagram files. Never record secrets or real personal data.
 
@@ -155,7 +156,7 @@ No application code or runtime verification has been performed. Phase 0 design a
 
 ## G0 environment remediation — current status
 
-The earlier G0 report and review entries are historical; the current results below supersede their Docker, npm and Git observations. Gate remains **PARTIAL pending the required fresh independent review** and candidate approval remains separate.
+The earlier G0 report and review entries are historical; the results below supersede their Docker, npm and Git observations. The later fresh review recorded below grants a technical G0 PASS; candidate approval remains separate.
 
 - Docker Desktop was started by the candidate. Sandboxed `docker version` got named-pipe permission denied; outside the sandbox Docker Desktop 4.90.0 / engine 29.7.2 linux/amd64 and Compose v5.5.1 responded. No manual startup remains necessary. A disposable pinned Node container reported v24.24.0.
 - Host `C:\Program Files\nodejs\node.exe` reports v22.14.0; direct `C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js` reports 10.9.2. Unqualified PowerShell/npm.cmd wrappers may follow a prefix into the separately installed roaming npm 11.10.0; the PowerShell wrapper also saw a sandbox pipe denial. Use the explicit executable and CLI path in stack-versions.md. No system-wide installation or account configuration was changed.
@@ -176,3 +177,10 @@ The earlier G0 report and review entries are historical; the current results bel
 
 - Reviewed `b70481fb54c4f7d931afdcb0ce554c021e0ff495`: **PARTIAL**, no Critical findings. High: Prometheus 3.13.5 predates security fixes. Medium: k6 2.3.0 is superseded under the upstream release policy. Low: update review history. All other previous High findings were resolved at G0, per reviewer; no application behavior was verified.
 - Primary pinned Prometheus 3.13.7 and k6 2.4.0, updated the repeatable environment script and recorded official registry digest output in `prometheus-refresh.txt` and `k6-refresh.txt`. Earlier evidence is retained as historical. A fresh independent High review of the corrected revision is required; candidate approval remains separate.
+
+### Final independent G0 assessment — 2026-12-29 IST
+
+- Reviewer: GPT-6.3 Astra, High reasoning; dedicated fresh assessment, no file changes. Reviewed commit `382fc260a643b7a719e9f49ad8293e9fc8371b1d` and the original five-page assignment.
+- Verdict: **PASS for G0 technical criteria**. No unresolved Critical, High, Medium or Low G0 findings. Reviewer verified the prior dependency and supported-image findings, nine direct installed/locked package versions, BullMQ resolving ioredis 6.2.0, seven image digests against recorded manifests, Docker 29.7.2, Compose v5.5.1, and both diagrams' legibility. Reviewer assessed all official weighted criteria and found no unresolved G0 design conflict in credits, authentication, queue recovery or the detector budget.
+- Scope limit: this is a design and environment gate only. No application behavior, WAF effectiveness, scans, monitoring/alert timings or load results were demonstrated. The challenge remains a future implementation decision and must be validated in its phase.
+- Candidate independent verification: **PENDING**. Candidate approval to begin Phase 1: **PENDING**. No external deployment, publication or submission is authorized by this verdict. The review-record-only update after the reviewed commit does not change the assessed design or stack.
