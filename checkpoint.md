@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 0 — PARTIAL; candidate review and environment verification pending  
+**Current phase:** Phase 0 — PARTIAL; fresh independent review and candidate approval pending  
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Review proposed design, restore Docker engine, verify/pin dependencies, and approve Phase 1.
+**Next action:** Obtain fresh GPT-6.3 Astra High independent review of the corrected stack, then await candidate approval before Phase 1.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -105,6 +105,7 @@ Use actual test cases, commands, commit IDs, output paths and results in the gat
 | ID | Gate/task | What was verified | Command / method | Environment / commit | Result | Path |
 |---|---|---|---|---|---|---|
 | G0-env-1 | G0 | Local executable versions and Docker connection inspected; no application/runtime test | Commands and observations in G0 report below | Local Windows; no Git commit | Docker engine unavailable; environment verification incomplete | checkpoint.md |
+| G0-env-2 | G0 | Engine, version pins, image binaries, diagrams and module resolution checked; no application test | See exact commands and sanitized outputs in evidence directory | Windows, Docker Desktop 4.90.0; baseline bdb0bbf plus working-tree remediation | Docker and direct dependency checks successful; fresh review pending | docs/evidence/g0/ |
 
 Recommended evidence naming: docs/evidence/<gate>/<date>-<scenario>.<ext>. Preserve raw sanitized outputs, screenshot timestamps and source chart/diagram files. Never record secrets or real personal data.
 
@@ -163,3 +164,10 @@ The earlier G0 report and review entries are historical; the current results bel
 - Both Mermaid sources rendered to SVG and 3200px-wide PNGs with pinned Mermaid and local Chromium; both were visually inspected at full resolution. Render using `docs/architecture/render.cjs`, with `PLAYWRIGHT_MODULE=C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright` and `BROWSER_EXE=C:\Users\user\.cache\puppeteer\chrome\win64-152.0.7977.75\chrome-win64\chrome.exe`; outputs are in docs/architecture. They remain proposed architecture, not deployment evidence.
 - Sanitized check outputs: docs/evidence/g0/environment-output.txt, npm-metadata.txt and image-version-output.txt. Commands are documented in the output and verify-environment.ps1. Evidence covers versions and manifests, not application tests, scans or security claims.
 - Required review: spawn a fresh GPT-6.3 Astra with High reasoning after these changes and record its verdict; candidate independent verification remains PENDING. No Phase 1 without G0 PASS and separate candidate approval.
+
+### GPT-6.3 Astra High assessment and remediation — 2026-12-29 IST
+
+- Reviewed commit `bdb0bbfd0d252a4d2d467dbc81644ac98b1f5eeb`; verdict **PARTIAL**, no Critical findings. High: missing BullMQ Redis client; unsupported/outdated Grafana, Prometheus, Redis and k6 image selections. Low: stale status/evidence wording and incomplete review timestamps. Reviewer independently verified prior diagrams readable, Docker connectivity, npm paths, Git and weighted criteria. Later-phase implementation remains unverified and is not a G0 result.
+- Primary correction: pinned `ioredis@6.2.0` using explicit `node.exe npm-cli.js install ioredis@6.2.0 --save-exact --ignore-scripts --offline=false --fetch-retries=0 --fetch-timeout=20000 --cache .npm-cache --no-audit --no-fund`; the lockfile now includes it. `docs/evidence/g0/bullmq-client-check.txt` shows BullMQ resolves it. Sandboxed process denial is retained separately as `bullmq-client-sandbox.txt`.
+- Replaced Grafana, Prometheus, Redis and k6 selections with maintained versions and digest-pinned manifests, documented in stack-versions.md; fresh registry outputs are in `monitoring-refresh.txt`. Old evidence remains historical and does not represent the new pins. Status and evidence index clarified; older review timestamps unavailable rather than invented. The latest review began after initial local commit bdb0bbf and reported by 03:50 IST; subsequent corrections are in the working tree pending commit and fresh review.
+- Outstanding: fresh independent GPT-6.3 Astra High review of corrections and separate candidate approval. No app, queue, WAF controls, dashboard, workload or security results have been claimed.

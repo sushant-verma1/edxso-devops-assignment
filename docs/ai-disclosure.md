@@ -8,5 +8,8 @@
 | Session date | GPT-6.3 Astra fresh independent reviewer via Codex | Evaluated the updated queue and monitoring design; primary clarified expired-claim handling and receiver timing | Reviewer reported PARTIAL; follow-up review pending, no runtime verification | PENDING |
 | Session date | GPT-6.3 Astra fresh independent reviewer via Codex | Reviewed latest G0 design corrections and remaining blockers against weighted criteria | Reviewer reported PARTIAL; no runtime verification; future fresh review required after blockers are resolved | PENDING |
 | Session date | OpenAI Codex, GPT-6-based assistant; exact model variant not provided | Diagnosed Docker and npm resolution; initialized Git; selected and locked direct dependencies and image digests; rendered and inspected diagrams; recorded sanitized environment evidence | Local command outputs in docs/evidence/g0; no application or WAF integration tests; fresh GPT-6.3 Astra High review pending | PENDING |
+| 2026-12-29 IST | GPT-6.3 Astra, High reasoning, independent assessment reviewer | Reviewed G0 commit bdb0bbf against EDXSO's weighted criteria; identified missing Redis client and outdated image selections | Verdict PARTIAL; primary corrected proposed pins and recorded module/registry checks; fresh review required | PENDING |
+
+The earlier entries labeled “Session date” lack a verified local timestamp; no date is inferred for them. Candidate review remains PENDING.
 
 All implementation claims and future results require actual evidence. Candidate is responsible for the final submission and disclosure accuracy.

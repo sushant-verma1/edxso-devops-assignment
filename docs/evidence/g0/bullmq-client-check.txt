@@ -1,0 +1,11 @@
+COMMAND: explicit npm-cli.js ls bullmq ioredis
+edxso-phase-zero@0.0.0 C:\Users\user\Downloads\assesment
+├─┬ bullmq@6.9.3
+│ └── ioredis@6.2.0 deduped
+└── ioredis@6.2.0
+
+COMMAND: node resolve ioredis from bullmq location
+BullMQ resolves ioredis: true
+ioredis version: 6.2.0
+COMMAND: local timestamp
+2026-12-29T03:50:48.3688478+05:30

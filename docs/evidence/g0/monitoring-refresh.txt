@@ -1,0 +1,16 @@
+COMMAND: docker buildx imagetools inspect prom/prometheus:v3.13.5
+Name:      docker.io/prom/prometheus:v3.13.5
+MediaType: application/vnd.docker.distribution.manifest.list.v2+json
+Digest:    sha256:aafa9d694e6a883c02db516d9f6e5b84e14195f49a2a6456a4cca815edda72b9
+COMMAND: docker buildx imagetools inspect grafana/grafana:13.3.4
+Name:      docker.io/grafana/grafana:13.3.4
+MediaType: application/vnd.docker.distribution.manifest.list.v2+json
+Digest:    sha256:c6919b5b2ffb5faddc76c9080460a7048ae24b88978458248756841e510121b5
+COMMAND: docker buildx imagetools inspect redis:8.2.13-bookworm
+Name:      docker.io/library/redis:8.2.13-bookworm
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:af882a19a8c1a631440473ac3442aa399d0c3440a8f2634e74f3e8926d8038a8
+COMMAND: docker buildx imagetools inspect grafana/k6:2.3.0
+Name:      docker.io/grafana/k6:2.3.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8
