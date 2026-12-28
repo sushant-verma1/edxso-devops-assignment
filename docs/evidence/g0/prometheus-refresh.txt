@@ -1,0 +1,4 @@
+COMMAND: docker buildx imagetools inspect prom/prometheus:v3.13.7
+Name:      docker.io/prom/prometheus:v3.13.7
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9

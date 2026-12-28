@@ -1,0 +1,4 @@
+COMMAND: docker buildx imagetools inspect grafana/k6:2.4.0
+Name:      docker.io/grafana/k6:2.4.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276

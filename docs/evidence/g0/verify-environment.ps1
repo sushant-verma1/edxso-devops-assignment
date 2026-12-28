@@ -17,7 +17,7 @@ Run-Checked 'docker compose version' { docker compose version }
 Run-Checked 'git --version' { git --version }
 foreach ($image in @(
   'node:24.24.0-bookworm-slim', 'postgres:17.12-bookworm', 'redis:8.2.13-bookworm',
-  'prom/prometheus:v3.13.5', 'grafana/grafana:13.3.4', 'grafana/k6:2.3.0',
+  'prom/prometheus:v3.13.7', 'grafana/grafana:13.3.4', 'grafana/k6:2.4.0',
   'owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts'
 )) {
     Run-Checked "docker buildx imagetools inspect $image" {
