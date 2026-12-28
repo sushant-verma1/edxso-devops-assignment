@@ -14,4 +14,10 @@
 
 The earlier entries labeled “Session date” lack a verified local timestamp; no date is inferred for them. Candidate review remains PENDING.
 
+Phase 1 authorized by candidate. Codex is implementing the local stack and tests; independent human verification remains PENDING. Actual files, test results and independent reviewer verdict will be appended as work progresses.
+
+| Date | Tool | Phase 1 contribution | Agent-run verification | Independent candidate verification |
+|---|---|---|---|---|
+| 2026-12-29 IST | OpenAI Codex, GPT-6-based assistant | Implemented Compose, DB migrations/roles/RLS, API/session/credits, outbox and worker recovery, frontend, initial metrics, scripts and tests. Application code uses JS/JSX instead of the preferred TypeScript. | Real local HTTP/Postgres/Redis/browser/crash tests and retained failed startup attempt in docs/evidence/g1; G1 independent review pending. | PENDING |
+
 All implementation claims and future results require actual evidence. Candidate is responsible for the final submission and disclosure accuracy.

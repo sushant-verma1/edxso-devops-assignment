@@ -1,0 +1,75 @@
+name: edxso-local
+services:
+  db:
+    image: postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    environment:
+      POSTGRES_USER: migration_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Set DB_OWNER_PASSWORD in .env}
+      POSTGRES_DB: edxso
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U migration_owner -d edxso"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:8.2.13-bookworm@sha256:af882a19a8c1a631440473ac3442aa399d0c3440a8f2634e74f3e8926d8038a8
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    networks: [private]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    command: ["node", "packages/db/migrate.mjs"]
+    environment:
+      DB_HOST: db
+      DB_NAME: edxso
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?Required}
+      DB_API_PASSWORD: ${DB_API_PASSWORD:?Required}
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?Required}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [private]
+    restart: "no"
+  api:
+    build: .
+    command: ["node", "apps/api/server.mjs"]
+    environment:
+      DB_HOST: db
+      DB_NAME: edxso
+      DB_API_PASSWORD: ${DB_API_PASSWORD:?Required}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:18431}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      NODE_ENV: production
+    ports: ["127.0.0.1:${APP_PORT:-18431}:8080"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [private, frontend]
+  worker:
+    build: .
+    command: ["node", "apps/worker/worker.mjs"]
+    environment:
+      DB_HOST: db
+      DB_NAME: edxso
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?Required}
+      REDIS_HOST: redis
+      SIMULATION_SECONDS: ${SIMULATION_SECONDS:-30}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    networks: [private]
+networks:
+  private:
+    internal: true
+  frontend: {}
+volumes:
+  pg_data:
+  redis_data:

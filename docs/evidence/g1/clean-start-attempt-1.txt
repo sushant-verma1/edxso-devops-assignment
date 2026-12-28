@@ -1,0 +1,176 @@
+COMMAND: docker compose -p edxso-g1-rehearsal up -d --build
+ Image edxso-g1-rehearsal-migrate Building 
+ Image edxso-g1-rehearsal-api Building 
+ Image edxso-g1-rehearsal-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.47kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 304B done
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 88B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 DONE 0.0s
+
+#6 [worker 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 DONE 0.0s
+
+#5 [api internal] load build context
+#5 transferring context: 13.49kB done
+#5 DONE 0.0s
+
+#7 [worker 2/6] WORKDIR /srv/app
+#7 CACHED
+
+#8 [worker 3/6] COPY package*.json ./
+#8 CACHED
+
+#9 [worker 4/6] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [worker 5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [migrate 6/6] RUN npm run build
+#11 0.279 
+#11 0.279 > edxso-phase-zero@0.0.0 build
+#11 0.279 > vite build --config apps/web/vite.config.mjs
+#11 0.279 
+#11 0.475 vite v8.4.6 building client environment for production...
+#11 0.486 transforming...
+#11 0.540 ✓ 15 modules transformed.
+#11 0.574 rendering chunks...
+#11 0.611 computing gzip size...
+#11 0.615 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#11 0.615 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#11 0.615 dist/web/assets/index-umRWCPXO.js   221.99 kB │ gzip: 69.72 kB
+#11 0.615 
+#11 0.616 ✓ built in 140ms
+#11 DONE 0.7s
+
+#12 [api] exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:b9512a9aaffc6bc762eee8626d11f666c9421d129ce263e1d34e0254e7089410 0.0s done
+#12 exporting config sha256:5c44b7a366f8fe343380263fa85aebe41c97261f778203fcd13144d65e583f8d 0.0s done
+#12 exporting attestation manifest sha256:16abe72646e875f27cdff717eab0303c4b1995d8ba50e9b66a36b8bbdea32ae4 0.0s done
+#12 exporting manifest list sha256:5171b98e527f1d63904ed265a8aea6c5b20b3a1943ba2ba9831ceb0a57823cdc 0.0s done
+#12 naming to docker.io/library/edxso-g1-rehearsal-api:latest done
+#12 unpacking to docker.io/library/edxso-g1-rehearsal-api:latest
+#12 unpacking to docker.io/library/edxso-g1-rehearsal-api:latest 0.1s done
+#12 DONE 0.4s
+
+#13 [migrate] exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:280744dc296a39bf0e7c0b12dd2b2644ed4b618a0e060160fc9d71f1cc66b5bf 0.0s done
+#13 exporting config sha256:7482c8549318fe48047edb8811578c84e6678b2aa609867412831398b81b5742 0.0s done
+#13 exporting attestation manifest sha256:2738945a41b58bde8cd67df6dd7e8b5757dbacef9c27b44de587c3d145d51717 0.0s done
+#13 exporting manifest list sha256:bf892fc61850746bc61f262063c2b0046ec604419046bf46c683071d3bf5ef9e 0.0s done
+#13 naming to docker.io/library/edxso-g1-rehearsal-migrate:latest done
+#13 unpacking to docker.io/library/edxso-g1-rehearsal-migrate:latest 0.1s done
+#13 DONE 0.4s
+
+#14 [worker] exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:eed71ea01b54ca8dd3958594fb1107acf53a3ba93fd9d48d0392e6bf4c02e701 0.0s done
+#14 exporting config sha256:bc555a5a99e805bd949f252537897b85973f9e46dfa987e5c905bde2ed78d0d4 0.0s done
+#14 exporting attestation manifest sha256:f4e02edaa61883106293591343e7e8cd6fe3614489ce1eb4c3a2110b4acc4004 0.0s done
+#14 exporting manifest list sha256:6e78e3fae203ccc94a91863e8a37f400efe6744759038e13e7bab94fe6e4ffd6 0.0s done
+#14 naming to docker.io/library/edxso-g1-rehearsal-worker:latest done
+#14 unpacking to docker.io/library/edxso-g1-rehearsal-worker:latest 0.1s done
+#14 DONE 0.4s
+
+#15 [migrate] resolving provenance for metadata file
+#15 DONE 0.1s
+
+#16 [worker] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [api] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image edxso-g1-rehearsal-migrate Built 
+ Image edxso-g1-rehearsal-worker Built 
+ Image edxso-g1-rehearsal-api Built 
+ Network edxso-g1-rehearsal_frontend Creating 
+ Network edxso-g1-rehearsal_private Creating 
+ Volume edxso-g1-rehearsal_redis_data Creating 
+ Network edxso-g1-rehearsal_frontend Creating 
+ Volume edxso-g1-rehearsal_redis_data Creating 
+ Volume edxso-g1-rehearsal_pg_data Creating 
+ Network edxso-g1-rehearsal_private Creating 
+ Volume edxso-g1-rehearsal_pg_data Creating 
+ Volume edxso-g1-rehearsal_redis_data Created 
+ Volume edxso-g1-rehearsal_redis_data Created 
+ Volume edxso-g1-rehearsal_pg_data Created 
+ Volume edxso-g1-rehearsal_pg_data Created 
+ Network edxso-g1-rehearsal_frontend Created 
+ Network edxso-g1-rehearsal_frontend Created 
+ Network edxso-g1-rehearsal_private Created 
+ Network edxso-g1-rehearsal_private Created 
+ Container edxso-g1-rehearsal-redis-1 Creating 
+ Container edxso-g1-rehearsal-db-1 Creating 
+ Container edxso-g1-rehearsal-db-1 Created 
+ Container edxso-g1-rehearsal-migrate-1 Creating 
+ Container edxso-g1-rehearsal-redis-1 Created 
+ Container edxso-g1-rehearsal-migrate-1 Created 
+ Container edxso-g1-rehearsal-worker-1 Creating 
+ Container edxso-g1-rehearsal-api-1 Creating 
+ Container edxso-g1-rehearsal-api-1 Created 
+ Container edxso-g1-rehearsal-worker-1 Created 
+ Container edxso-g1-rehearsal-redis-1 Starting 
+ Container edxso-g1-rehearsal-db-1 Starting 
+ Container edxso-g1-rehearsal-redis-1 Started 
+ Container edxso-g1-rehearsal-db-1 Started 
+ Container edxso-g1-rehearsal-db-1 Waiting 
+ Container edxso-g1-rehearsal-db-1 Healthy 
+ Container edxso-g1-rehearsal-migrate-1 Starting 
+ Container edxso-g1-rehearsal-migrate-1 Started 
+ Container edxso-g1-rehearsal-migrate-1 Waiting 
+ Container edxso-g1-rehearsal-redis-1 Waiting 
+ Container edxso-g1-rehearsal-migrate-1 Waiting 
+ Container edxso-g1-rehearsal-migrate-1 Exited 
+ Container edxso-g1-rehearsal-api-1 Starting 
+ Container edxso-g1-rehearsal-migrate-1 Exited 
+ Container edxso-g1-rehearsal-redis-1 Healthy 
+ Container edxso-g1-rehearsal-worker-1 Starting 
+ Container edxso-g1-rehearsal-api-1 Started 
+ Container edxso-g1-rehearsal-worker-1 Started 
+CLEAN_START_READY PASS
+COMMAND: docker compose -p edxso-g1-rehearsal down --volumes (rehearsal-created resources only)
+ Container edxso-g1-rehearsal-api-1 Stopping 
+ Container edxso-g1-rehearsal-worker-1 Stopping 
+ Container edxso-g1-rehearsal-worker-1 Stopped 
+ Container edxso-g1-rehearsal-worker-1 Removing 
+ Container edxso-g1-rehearsal-worker-1 Removed 
+ Container edxso-g1-rehearsal-redis-1 Stopping 
+ Container edxso-g1-rehearsal-redis-1 Stopped 
+ Container edxso-g1-rehearsal-redis-1 Removing 
+ Container edxso-g1-rehearsal-redis-1 Removed 
+ Container edxso-g1-rehearsal-api-1 Stopped 
+ Container edxso-g1-rehearsal-api-1 Removing 
+ Container edxso-g1-rehearsal-api-1 Removed 
+ Container edxso-g1-rehearsal-migrate-1 Stopping 
+ Container edxso-g1-rehearsal-migrate-1 Stopped 
+ Container edxso-g1-rehearsal-migrate-1 Removing 
+ Container edxso-g1-rehearsal-migrate-1 Removed 
+ Container edxso-g1-rehearsal-db-1 Stopping 
+ Container edxso-g1-rehearsal-db-1 Stopped 
+ Container edxso-g1-rehearsal-db-1 Removing 
+ Container edxso-g1-rehearsal-db-1 Removed 
+ Volume edxso-g1-rehearsal_redis_data Removing 
+ Network edxso-g1-rehearsal_private Removing 
+ Network edxso-g1-rehearsal_frontend Removing 
+ Volume edxso-g1-rehearsal_pg_data Removing 
+ Volume edxso-g1-rehearsal_redis_data Removed 
+ Volume edxso-g1-rehearsal_pg_data Removed 
+ Network edxso-g1-rehearsal_private Removed 
+ Network edxso-g1-rehearsal_frontend Removed 

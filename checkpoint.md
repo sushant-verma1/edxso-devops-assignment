@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 0 — technical G0 PASS; candidate approval and independent verification pending  
+**Current phase:** Phase 1 — IN PROGRESS; candidate approved G0 and authorized Phase 1  
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Await candidate approval before starting Phase 1; candidate independent verification remains pending.
+**Next action:** Implement and verify G1 locally, then obtain the required independent GPT-6.3 Astra High review. Candidate independent verification remains pending.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -40,7 +40,7 @@ Never check off a gate because files merely exist, static code appears plausible
 | Gate | Target window | Initial status | Required verified result | Evidence / commit |
 |---|---|---|---|---|
 | G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approval pending |
-| G1 | 8–24h | NOT STARTED | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | Pending |
+| G1 | 8–24h | IN PROGRESS | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | Pending |
 | G2 | 24–38h | NOT STARTED | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Pending |
 | G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
 | G4 | 48–64h | NOT STARTED | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
@@ -184,3 +184,21 @@ The earlier G0 report and review entries are historical; the results below super
 - Verdict: **PASS for G0 technical criteria**. No unresolved Critical, High, Medium or Low G0 findings. Reviewer verified the prior dependency and supported-image findings, nine direct installed/locked package versions, BullMQ resolving ioredis 6.2.0, seven image digests against recorded manifests, Docker 29.7.2, Compose v5.5.1, and both diagrams' legibility. Reviewer assessed all official weighted criteria and found no unresolved G0 design conflict in credits, authentication, queue recovery or the detector budget.
 - Scope limit: this is a design and environment gate only. No application behavior, WAF effectiveness, scans, monitoring/alert timings or load results were demonstrated. The challenge remains a future implementation decision and must be validated in its phase.
 - Candidate independent verification: **PENDING**. Candidate approval to begin Phase 1: **PENDING**. No external deployment, publication or submission is authorized by this verdict. The review-record-only update after the reviewed commit does not change the assessed design or stack.
+
+## Phase 1 authorization
+
+Candidate approved G0 and explicitly authorized Phase 1. Independent candidate verification remains **PENDING**. Phase 2, external deployment, publication and submission remain unauthorized. G1 requires actual end-to-end and resilience evidence and a fresh GPT-6.3 Astra High assessment before PASS.
+
+## G1 implementation and first verification — 2026-12-29 IST
+
+- Status: **IN PROGRESS**. Independent G1 review has not yet occurred; no G1 PASS. Base commit e7826c0; new code and evidence are in the working tree at the time of these tests. Human verification remains **PENDING**.
+- Implemented local Docker Compose, PostgreSQL migrations and restricted API/worker roles with RLS, server-side session/CSRF authentication, ownership checks, outbox dispatch and BullMQ worker, credit reservation/settlement/release, lease/fence recovery, minimal React frontend, JSON logs and initial private metrics. Application modules are Node ES modules/JSX rather than the preferred TypeScript; no static type-check result is claimed.
+- Initial `docker compose up -d --build` built and migrated successfully but failed binding localhost port 8080. Port 18431 was selected; a subsequent initial HTTP attempt failed because the API was attached only to an internal Docker network. The API was attached to a separate frontend network while its host port remains loopback-only; PostgreSQL/Redis remain internal. The failure is retained in `docs/evidence/g1/integration-attempt-1.txt`.
+- `node tests/integration/g1.mjs`: actual HTTP, DB and worker test passed registration and initial credits, immediate 202 (11ms observed once), identical replay and conflict, cross-user denial, 12 concurrent requests (9 accepted, 3 denied after one previous reservation), direct restricted-role cross-user RLS, result persistence and one settlement after 34 seconds, and database credit invariant. See `integration-attempt-2.txt`.
+- `node tests/integration/browser.cjs` with local Playwright/Chromium: built frontend registration and generate passed (`browser-attempt-1.txt`).
+- `node tests/integration/security.mjs`: CSRF rejection, restricted role permissions, RLS identity reset on the same connection, session rotation, logout and expiry passed (`security-regression-2.txt`).
+- `node tests/integration/resilience.mjs`: Redis stopped and 202/outbox reservation remained durable; publication resumed on Redis restart; worker SIGKILL, expired-lease recovery and stale fencing passed; controlled aged-job reconciliation released credits and new manual retry was created; duplicate settlement was rejected (`resilience-attempt-1.txt`).
+- `node tests/integration/outbox.mjs`: API kill after commit before dispatch, outbox replay, removal of a published local Redis delivery, healthy paused backlog without generation churn and recovered job settlement passed (`outbox-attempt-1.txt`). `node tests/integration/duplicate.mjs` injected an actual duplicate BullMQ delivery and observed one settlement (`duplicate-attempt-1.txt`).
+- `tests/integration/clean-start.ps1` created a fresh isolated Compose project, started it and verified readiness, then removed only that rehearsal project's containers and volumes (`clean-start-attempt-1.txt`). Initial API/worker private metrics were queried (`metrics-attempt-1.txt`); no Prometheus/Grafana dashboard or alert has been claimed.
+- `node tests/integration/g1.mjs` was rerun after the session and watchdog changes: the HTTP/RLS/concurrency checks passed and one job completed after 32 seconds (`integration-regression-1.txt`). Security session rotation was separately retested (`security-regression-2.txt`).
+- Remaining before G1: obtain a fresh GPT-6.3 Astra High independent assessment, resolve every finding, run regression tests and obtain another fresh review before any gate PASS. Security hardening, WAF, automated scans, dashboard and Phase 2+ work remain future scope.

@@ -1,0 +1,18 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import './style.css';
+
+function App(){
+ const [csrf,setCsrf]=useState(''),[user,setUser]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[prompt,setPrompt]=useState(''),[jobs,setJobs]=useState([]),[message,setMessage]=useState('');const pending=useRef(null);
+ async function request(path,options={}){const headers={...(options.body?{'Content-Type':'application/json','X-CSRF-Token':csrf}:{}),...options.headers};const r=await fetch(path,{...options,headers});const data=await r.json();if(!r.ok)throw new Error(data.error||'request_failed');return data;}
+ async function refresh(){try{const me=await request('/api/me');setUser(me);const list=await request('/api/jobs');setJobs(list.jobs);}catch{setUser(null);}}
+ useEffect(()=>{fetch('/api/csrf').then(r=>r.json()).then(x=>setCsrf(x.csrf)).catch(()=>setMessage('Could not connect.'));},[]);
+ useEffect(()=>{if(!csrf)return;void refresh();const timer=setInterval(()=>void refresh(),5000);return()=>clearInterval(timer);},[csrf]);
+ async function auth(type){try{await request(`/api/auth/${type}`,{method:'POST',body:JSON.stringify({email,password})});setPassword('');setMessage('Signed in.');await refresh();}catch(e){setMessage(e.message);}}
+ async function logout(){try{await request('/api/auth/logout',{method:'POST',body:'{}'});setUser(null);setJobs([]);const r=await fetch('/api/csrf');setCsrf((await r.json()).csrf);}catch(e){setMessage(e.message);}}
+ async function generate(){try{if(!pending.current||pending.current.prompt!==prompt)pending.current={prompt,key:crypto.randomUUID()};const result=await request('/api/generate',{method:'POST',headers:{'Idempotency-Key':pending.current.key},body:JSON.stringify({prompt})});pending.current=null;setPrompt('');setMessage(`Job ${result.id} accepted.`);await refresh();}catch(e){setMessage(e.message);}}
+ async function retry(job){try{const promptValue=window.prompt('Enter the prompt for this new retry:');if(!promptValue)return;await request(`/api/jobs/${job.id}/retry`,{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({prompt:promptValue})});await refresh();}catch(e){setMessage(e.message);}}
+ async function result(id){try{const data=await request(`/api/jobs/${id}/result`);setMessage(JSON.stringify(data));}catch(e){setMessage(e.message);}}
+ return <main><h1>Fictional video demo</h1><p>Simulated generation. Credits and results are fictional.</p><p role="status">{message}</p>{!user?<section><h2>Sign in or register</h2><label>Email <input type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password (12+ characters) <input type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label><div><button onClick={()=>auth('login')}>Sign in</button> <button onClick={()=>auth('register')}>Register</button></div></section>:<><section><p>Balance: {user.balance} credits · Reserved: {user.reserved} · Available: {user.balance-user.reserved}</p><button onClick={logout}>Sign out</button></section><section><h2>Generate</h2><label>Prompt <textarea maxLength="1000" value={prompt} onChange={e=>setPrompt(e.target.value)}/></label><button disabled={!prompt.trim()} onClick={generate}>Generate (10 credits)</button></section><section><h2>Jobs</h2><ul>{jobs.map(j=><li key={j.id}><code>{j.id}</code> — {j.state} {j.state==='SUCCEEDED'&&<button onClick={()=>result(j.id)}>View result</button>} {j.state==='FAILED'&&<button onClick={()=>retry(j)}>Retry</button>}</li>)}</ul></section></>}</main>;
+}
+createRoot(document.getElementById('root')).render(<App/>);

@@ -1,0 +1,16 @@
+COMMAND: docker compose exec api node metrics probe
+# TYPE api_requests_total counter
+api_requests_total 17
+# TYPE api_errors_total counter
+api_errors_total 0
+# TYPE api_request_duration_seconds summary
+api_request_duration_seconds_sum 0.26998173100000006
+api_request_duration_seconds_count 17
+
+COMMAND: docker compose exec worker node metrics probe
+worker_heartbeat_timestamp_seconds 1798497686.054
+worker_jobs_completed_total 6
+worker_deliveries_failed_total 0
+queue_jobs 0
+worker_running_jobs 0
+queue_oldest_seconds 0

@@ -1,0 +1,7 @@
+{"scenario":"redis_outage_durable_acceptance","result":"PASS","detail":"202 in 722ms; outbox pending and reservation active"}
+{"scenario":"redis_recovery_outbox_published","result":"PASS","detail":""}
+{"scenario":"worker_kill_lease_recovery_and_stale_fence","result":"PASS","detail":""}
+{"scenario":"abandoned_reconciliation_and_manual_retry","result":"PASS","detail":""}
+{"scenario":"duplicate_settlement_rejected","result":"PASS","detail":""}
+{"scenario":"credit_invariants_after_failures","result":"PASS","detail":""}
+{"result":"PASS","scope":"local crash and outage checks"}

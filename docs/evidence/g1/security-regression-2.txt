@@ -1,0 +1,3 @@
+{"scenario":"csrf_restricted_roles_rls_pool_reset","result":"PASS"}
+{"scenario":"session_rotation_revokes_previous_session","result":"PASS"}
+{"scenario":"logout_and_expired_session","result":"PASS"}
