@@ -1,0 +1,207 @@
+TIMESTAMP: 2026-12-29T04:45:57.6536130+05:30
+PROJECT: edxso-test-recovery-d724141406; ORIGIN: http://localhost:18435; GROUP: recovery; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=2
+COMMAND: git rev-parse HEAD
+cfb04fc0c06c8bf9f22086c73a3eb440b173c14a
+COMMAND: git status --short
+?? docs/evidence/g1/round2-recovery.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-recovery-d724141406 up -d --build
+ Image edxso-test-recovery-d724141406-migrate Building 
+ Image edxso-test-recovery-d724141406-api Building 
+ Image edxso-test-recovery-d724141406-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.54kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.1s done
+#2 DONE 0.1s
+
+#3 [worker internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.3s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 180B 0.0s done
+#4 DONE 0.0s
+
+#5 [api internal] load build context
+#5 DONE 0.0s
+
+#6 [api 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 DONE 0.1s
+
+#5 [worker internal] load build context
+#5 transferring context: 26.02kB 0.1s done
+#5 transferring context: 26.02kB 0.1s done
+#5 DONE 0.4s
+
+#7 [migrate 2/7] WORKDIR /srv/app
+#7 CACHED
+
+#8 [migrate 3/7] COPY package*.json ./
+#8 CACHED
+
+#9 [worker 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [migrate 5/7] COPY apps ./apps
+#10 DONE 0.1s
+
+#11 [worker 6/7] COPY packages/db ./packages/db
+#11 DONE 0.1s
+
+#12 [worker 7/7] RUN npm run build
+#12 0.555 
+#12 0.555 > edxso-phase-zero@0.0.0 build
+#12 0.555 > vite build --config apps/web/vite.config.mjs
+#12 0.555 
+#12 0.912 vite v8.4.6 building client environment for production...
+#12 0.923 transforming...
+#12 0.982 ✓ 15 modules transformed.
+#12 1.031 rendering chunks...
+#12 1.074 computing gzip size...
+#12 1.078 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#12 1.078 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#12 1.078 dist/web/assets/index-dKBBvRzB.js   225.14 kB │ gzip: 70.63 kB
+#12 1.078 
+#12 1.079 ✓ built in 166ms
+#12 DONE 1.1s
+
+#13 [migrate] exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:f42ef36fb8d57cc01d2137d4a431ca4f90466f086a02a891715b77d3673f14e7 0.1s done
+#13 exporting config sha256:546b6deefa1e12ae91c1dbbba01d719322b0e03a17fe2ac1f658754bae6b1cd6
+#13 exporting config sha256:546b6deefa1e12ae91c1dbbba01d719322b0e03a17fe2ac1f658754bae6b1cd6 0.1s done
+#13 exporting attestation manifest sha256:eb45b60b52136ec6db19843152f06d89ab554bf57274f0a827f4b3a166a3d7a0
+#13 exporting attestation manifest sha256:eb45b60b52136ec6db19843152f06d89ab554bf57274f0a827f4b3a166a3d7a0 0.1s done
+#13 exporting manifest list sha256:bdc38e364190f960a6e32bce8b103388257af9ad8addb1342d9c89e5b2f2102f 0.1s done
+#13 naming to docker.io/library/edxso-test-recovery-d724141406-migrate:latest
+#13 naming to docker.io/library/edxso-test-recovery-d724141406-migrate:latest 0.0s done
+#13 unpacking to docker.io/library/edxso-test-recovery-d724141406-migrate:latest
+#13 ...
+
+#14 [api] exporting to image
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:64868fb6c15b322739bf383199924ca579625995c6be3fdc9b9e63ed8d4fec15 0.1s done
+#14 exporting config sha256:59bb51232086e8ad616ddba5a70c14c10ece4276ff5bc839ef7a33f92f2f655b 0.1s done
+#14 exporting attestation manifest sha256:e0e94edb2caddaf5d383f78ec1c6df132cf28d7f16a788745f5ebfbb6e4b2bb2 0.1s done
+#14 exporting manifest list sha256:4fab84f9b9f20457eeb9f41e885bf65ffa2c792b990eff12f0ee168bf1f99326 0.1s done
+#14 naming to docker.io/library/edxso-test-recovery-d724141406-api:latest 0.0s done
+#14 unpacking to docker.io/library/edxso-test-recovery-d724141406-api:latest 0.2s done
+#14 DONE 0.9s
+
+#15 [worker] exporting to image
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:58132cbd9ff5ba71a476c447ccc9f5206c2e21315e155e5779d4791ebaa7f3ed 0.1s done
+#15 exporting config sha256:8afa1814fd8cc536d9552eed3d01473290f7925a4f4e7b3c6d632fa60b98ba04 0.1s done
+#15 exporting attestation manifest sha256:8cb44418f10f402e1badf419589a0845f7dbb2db3c7f0ce73ef68f2fcb3af58e 0.1s done
+#15 exporting manifest list sha256:cf7cf025762f13a1a0e06ecd7d4871da3bedaca5294de5e4514c19c8462550a1 0.1s done
+#15 naming to docker.io/library/edxso-test-recovery-d724141406-worker:latest 0.0s done
+#15 unpacking to docker.io/library/edxso-test-recovery-d724141406-worker:latest 0.2s done
+#15 DONE 1.0s
+
+#13 [migrate] exporting to image
+#13 unpacking to docker.io/library/edxso-test-recovery-d724141406-migrate:latest 0.2s done
+#13 DONE 1.0s
+
+#16 [worker] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [migrate] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image edxso-test-recovery-d724141406-migrate Built 
+ Image edxso-test-recovery-d724141406-api Built 
+ Image edxso-test-recovery-d724141406-worker Built 
+ Volume edxso-test-recovery-d724141406_redis_data Creating 
+ Volume edxso-test-recovery-d724141406_redis_data Creating 
+ Volume edxso-test-recovery-d724141406_pg_data Creating 
+ Volume edxso-test-recovery-d724141406_pg_data Creating 
+ Network edxso-test-recovery-d724141406_frontend Creating 
+ Network edxso-test-recovery-d724141406_frontend Creating 
+ Network edxso-test-recovery-d724141406_private Creating 
+ Network edxso-test-recovery-d724141406_private Creating 
+ Volume edxso-test-recovery-d724141406_redis_data Created 
+ Volume edxso-test-recovery-d724141406_redis_data Created 
+ Volume edxso-test-recovery-d724141406_pg_data Created 
+ Volume edxso-test-recovery-d724141406_pg_data Created 
+ Network edxso-test-recovery-d724141406_frontend Created 
+ Network edxso-test-recovery-d724141406_frontend Created 
+ Network edxso-test-recovery-d724141406_private Created 
+ Network edxso-test-recovery-d724141406_private Created 
+ Container edxso-test-recovery-d724141406-db-1 Creating 
+ Container edxso-test-recovery-d724141406-redis-1 Creating 
+ Container edxso-test-recovery-d724141406-redis-1 Created 
+ Container edxso-test-recovery-d724141406-db-1 Created 
+ Container edxso-test-recovery-d724141406-migrate-1 Creating 
+ Container edxso-test-recovery-d724141406-migrate-1 Created 
+ Container edxso-test-recovery-d724141406-worker-1 Creating 
+ Container edxso-test-recovery-d724141406-api-1 Creating 
+ Container edxso-test-recovery-d724141406-worker-1 Created 
+ Container edxso-test-recovery-d724141406-api-1 Created 
+ Container edxso-test-recovery-d724141406-db-1 Starting 
+ Container edxso-test-recovery-d724141406-redis-1 Starting 
+ Container edxso-test-recovery-d724141406-db-1 Started 
+ Container edxso-test-recovery-d724141406-db-1 Waiting 
+ Container edxso-test-recovery-d724141406-redis-1 Started 
+ Container edxso-test-recovery-d724141406-db-1 Healthy 
+ Container edxso-test-recovery-d724141406-migrate-1 Starting 
+ Container edxso-test-recovery-d724141406-migrate-1 Started 
+ Container edxso-test-recovery-d724141406-migrate-1 Waiting 
+ Container edxso-test-recovery-d724141406-migrate-1 Waiting 
+ Container edxso-test-recovery-d724141406-migrate-1 Exited 
+ Container edxso-test-recovery-d724141406-migrate-1 Exited 
+ Container edxso-test-recovery-d724141406-api-1 Starting 
+ Container edxso-test-recovery-d724141406-worker-1 Starting 
+ Container edxso-test-recovery-d724141406-api-1 Started 
+ Container edxso-test-recovery-d724141406-worker-1 Started 
+COMMAND: node tests/integration/review-regressions.mjs
+{"scenario":"worker_cold_start_without_redis_releases_aged_job","result":"PASS"}
+{"scenario":"automatic_release_during_uninterrupted_redis_outage","result":"PASS"}
+{"scenario":"null_fencing_arguments_rejected","result":"PASS"}
+{"scenario":"null_fence_cannot_complete_running_job","result":"PASS"}
+{"scenario":"database_restart_during_work_recovers_once","result":"PASS"}
+{"scenario":"lease_checked_after_delayed_account_lock","result":"PASS"}
+{"scenario":"heartbeat_and_completion_recheck_after_job_and_reservation_locks","result":"PASS"}
+COMMAND: node tests/integration/exhaustion.mjs
+{"scenario":"three_real_worker_crashes_exhaust_retries_and_release_once","result":"PASS"}
+GROUP recovery PASS
+COMMAND: docker compose -p edxso-test-recovery-d724141406 down --volumes (only resources created by this run)
+ Container edxso-test-recovery-d724141406-redis-1 Stopping 
+ Container edxso-test-recovery-d724141406-worker-1 Stopping 
+ Container edxso-test-recovery-d724141406-api-1 Stopping 
+ Container edxso-test-recovery-d724141406-redis-1 Stopped 
+ Container edxso-test-recovery-d724141406-redis-1 Removing 
+ Container edxso-test-recovery-d724141406-redis-1 Removed 
+ Container edxso-test-recovery-d724141406-worker-1 Stopped 
+ Container edxso-test-recovery-d724141406-worker-1 Removing 
+ Container edxso-test-recovery-d724141406-worker-1 Removed 
+ Container edxso-test-recovery-d724141406-api-1 Stopped 
+ Container edxso-test-recovery-d724141406-api-1 Removing 
+ Container edxso-test-recovery-d724141406-api-1 Removed 
+ Container edxso-test-recovery-d724141406-migrate-1 Stopping 
+ Container edxso-test-recovery-d724141406-migrate-1 Stopped 
+ Container edxso-test-recovery-d724141406-migrate-1 Removing 
+ Container edxso-test-recovery-d724141406-migrate-1 Removed 
+ Container edxso-test-recovery-d724141406-db-1 Stopping 
+ Container edxso-test-recovery-d724141406-db-1 Stopped 
+ Container edxso-test-recovery-d724141406-db-1 Removing 
+ Container edxso-test-recovery-d724141406-db-1 Removed 
+ Network edxso-test-recovery-d724141406_frontend Removing 
+ Volume edxso-test-recovery-d724141406_redis_data Removing 
+ Network edxso-test-recovery-d724141406_private Removing 
+ Volume edxso-test-recovery-d724141406_pg_data Removing 
+ Volume edxso-test-recovery-d724141406_redis_data Removed 
+ Volume edxso-test-recovery-d724141406_pg_data Removed 
+ Network edxso-test-recovery-d724141406_private Removed 
+ Network edxso-test-recovery-d724141406_frontend Removed 

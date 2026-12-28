@@ -1,0 +1,211 @@
+TIMESTAMP: 2026-12-29T04:50:38.5850259+05:30
+PROJECT: edxso-test-browser-91143cdb86; ORIGIN: http://localhost:18437; GROUP: browser; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+cfb04fc0c06c8bf9f22086c73a3eb440b173c14a
+COMMAND: git status --short
+ M README.md
+ M apps/api/server.mjs
+ M apps/web/src/main.jsx
+ M tests/integration/browser-review.mjs
+ M tests/integration/clean-start.ps1
+ M tests/integration/run-isolated.ps1
+?? docs/evidence/g1/round2-browser-attempt-2.txt
+?? docs/evidence/g1/round2-browser-attempt-3.txt
+?? docs/evidence/g1/round2-core.txt
+?? docs/evidence/g1/round2-queue.txt
+?? docs/evidence/g1/round2-recovery.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-browser-91143cdb86 up -d --build
+ Image edxso-test-browser-91143cdb86-migrate Building 
+ Image edxso-test-browser-91143cdb86-api Building 
+ Image edxso-test-browser-91143cdb86-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 DONE 0.0s
+
+#6 [worker 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 DONE 0.0s
+
+#5 [migrate internal] load build context
+#5 transferring context: 21.58kB 0.1s done
+#5 DONE 0.1s
+
+#7 [migrate 3/7] COPY package*.json ./
+#7 CACHED
+
+#8 [migrate 2/7] WORKDIR /srv/app
+#8 CACHED
+
+#9 [migrate 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [worker 5/7] COPY apps ./apps
+#10 DONE 0.0s
+
+#10 [api 5/7] COPY apps ./apps
+#10 DONE 0.0s
+
+#11 [worker 6/7] COPY packages/db ./packages/db
+#11 DONE 0.0s
+
+#12 [api 7/7] RUN npm run build
+#12 0.349 
+#12 0.349 > edxso-phase-zero@0.0.0 build
+#12 0.349 > vite build --config apps/web/vite.config.mjs
+#12 0.349 
+#12 0.598 vite v8.4.6 building client environment for production...
+#12 0.611 transforming...
+#12 0.673 ✓ 15 modules transformed.
+#12 0.721 rendering chunks...
+#12 0.770 computing gzip size...
+#12 0.775 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#12 0.775 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#12 0.775 dist/web/assets/index-Cfd6gCx1.js   225.38 kB │ gzip: 70.70 kB
+#12 0.775 
+#12 0.775 ✓ built in 175ms
+#12 DONE 0.8s
+
+#13 [worker] exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:0a531790a6b8d9c302948141c61a3ff04d2bcbb49aafa7ed0ec7aa495645af0c 0.0s done
+#13 exporting config sha256:bc92f12f43b29a06fd52389c58ddb2427cd8db748649123b00dd53379660e2d3
+#13 exporting config sha256:bc92f12f43b29a06fd52389c58ddb2427cd8db748649123b00dd53379660e2d3 0.1s done
+#13 exporting attestation manifest sha256:5f8ce6d09389a4d2d952bd11f5decd292567584f7987ec0443b01c7ea78a7857
+#13 exporting attestation manifest sha256:5f8ce6d09389a4d2d952bd11f5decd292567584f7987ec0443b01c7ea78a7857 0.0s done
+#13 exporting manifest list sha256:e68e4bdb1cd4c8ac995bf107e769a83f8a7264f15508d4a0ac9d344ade7fa468 0.0s done
+#13 naming to docker.io/library/edxso-test-browser-91143cdb86-worker:latest done
+#13 unpacking to docker.io/library/edxso-test-browser-91143cdb86-worker:latest
+#13 unpacking to docker.io/library/edxso-test-browser-91143cdb86-worker:latest 0.1s done
+#13 DONE 0.5s
+
+#14 [migrate] exporting to image
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:4579553f1ac3d1e10dd2c08f13c3780b4fbcf2fe79d1a7166fdfa76473a2dd64 0.0s done
+#14 exporting config sha256:3bb1f6692ba92b2b9a138556166e729977a845b006f152da3e4301c542b57d72 0.1s done
+#14 exporting attestation manifest sha256:3c49418e0c013172dbe66b48621f9002f76c2728384d985c8e5fb85b4bbf6d61 0.0s done
+#14 exporting manifest list sha256:7cd3b270bc5dced04a4d36bddb60890ed0ddd003035c49f87d4056d38be0d2ef 0.0s done
+#14 naming to docker.io/library/edxso-test-browser-91143cdb86-migrate:latest 0.0s done
+#14 unpacking to docker.io/library/edxso-test-browser-91143cdb86-migrate:latest 0.1s done
+#14 DONE 0.5s
+
+#15 [api] exporting to image
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:a0fd14cfc78678d7d75deb0a9e5a186ac160b6034c7334d8bfac9f46bfbb4829 0.0s done
+#15 exporting config sha256:2d8d8869ac4a7b7a23951704404685438a115d4ab438d973db7b1333758848f6 0.1s done
+#15 exporting attestation manifest sha256:217fff51c3129d03520ce8615911097d15ba53d8364d80ca83bf807aae5b45fc 0.0s done
+#15 exporting manifest list sha256:b120b8d419d2efcd2a14ffdeb8fe3eaf845869fede807b99acb74f30bbf9554f 0.0s done
+#15 naming to docker.io/library/edxso-test-browser-91143cdb86-api:latest 0.0s done
+#15 unpacking to docker.io/library/edxso-test-browser-91143cdb86-api:latest 0.1s done
+#15 DONE 0.5s
+
+#16 [migrate] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [api] resolving provenance for metadata file
+#17 DONE 0.1s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image edxso-test-browser-91143cdb86-migrate Built 
+ Image edxso-test-browser-91143cdb86-worker Built 
+ Image edxso-test-browser-91143cdb86-api Built 
+ Network edxso-test-browser-91143cdb86_frontend Creating 
+ Volume edxso-test-browser-91143cdb86_pg_data Creating 
+ Volume edxso-test-browser-91143cdb86_redis_data Creating 
+ Volume edxso-test-browser-91143cdb86_pg_data Creating 
+ Volume edxso-test-browser-91143cdb86_redis_data Creating 
+ Network edxso-test-browser-91143cdb86_private Creating 
+ Network edxso-test-browser-91143cdb86_frontend Creating 
+ Network edxso-test-browser-91143cdb86_private Creating 
+ Volume edxso-test-browser-91143cdb86_pg_data Created 
+ Volume edxso-test-browser-91143cdb86_pg_data Created 
+ Volume edxso-test-browser-91143cdb86_redis_data Created 
+ Volume edxso-test-browser-91143cdb86_redis_data Created 
+ Network edxso-test-browser-91143cdb86_private Created 
+ Network edxso-test-browser-91143cdb86_private Created 
+ Container edxso-test-browser-91143cdb86-db-1 Creating 
+ Container edxso-test-browser-91143cdb86-redis-1 Creating 
+ Network edxso-test-browser-91143cdb86_frontend Created 
+ Network edxso-test-browser-91143cdb86_frontend Created 
+ Container edxso-test-browser-91143cdb86-redis-1 Created 
+ Container edxso-test-browser-91143cdb86-db-1 Created 
+ Container edxso-test-browser-91143cdb86-migrate-1 Creating 
+ Container edxso-test-browser-91143cdb86-migrate-1 Created 
+ Container edxso-test-browser-91143cdb86-worker-1 Creating 
+ Container edxso-test-browser-91143cdb86-api-1 Creating 
+ Container edxso-test-browser-91143cdb86-worker-1 Created 
+ Container edxso-test-browser-91143cdb86-api-1 Created 
+ Container edxso-test-browser-91143cdb86-db-1 Starting 
+ Container edxso-test-browser-91143cdb86-redis-1 Starting 
+ Container edxso-test-browser-91143cdb86-db-1 Started 
+ Container edxso-test-browser-91143cdb86-db-1 Waiting 
+ Container edxso-test-browser-91143cdb86-redis-1 Started 
+ Container edxso-test-browser-91143cdb86-db-1 Healthy 
+ Container edxso-test-browser-91143cdb86-migrate-1 Starting 
+ Container edxso-test-browser-91143cdb86-migrate-1 Started 
+ Container edxso-test-browser-91143cdb86-migrate-1 Waiting 
+ Container edxso-test-browser-91143cdb86-migrate-1 Waiting 
+ Container edxso-test-browser-91143cdb86-migrate-1 Exited 
+ Container edxso-test-browser-91143cdb86-api-1 Starting 
+ Container edxso-test-browser-91143cdb86-migrate-1 Exited 
+ Container edxso-test-browser-91143cdb86-worker-1 Starting 
+ Container edxso-test-browser-91143cdb86-api-1 Started 
+ Container edxso-test-browser-91143cdb86-worker-1 Started 
+COMMAND: node tests/integration/browser-review.mjs
+{"scenario":"delayed_logout_blocks_polling_auth_and_stale_result","result":"PASS"}
+{"scenario":"cross_tab_account_switch_clears_prior_private_state","result":"PASS"}
+{"scenario":"unconfirmed_logout_blocks_until_retry","result":"PASS"}
+{"scenario":"lost_retry_response_reuses_key_and_creates_one_job","result":"PASS"}
+GROUP browser PASS
+COMMAND: docker compose -p edxso-test-browser-91143cdb86 down --volumes (only resources created by this run)
+ Container edxso-test-browser-91143cdb86-redis-1 Stopping 
+ Container edxso-test-browser-91143cdb86-api-1 Stopping 
+ Container edxso-test-browser-91143cdb86-worker-1 Stopping 
+ Container edxso-test-browser-91143cdb86-redis-1 Stopped 
+ Container edxso-test-browser-91143cdb86-redis-1 Removing 
+ Container edxso-test-browser-91143cdb86-redis-1 Removed 
+ Container edxso-test-browser-91143cdb86-worker-1 Stopped 
+ Container edxso-test-browser-91143cdb86-worker-1 Removing 
+ Container edxso-test-browser-91143cdb86-worker-1 Removed 
+ Container edxso-test-browser-91143cdb86-api-1 Stopped 
+ Container edxso-test-browser-91143cdb86-api-1 Removing 
+ Container edxso-test-browser-91143cdb86-api-1 Removed 
+ Container edxso-test-browser-91143cdb86-migrate-1 Stopping 
+ Container edxso-test-browser-91143cdb86-migrate-1 Stopped 
+ Container edxso-test-browser-91143cdb86-migrate-1 Removing 
+ Container edxso-test-browser-91143cdb86-migrate-1 Removed 
+ Container edxso-test-browser-91143cdb86-db-1 Stopping 
+ Container edxso-test-browser-91143cdb86-db-1 Stopped 
+ Container edxso-test-browser-91143cdb86-db-1 Removing 
+ Container edxso-test-browser-91143cdb86-db-1 Removed 
+ Network edxso-test-browser-91143cdb86_private Removing 
+ Volume edxso-test-browser-91143cdb86_redis_data Removing 
+ Volume edxso-test-browser-91143cdb86_pg_data Removing 
+ Network edxso-test-browser-91143cdb86_frontend Removing 
+ Volume edxso-test-browser-91143cdb86_pg_data Removed 
+ Volume edxso-test-browser-91143cdb86_redis_data Removed 
+ Network edxso-test-browser-91143cdb86_private Removed 
+ Network edxso-test-browser-91143cdb86_frontend Removed 
+ENVIRONMENT_RESTORED PASS

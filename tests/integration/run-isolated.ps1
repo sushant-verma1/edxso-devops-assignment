@@ -32,5 +32,5 @@ try {
  Write-Output "GROUP $Group PASS"
 }finally{
  try{if($created){Write-Output "COMMAND: docker compose -p $project down --volumes (only resources created by this run)";docker compose -p $project down --volumes}}
- finally{foreach($name in $names){[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')};foreach($name in $names){if([Environment]::GetEnvironmentVariable($name,'Process') -cne $prior[$name]){throw "Environment restoration failed: $name"}};Write-Output 'ENVIRONMENT_RESTORED PASS'}
+ finally{foreach($name in $names){if($null -eq $prior[$name]){Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue}else{[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')}};foreach($name in $names){if([Environment]::GetEnvironmentVariable($name,'Process') -cne $prior[$name]){throw "Environment restoration failed: $name"}};Write-Output 'ENVIRONMENT_RESTORED PASS'}
 }

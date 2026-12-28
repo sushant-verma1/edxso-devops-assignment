@@ -3,6 +3,8 @@ $project='edxso-g1-rehearsal'
 $containers=docker ps -aq --filter "label=com.docker.compose.project=$project"
 $volumes=docker volume ls -q --filter "label=com.docker.compose.project=$project"
 if($containers -or $volumes){throw 'Rehearsal resources already exist; refusing to replace or delete them.'}
+$oldPort=[Environment]::GetEnvironmentVariable('APP_PORT','Process')
+$oldOrigin=[Environment]::GetEnvironmentVariable('PUBLIC_ORIGIN','Process')
 $env:APP_PORT='18432'
 $env:PUBLIC_ORIGIN='http://localhost:18432'
 try {
@@ -15,5 +17,8 @@ try {
   Write-Output 'CLEAN_START_READY PASS'
 } finally {
   Write-Output "COMMAND: docker compose -p $project down --volumes (rehearsal-created resources only)"
-  docker compose -p $project down --volumes
+  try{docker compose -p $project down --volumes}finally{
+    if($null -eq $oldPort){Remove-Item Env:APP_PORT -ErrorAction SilentlyContinue}else{$env:APP_PORT=$oldPort}
+    if($null -eq $oldOrigin){Remove-Item Env:PUBLIC_ORIGIN -ErrorAction SilentlyContinue}else{$env:PUBLIC_ORIGIN=$oldOrigin}
+  }
 }

@@ -8,7 +8,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.BR
 const email=`browser-review-${crypto.randomBytes(6).toString('hex')}@example.invalid`;
 const password=`fixture-${crypto.randomBytes(18).toString('hex')}`;
 try{
- const page=await browser.newPage();await page.goto(base);
+ const context=await browser.newContext();const page=await context.newPage();await page.goto(base);
  await page.getByLabel('Email').fill(email);await page.getByLabel('Password (12+ characters)').fill(password);await page.getByRole('button',{name:'Register'}).click();await page.getByRole('heading',{name:'Generate'}).waitFor();
  const responsePromise=page.waitForResponse(r=>r.url().endsWith('/api/generate')&&r.request().method()==='POST');
  await page.getByLabel('Prompt').fill('Fictional private browser prompt');await page.getByRole('button',{name:'Generate (10 credits)'}).click();const id=(await (await responsePromise).json()).id;
@@ -31,6 +31,8 @@ try{
  if(await page.locator('textarea').count())assert.notEqual(await page.locator('textarea').inputValue(),'Old user private draft');assert.equal(await page.getByText(/fictional-simulated-result/).count(),0);
  console.log(JSON.stringify({scenario:'cross_tab_account_switch_clears_prior_private_state',result:'PASS'}));
  await tab2.getByRole('button',{name:'Sign out'}).click();await tab2.getByRole('heading',{name:'Sign in or register'}).waitFor();await until(async()=>!(await tab2.getByRole('button',{name:'Sign in'}).isDisabled()),15000);await tab2.close();await page.getByRole('heading',{name:'Sign in or register'}).waitFor();await until(async()=>!(await page.getByRole('button',{name:'Sign in'}).isDisabled()),15000);
+ await page.getByLabel('Email').fill(email);await page.getByLabel('Password (12+ characters)').fill(password);await page.getByRole('button',{name:'Sign in'}).click();await page.getByRole('heading',{name:'Generate'}).waitFor();
+ await page.route('**/api/auth/logout',route=>route.abort('failed'));await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('button',{name:'Retry sign out'}).waitFor();await sleep(6500);assert.equal(await page.getByRole('button',{name:'Sign in'}).isDisabled(),true);assert.equal(await page.getByRole('heading',{name:'Generate'}).count(),0);await page.unroute('**/api/auth/logout');await page.getByRole('button',{name:'Retry sign out'}).click();await until(async()=>!(await page.getByRole('button',{name:'Sign in'}).isDisabled()),15000);console.log(JSON.stringify({scenario:'unconfirmed_logout_blocks_until_retry',result:'PASS'}));
  await page.getByLabel('Email').fill(email);await page.getByLabel('Password (12+ characters)').fill(password);await page.getByRole('button',{name:'Sign in'}).click();await page.getByRole('heading',{name:'Generate'}).waitFor();
  docker('stop','worker');const secondResponse=page.waitForResponse(r=>r.url().endsWith('/api/generate')&&r.request().method()==='POST');
  await page.getByLabel('Prompt').fill('Fictional failed retry fixture');await page.getByRole('button',{name:'Generate (10 credits)'}).click();const failed=(await (await secondResponse).json()).id;
