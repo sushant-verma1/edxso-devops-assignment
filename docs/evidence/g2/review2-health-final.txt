@@ -1,0 +1,18 @@
+TIMESTAMP: 2026-12-29T17:53:20.3462099+05:30
+COMMAND: git rev-parse HEAD
+d439fc7b373fca801fa88f53170f56db5ba4382e
+COMMAND: git status --short
+?? docs/evidence/g2/review2-edge-update.txt
+?? docs/evidence/g2/review2-gates-final.txt
+?? docs/evidence/g2/review2-health-final.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: powershell scripts/security/check-edge-health.ps1
+OBSERVATION: 1; edge=healthy; host_readiness=PASS; timestamp=2026-12-29T17:53:21.1202586+05:30
+OBSERVATION: 2; edge=healthy; host_readiness=PASS; timestamp=2026-12-29T17:53:32.3024905+05:30
+OBSERVATION: 3; edge=healthy; host_readiness=PASS; timestamp=2026-12-29T17:53:43.5150095+05:30
+DEFAULT PROJECT HEALTH AND LEGACY VOLUME CHECK PASS

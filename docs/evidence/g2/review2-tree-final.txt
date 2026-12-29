@@ -1,0 +1,5 @@
+TIMESTAMP: 2026-12-29T17:53:42.7139449+05:30
+COMMAND: git rev-parse HEAD
+d439fc7b373fca801fa88f53170f56db5ba4382e
+COMMAND: empty_tree=$(git hash-object -t tree /dev/null); git diff --check "$empty_tree" HEAD -- . ":(exclude)docs/evidence/**"
+FULL_TREE_SOURCE_DIFF_EXIT=0

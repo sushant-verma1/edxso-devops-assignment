@@ -1,0 +1,4 @@
+ Container edxso-phase2-edge-1 Recreate 
+ Container edxso-phase2-edge-1 Recreated 
+ Container edxso-phase2-edge-1 Starting 
+ Container edxso-phase2-edge-1 Started 

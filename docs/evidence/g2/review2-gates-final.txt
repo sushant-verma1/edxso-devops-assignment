@@ -1,0 +1,17 @@
+TIMESTAMP: 2026-12-29T12:23:20Z
+COMMAND: git rev-parse HEAD
+d439fc7b373fca801fa88f53170f56db5ba4382e
+COMMAND: git status --short
+?? docs/evidence/g2/review2-edge-update.txt
+?? docs/evidence/g2/review2-gates-final.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: git --version
+git version 2.49.0.windows.1
+COMMAND: bash scripts/security/test-release-gates.sh
+synthetic_broken_syntax_rejected_and_source_checked PASS
+warning: in the working copy of 'good.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bad.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'later.txt', LF will be replaced by CRLF the next time Git touches it
+empty_tree_detects_bad_earlier_commit PASS
+release_verdict_rejects_failure_cancelled_skipped PASS
