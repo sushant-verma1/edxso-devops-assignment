@@ -1,0 +1,8 @@
+TIMESTAMP UTC: 2026-12-29T14:47:05.3393719+00:00
+SOURCE REVISION: f92d509a31a2744470c6f3fd73c4d94041462b54
+/edxso-test-monitoring-68575f4a9d-prometheus-1 IMAGE_ID=sha256:46a8b6d0f207fc0ba0df707c477af3cf77f4321ddff1bf845ae00f040a044153
+/edxso-test-monitoring-68575f4a9d-alertmanager-1 IMAGE_ID=sha256:29134f05c7e71e75ec3d8525293c3f5486529985c275569c23ab0b62e1c94102
+/edxso-test-monitoring-68575f4a9d-grafana-1 IMAGE_ID=sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+/edxso-test-monitoring-68575f4a9d-synthetic-1 IMAGE_ID=sha256:9a4121ac17f92e07bfc397211203a9ba79b3101693dbcfd223d91cb0ff0d9f0e
+/edxso-test-monitoring-68575f4a9d-api-1 IMAGE_ID=sha256:e007dd407a82f615e808b70f6dd8a09d1b8ef7764191cd645ff36d6fc8ad5f0f
+/edxso-test-monitoring-68575f4a9d-worker-1 IMAGE_ID=sha256:84f1e5953776d224ce62f0d9d725a7dc4cfa350b61d2433d576b36daead77e33

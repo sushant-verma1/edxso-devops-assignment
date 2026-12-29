@@ -1,0 +1,20 @@
+Scope: all 4 workspace projects
+✓ Lockfile passes supply-chain policies (verified 27m ago)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 11.11.0 → 12.31.0.   │
+   │   Changelog: https://pnpm.io/v/12.31.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Progress: resolved 72, reused 0, downloaded 0, added 0
+Progress: resolved 241, reused 0, downloaded 0, added 0
+Progress: resolved 285, reused 0, downloaded 0, added 0
+Progress: resolved 721, reused 0, downloaded 0, added 0
+[WARN] 2 deprecated subdependencies found: glob@10.5.0, glob@13.0.6
+Progress: resolved 725, reused 0, downloaded 0, added 0, done
+
+Done in 5.8s using pnpm v11.11.0

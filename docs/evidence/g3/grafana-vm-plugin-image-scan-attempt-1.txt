@@ -1,0 +1,333 @@
+2026-12-29T14:23:00Z	INFO	[vulndb] Need to update DB
+2026-12-29T14:23:00Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-29T14:23:00Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T14:23:26Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T14:23:26Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:23:34Z	INFO	Number of language-specific files	num=9
+2026-12-29T14:23:34Z	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-29T14:23:34Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┐
+│                                      Target                                      │   Type   │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_darwin_amd64                                                                   │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_darwin_arm64                                                                   │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_freebsd_amd64                                                                  │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_linux_amd64                                                                    │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_linux_arm                                                                      │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_linux_arm64                                                                    │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_linux_s390x                                                                    │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_openbsd_amd64                                                                  │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugi- │ gobinary │        6        │
+│ n_windows_amd64.exe                                                              │          │                 │
+└──────────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_darwin_amd64 (gobinary)
+========================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_darwin_arm64 (gobinary)
+========================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_freebsd_amd64 (gobinary)
+=========================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_linux_amd64 (gobinary)
+=======================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_linux_arm (gobinary)
+=====================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_linux_arm64 (gobinary)
+=======================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_linux_s390x (gobinary)
+=======================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_openbsd_amd64 (gobinary)
+=========================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+plugin/victoriametrics-metrics-datasource/victoriametrics_metrics_backend_plugin_windows_amd64.exe (gobinary)
+=============================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘

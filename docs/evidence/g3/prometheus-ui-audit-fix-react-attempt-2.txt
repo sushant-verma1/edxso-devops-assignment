@@ -1,0 +1,10 @@
+1 overrides were added to pnpm-workspace.yaml to fix vulnerabilities.
+Run "pnpm install" to apply the fixes.
+
+The added overrides:
+{
+  "node-forge@>=1.4.3 <1.5.0": "^1.5.0"
+}
+
+1 entries were added to minimumReleaseAgeExclude to allow installing the patched versions:
+node-forge@1.5.0

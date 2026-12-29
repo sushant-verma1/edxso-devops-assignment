@@ -1,0 +1,31 @@
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const password=process.env.GRAFANA_ADMIN_PASSWORD;
+if(!password)throw new Error('Missing temporary candidate password');
+const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXE});
+try{
+ const page=await browser.newPage({viewport:{width:1600,height:1250}});
+ const origin='http://localhost:18448';
+ await page.goto(origin+'/login',{waitUntil:'domcontentloaded'});
+ await page.locator('input[name="user"]').fill('admin');
+ await page.locator('input[name="password"]').fill(password);
+ await page.locator('button[type="submit"]').click();
+ await page.waitForTimeout(2000);
+ const skip=page.getByRole('button',{name:/skip/i});if(await skip.count())await skip.first().click();
+ const response=await page.request.get(origin+'/api/plugins/marcusolsson-json-datasource/settings');
+ if(!response.ok())throw new Error(`plugin_settings_http_${response.status()}`);
+ const plugin=await response.json();
+ console.log(JSON.stringify({event:'plugin_signature',signature:plugin.signature,signatureType:plugin.signatureType}));
+ if(plugin.signature!=='valid')throw new Error('plugin_signature_not_valid');
+ await page.goto(origin+'/d/edxso-json-candidate',{waitUntil:'domcontentloaded'});
+ await page.getByText('EDXSO Signed JSON Datasource Candidate',{exact:true}).first().waitFor({timeout:30000});
+ await page.getByText('Observation time (UTC)',{exact:true}).first().waitFor({timeout:30000});
+ await page.waitForTimeout(7000);
+ const noData=await page.getByText('No data',{exact:true}).count();
+ const observedTime=await page.getByText(/20\d\d-\d\d-\d\d \d\d:\d\d/).count();
+ await page.screenshot({path:'docs/evidence/g3/grafana-signed-json-candidate.png',fullPage:true});
+ console.log(JSON.stringify({event:'candidate_dashboard',noDataPanels:noData,observationTimeMatches:observedTime}));
+ if(noData||!observedTime)throw new Error('candidate_dashboard_incomplete');
+ console.log('SIGNED JSON CANDIDATE PASS');
+}finally{await browser.close();}

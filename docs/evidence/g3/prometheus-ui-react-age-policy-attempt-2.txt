@@ -1,0 +1,3 @@
+? Verifying lockfile against supply-chain policies (1393 entries)...
+✓ Lockfile passes supply-chain policies (1393 entries in 2.7s)
+Done in 3.5s using pnpm v11.11.0

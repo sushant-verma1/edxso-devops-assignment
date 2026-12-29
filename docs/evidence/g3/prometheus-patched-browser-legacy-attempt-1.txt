@@ -1,0 +1,64 @@
+TIMESTAMP: 2026-12-29T14:45:21.8786882+00:00; IMAGE: edxso-prometheus:g3-reviewed; MODE: legacy
+COMMAND: git rev-parse HEAD
+736b1e158c8e96c04528a5ad02a0cd4721d12559
+COMMAND: git status --short
+ M .github/workflows/security.yml
+?? docs/evidence/g3/gitleaks-prometheus-ui-patch-attempt-1.txt
+?? docs/evidence/g3/grafana-infinity-plugin-image-build-attempt-1.txt
+?? docs/evidence/g3/grafana-infinity-plugin-image-scan-attempt-1.txt
+?? docs/evidence/g3/grafana-infinity-plugin-scan-attempt-1.txt
+?? docs/evidence/g3/grafana-signed-json-build-attempt-1.txt
+?? docs/evidence/g3/grafana-signed-json-candidate.Dockerfile
+?? docs/evidence/g3/grafana-signed-json-candidate.png
+?? docs/evidence/g3/grafana-signed-json-production-audit-attempt-1.txt
+?? docs/evidence/g3/grafana-signed-json-production-audit.json
+?? docs/evidence/g3/grafana-signed-json-scan-attempt-1.txt
+?? docs/evidence/g3/grafana-signed-json-source-audit-attempt-1.txt
+?? docs/evidence/g3/grafana-signed-json-test-attempt-1.txt
+?? docs/evidence/g3/grafana-vm-plugin-image-build-attempt-1.txt
+?? docs/evidence/g3/grafana-vm-plugin-image-scan-attempt-1.txt
+?? docs/evidence/g3/independent-architecture-review-2.md
+?? docs/evidence/g3/node-forge-1.5.0-registry-metadata.txt
+?? docs/evidence/g3/prometheus-age-policy-test-attempt-1.txt
+?? docs/evidence/g3/prometheus-age-policy-test-attempt-2.txt
+?? docs/evidence/g3/prometheus-age-policy-test-attempt-3.txt
+?? docs/evidence/g3/prometheus-age-policy-test-attempt-4.txt
+?? docs/evidence/g3/prometheus-age-simulated-install-attempt-2.txt
+?? docs/evidence/g3/prometheus-age-simulated-install-attempt-3.txt
+?? docs/evidence/g3/prometheus-browser-inspect-attempt-1.txt
+?? docs/evidence/g3/prometheus-browser-inspect.mjs
+?? docs/evidence/g3/prometheus-official-ui-routes-attempt-1.txt
+?? docs/evidence/g3/prometheus-old-browser-inspect-attempt-1.md
+?? docs/evidence/g3/prometheus-old-browser-inspect-attempt-2.txt
+?? docs/evidence/g3/prometheus-patched-browser-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-browser-legacy-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-final-build-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-final-rules-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-final-scan-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-final-ui-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-final-ui-attempt-2.txt
+?? docs/evidence/g3/prometheus-patched-final-ui-attempt-3.txt
+?? docs/evidence/g3/prometheus-patched-ui-browser.png
+?? docs/evidence/g3/prometheus-patched-ui-build-attempt-1.txt
+?? docs/evidence/g3/prometheus-patched-ui-image-scan-attempt-1.txt
+?? docs/evidence/g3/prometheus-reviewed-build-attempt-1.txt
+?? docs/evidence/g3/prometheus-ui-audit-fix-react-attempt-1.txt
+?? docs/evidence/g3/prometheus-ui-audit-fix-react-attempt-2.txt
+?? docs/evidence/g3/prometheus-ui-audit-fix-root-attempt-2.txt
+?? docs/evidence/g3/prometheus-ui-ci-audit-attempt-1.txt
+?? docs/evidence/g3/prometheus-ui-ci-audit-attempt-2.txt
+?? docs/evidence/g3/prometheus-ui-react-age-policy-attempt-1.txt
+?? docs/evidence/g3/prometheus-ui-react-age-policy-attempt-2.txt
+?? docs/evidence/g3/prometheus-ui-react-overrides-audit-attempt-1.json
+?? docs/evidence/g3/prometheus-ui-react-overrides-audit-attempt-2.json
+?? docs/evidence/g3/prometheus-ui-react-overrides-install-attempt-1.txt
+?? docs/evidence/g3/prometheus-ui-react-overrides-install-attempt-2.txt
+?? docs/evidence/g3/prometheus-ui-root-age-policy-attempt-1.txt
+?? docs/evidence/g3/prometheus-ui-root-overrides-audit-attempt-1.json
+?? docs/evidence/g3/prometheus-ui-root-overrides-audit-attempt-2.json
+?? docs/evidence/g3/prometheus-ui-root-overrides-install-attempt-1.txt
+?? docs/evidence/g3/signed-json-candidate/
+?? scripts/monitoring/test-prometheus-ui.mjs
+?? scripts/monitoring/test-prometheus-ui.ps1
+IMAGE_ID: sha256:819e9ef4cf3cc2ec70cdcb9515a9487f7627bdca86aa07faecf25c34baef1e50
+{"scenario":"prometheus_browser_query","mode":"legacy","expression":"vector(7)","value":7,"result":"PASS"}

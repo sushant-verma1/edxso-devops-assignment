@@ -1,0 +1,16 @@
+{
+  "advisories": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 3,
+      "moderate": 25,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 131,
+    "devDependencies": 1245,
+    "optionalDependencies": 18,
+    "totalDependencies": 1393
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@grafana/data": {
+      "name": "@grafana/data",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@grafana/i18n",
+        "dompurify",
+        "papaparse"
+      ],
+      "effects": [
+        "@grafana/runtime",
+        "@grafana/ui"
+      ],
+      "range": "8.3.0-beta.1 - 13.2.0-28985753600",
+      "nodes": [
+        "node_modules/@grafana/data"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    },
+    "@grafana/i18n": {
+      "name": "@grafana/i18n",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "i18next",
+        "i18next-pseudo"
+      ],
+      "effects": [
+        "@grafana/data",
+        "@grafana/ui"
+      ],
+      "range": ">=12.1.0-242562",
+      "nodes": [
+        "node_modules/@grafana/i18n"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    },
+    "@grafana/plugin-ui": {
+      "name": "@grafana/plugin-ui",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@react-awesome-query-builder/ui"
+      ],
+      "effects": [],
+      "range": ">=0.10.2",
+      "nodes": [
+        "node_modules/@grafana/plugin-ui"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/plugin-ui",
+        "version": "0.10.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@grafana/runtime": {
+      "name": "@grafana/runtime",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@grafana/data",
+        "@grafana/ui"
+      ],
+      "effects": [],
+      "range": "6.4.0-alpha.2 - 6.4.0-beta.2 || 6.5.0-beta.1 - 6.5.0-pre-4acceff0de || 6.6.0-beta.1.0 - 6.6.0-pre-d9e9843a10 || 7.0.0-beta.1 - 7.0.0-pre.0-ffdef9e771 || 7.1.0-beta.1 - 7.1.0-pre.0-e323f7be51 || 7.2.0-beta.1 - 7.2.0-pre-ryan.2 || 7.4.0-beta.1 - 7.4.0-pre-ryan.1 || 8.4.0-beta.1 - 8.4.0-pre-fde26b0bd9 || 8.5.0-53242pre - 8.5.0-pre-ssr02 || 9.0.0-57325pre - 9.0.0-pre-ssr01 || 9.1.0-68790pre - 9.1.0-beta1 || 9.2.0-2317pre - 9.2.0-beta1 || 9.3.0-80608pre - 9.3.0-beta1 || 9.4.0-100126pre - 9.4.0-beta1 || 9.5.0-102522pre - 10.4.0-161790 || 11.0.0-162051 - 11.0.0-preview || 11.1.0-169121 - 11.1.0-182639 || 11.2.0-182765 - 11.2.0-191618 || 11.3.0-191626 - 11.3.0-201583 || 11.4.0-201599 - 11.4.0-211579 || 11.5.0-211617 - 13.2.0-28985753600",
+      "nodes": [
+        "node_modules/@grafana/runtime"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    },
+    "@grafana/ui": {
+      "name": "@grafana/ui",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@grafana/data",
+        "@grafana/i18n"
+      ],
+      "effects": [
+        "@grafana/runtime"
+      ],
+      "range": "9.5.0 - 10.3.12 || 11.5.0 - 13.2.0-28985753600",
+      "nodes": [
+        "node_modules/@grafana/ui"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    },
+    "@react-awesome-query-builder/core": {
+      "name": "@react-awesome-query-builder/core",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "i18next"
+      ],
+      "effects": [
+        "@react-awesome-query-builder/ui"
+      ],
+      "range": ">=6.5.0",
+      "nodes": [
+        "node_modules/@react-awesome-query-builder/core"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/plugin-ui",
+        "version": "0.10.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@react-awesome-query-builder/ui": {
+      "name": "@react-awesome-query-builder/ui",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@react-awesome-query-builder/core"
+      ],
+      "effects": [
+        "@grafana/plugin-ui"
+      ],
+      "range": ">=6.5.0",
+      "nodes": [
+        "node_modules/@react-awesome-query-builder/ui"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/plugin-ui",
+        "version": "0.10.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@typescript-eslint/typescript-estree": {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "@typescript-eslint/utils"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/typescript-estree"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/utils": {
+      "name": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/utils"
+      ],
+      "fixAvailable": true
+    },
+    "cross-spawn": {
+      "name": "cross-spawn",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250823,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "severity": "critical",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.1.0"
+        },
+        {
+          "source": 1251546,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "severity": "high",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.4 <7.1.0"
+        },
+        {
+          "source": 1251581,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "severity": "high",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=7.0.0 <7.1.1"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.1.0",
+      "nodes": [
+        "node_modules/cross-spawn"
+      ],
+      "fixAvailable": true
+    },
+    "dompurify": {
+      "name": "dompurify",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251466,
+          "name": "dompurify",
+          "dependency": "dompurify",
+          "title": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
+          "url": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79",
+            "CWE-1336"
+          ],
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": "<3.4.18"
+        },
+        {
+          "source": 1251537,
+          "name": "dompurify",
+          "dependency": "dompurify",
+          "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+          "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+          "severity": "high",
+          "cwe": [
+            "CWE-79",
+            "CWE-1336"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<3.5.0"
+        }
+      ],
+      "effects": [
+        "@grafana/data"
+      ],
+      "range": "<=3.4.18",
+      "nodes": [
+        "node_modules/dompurify"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    },
+    "i18next": {
+      "name": "i18next",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250194,
+          "name": "i18next",
+          "dependency": "i18next",
+          "title": "i18next deepExtend recurses into inherited built-ins, allowing corruption of shared built-in objects (DoS)",
+          "url": "https://github.com/advisories/GHSA-6jcc-5g8w-32mx",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-471",
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:H"
+          },
+          "range": "<26.3.4"
+        }
+      ],
+      "effects": [
+        "@grafana/i18n",
+        "@react-awesome-query-builder/core",
+        "i18next-pseudo"
+      ],
+      "range": "<26.3.4",
+      "nodes": [
+        "node_modules/@react-awesome-query-builder/core/node_modules/i18next",
+        "node_modules/i18next",
+        "node_modules/i18next-pseudo/node_modules/i18next"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/plugin-ui",
+        "version": "0.10.1",
+        "isSemVerMajor": true
+      }
+    },
+    "i18next-pseudo": {
+      "name": "i18next-pseudo",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "i18next"
+      ],
+      "effects": [
+        "@grafana/i18n"
+      ],
+      "range": ">=2.2.0",
+      "nodes": [
+        "node_modules/i18next-pseudo"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ],
+      "effects": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "range": "7.0.0 - 11.0.7",
+      "nodes": [
+        "node_modules/minimatch"
+      ],
+      "fixAvailable": true
+    },
+    "papaparse": {
+      "name": "papaparse",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253784,
+          "name": "papaparse",
+          "dependency": "papaparse",
+          "title": "PapaParse: quadratic-time quoted CSV parsing causes denial of service",
+          "url": "https://github.com/advisories/GHSA-2m3w-6mh6-8j3w",
+          "severity": "high",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<5.7.1"
+        }
+      ],
+      "effects": [
+        "@grafana/data"
+      ],
+      "range": "<5.7.1",
+      "nodes": [
+        "node_modules/papaparse"
+      ],
+      "fixAvailable": {
+        "name": "@grafana/runtime",
+        "version": "13.4.1",
+        "isSemVerMajor": false
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 11,
+      "high": 3,
+      "critical": 1,
+      "total": 15
+    },
+    "dependencies": {
+      "prod": 542,
+      "dev": 913,
+      "optional": 48,
+      "peer": 3,
+      "peerOptional": 0,
+      "total": 1458
+    }
+  }
+}

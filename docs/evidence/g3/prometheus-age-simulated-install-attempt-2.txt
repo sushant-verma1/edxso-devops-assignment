@@ -1,0 +1,13 @@
+SIMULATED_TIME=2026-12-30T18:29:26Z; exception=removed; store=fresh
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 11.11.0 → 12.31.0.   │
+   │   Changelog: https://pnpm.io/v/12.31.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Done in 0ms using pnpm v11.11.0
+SIMULATED POST-EXPIRY FROZEN LOCKFILE PASS

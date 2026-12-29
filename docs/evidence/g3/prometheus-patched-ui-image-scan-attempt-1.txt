@@ -1,0 +1,21 @@
+2026-12-29T14:28:08Z	INFO	[vulndb] Need to update DB
+2026-12-29T14:28:08Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-29T14:28:08Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T14:28:29Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T14:28:29Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T14:28:40Z	INFO	Number of language-specific files	num=2
+2026-12-29T14:28:40Z	INFO	[gobinary] Detecting vulnerabilities...
+
+Report Summary
+
+┌────────────────┬──────────┬─────────────────┐
+│     Target     │   Type   │ Vulnerabilities │
+├────────────────┼──────────┼─────────────────┤
+│ bin/prometheus │ gobinary │        0        │
+├────────────────┼──────────┼─────────────────┤
+│ bin/promtool   │ gobinary │        0        │
+└────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+

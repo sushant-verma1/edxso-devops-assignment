@@ -1,0 +1,23 @@
+? Verifying lockfile against supply-chain policies (1396 entries)...
+Progress: resolved 1, reused 0, downloaded 0, added 0
+[WARN] deprecated @babel/plugin-proposal-private-property-in-object@7.21.11: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-property-in-object instead.
+[WARN] deprecated popper.js@1.16.1: You can find the new Popper v2 at @popperjs/core, this package is dedicated to the legacy v1
+Progress: resolved 55, reused 0, downloaded 0, added 0
+[WARN] deprecated bootstrap@4.6.2: This version of Bootstrap is no longer supported. Please upgrade to the latest version.
+Progress: resolved 70, reused 0, downloaded 0, added 0
+Progress: resolved 71, reused 0, downloaded 0, added 0
+Progress: resolved 232, reused 0, downloaded 0, added 0
+Progress: resolved 247, reused 0, downloaded 0, added 0
+Progress: resolved 248, reused 0, downloaded 0, added 0
+Progress: resolved 249, reused 0, downloaded 0, added 0
+Progress: resolved 472, reused 0, downloaded 0, added 0
+Progress: resolved 614, reused 0, downloaded 0, added 0
+Progress: resolved 629, reused 0, downloaded 0, added 0
+Progress: resolved 1069, reused 0, downloaded 0, added 0
+✓ Lockfile passes supply-chain policies (1396 entries in 12.8s)
+Progress: resolved 1371, reused 0, downloaded 0, added 0
+[WARN] 19 deprecated subdependencies found: @babel/plugin-proposal-class-properties@7.18.6, @babel/plugin-proposal-nullish-coalescing-operator@7.18.6, @babel/plugin-proposal-numeric-separator@7.18.6, @babel/plugin-proposal-optional-chaining@7.21.0, @babel/plugin-proposal-private-methods@7.18.6, abab@2.0.6, domexception@2.0.1, glob@7.2.3, inflight@1.0.6, rimraf@3.0.2, rollup-plugin-terser@7.0.2, source-map@0.8.0-beta.0, sourcemap-codec@1.4.8, stable@0.1.8, uuid@8.3.2, w3c-hr-time@1.0.2, whatwg-encoding@1.0.5, workbox-cacheable-response@6.6.0, workbox-google-analytics@6.6.0
+Progress: resolved 1393, reused 0, downloaded 0, added 0, done
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+Done in 14.2s using pnpm v11.11.0

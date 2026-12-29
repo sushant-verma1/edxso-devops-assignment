@@ -1,0 +1,42 @@
+{
+  "advisories": {
+    "1254937": {
+      "findings": [
+        {
+          "version": "1.4.6",
+          "paths": [
+            ".>react-app-rewired>react-scripts>@pmmmwh/react-refresh-webpack-plugin>webpack-dev-server>selfsigned>node-forge",
+            ".>react-app-rewired>react-scripts>webpack-dev-server>selfsigned>node-forge",
+            ".>react-scripts>@pmmmwh/react-refresh-webpack-plugin>webpack-dev-server>selfsigned>node-forge",
+            ".>react-scripts>webpack-dev-server>selfsigned>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1254937,
+      "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
+      "module_name": "node-forge",
+      "vulnerable_versions": ">=1.4.3 <1.5.0",
+      "patched_versions": ">=1.5.0",
+      "severity": "high",
+      "cwe": "CWE-297",
+      "github_advisory_id": "GHSA-9qhm-wq3j-j774",
+      "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 5,
+      "moderate": 26,
+      "high": 1,
+      "critical": 0
+    },
+    "dependencies": 131,
+    "devDependencies": 1245,
+    "optionalDependencies": 18,
+    "totalDependencies": 1393
+  }
+}

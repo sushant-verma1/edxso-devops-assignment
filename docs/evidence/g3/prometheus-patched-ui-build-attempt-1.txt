@@ -1,0 +1,612 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.73kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#2 ...
+
+#3 [internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#3 DONE 0.2s
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#4 ...
+
+#5 [auth] library/golang:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#4 ...
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#2 DONE 2.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#4 DONE 2.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context:
+#7 transferring context: 180B 0.0s done
+#7 DONE 0.5s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [ui 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#9 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#9 DONE 0.1s
+
+#10 [stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#10 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.0s done
+#10 DONE 0.1s
+
+#11 [source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#11 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.0s done
+#11 DONE 0.1s
+
+#12 [ui 2/6] RUN npm install -g pnpm@11.11.0
+#12 CACHED
+
+#13 [source 2/3] RUN apk add --no-cache git
+#13 CACHED
+
+#14 [source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#14 CACHED
+
+#15 [ui 3/6] COPY --from=source /src/web/ui /ui
+#15 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 723.91kB 0.1s done
+#8 DONE 0.1s
+
+#16 [ui 4/6] COPY infra/prometheus/ui-patch/ /ui/
+#16 DONE 0.0s
+
+#17 [ui 5/6] WORKDIR /ui
+#17 DONE 0.0s
+
+#18 [ui 6/6] RUN pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#18 1.382 Scope: all 4 workspace projects
+#18 1.552 ? Verifying lockfile against supply-chain policies (725 entries)...
+#18 1.573 Lockfile is up to date, resolution step is skipped
+#18 1.842 Progress: resolved 1, reused 0, downloaded 0, added 0
+#18 2.039 Packages: +620
+#18 2.039 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#18 2.872 Progress: resolved 620, reused 0, downloaded 23, added 0
+#18 3.896 Progress: resolved 620, reused 0, downloaded 183, added 12
+#18 4.938 Progress: resolved 620, reused 0, downloaded 416, added 176
+#18 5.937 Progress: resolved 620, reused 0, downloaded 525, added 527
+#18 6.377 
+#18 6.377    ╭──────────────────────────────────────────╮
+#18 6.377    │                                          │
+#18 6.377    │   Update available! 11.11.0 → 12.31.0.   │
+#18 6.377    │   Changelog: https://pnpm.io/v/12.31.0   │
+#18 6.377    │     To update, run: pnpm add -g pnpm     │
+#18 6.377    │                                          │
+#18 6.377    ╰──────────────────────────────────────────╯
+#18 6.377 
+#18 6.544 [WARN] Tarball download average speed 17 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/tinybench/-/tinybench-6.2.2.tgz (GET)
+#18 6.943 Progress: resolved 620, reused 0, downloaded 574, added 576
+#18 7.944 Progress: resolved 620, reused 0, downloaded 606, added 608
+#18 8.392 [WARN] Tarball download average speed 42 KiB/s (size 63 KiB) is below 50 KiB/s: https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz (GET)
+#18 8.949 Progress: resolved 620, reused 0, downloaded 615, added 617
+#18 8.972 [WARN] Tarball download average speed 31 KiB/s (size 39 KiB) is below 50 KiB/s: https://registry.npmjs.org/type-fest/-/type-fest-0.21.3.tgz (GET)
+#18 9.968 Progress: resolved 620, reused 0, downloaded 617, added 619
+#18 11.57 Progress: resolved 620, reused 0, downloaded 618, added 619
+#18 11.58 Progress: resolved 620, reused 0, downloaded 618, added 620, done
+#18 12.67 ✓ Lockfile passes supply-chain policies (725 entries in 11.1s)
+#18 12.68 .../node_modules/unrs-resolver postinstall$ node postinstall.js
+#18 12.80 .../node_modules/unrs-resolver postinstall: Done
+#18 12.90 
+#18 12.90 devDependencies:
+#18 12.90 + @types/jest 30.0.0
+#18 12.90 + @typescript-eslint/eslint-plugin 8.71.2
+#18 12.90 + @typescript-eslint/parser 8.71.2
+#18 12.90 + @typescript/native <- typescript 7.0.2
+#18 12.90 + eslint-config-prettier 10.1.8
+#18 12.90 + prettier 3.9.10
+#18 12.90 + ts-jest 29.4.15
+#18 12.90 + typescript <- @typescript/typescript6 6.0.2
+#18 12.90 + vite 8.4.6
+#18 12.90 
+#18 12.95 Done in 12.3s using pnpm v11.11.0
+#18 13.59 ? Verifying lockfile against supply-chain policies (1393 entries)...
+#18 13.61 Lockfile is up to date, resolution step is skipped
+#18 13.76 Progress: resolved 1, reused 0, downloaded 0, added 0
+#18 14.01 Packages: +1382
+#18 14.01 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#18 14.84 Progress: resolved 1382, reused 356, downloaded 50, added 0
+#18 15.87 Progress: resolved 1382, reused 356, downloaded 215, added 15
+#18 16.89 Progress: resolved 1382, reused 356, downloaded 449, added 66
+#18 17.94 Progress: resolved 1382, reused 356, downloaded 706, added 389
+#18 18.95 Progress: resolved 1382, reused 356, downloaded 891, added 427
+#18 19.98 Progress: resolved 1382, reused 356, downloaded 1023, added 499
+#18 20.99 Progress: resolved 1382, reused 356, downloaded 1024, added 628
+#18 22.00 Progress: resolved 1382, reused 356, downloaded 1024, added 747
+#18 23.01 Progress: resolved 1382, reused 356, downloaded 1024, added 841
+#18 24.02 Progress: resolved 1382, reused 356, downloaded 1024, added 970
+#18 25.03 Progress: resolved 1382, reused 356, downloaded 1024, added 1115
+#18 26.05 Progress: resolved 1382, reused 356, downloaded 1024, added 1381
+#18 26.98 Progress: resolved 1382, reused 356, downloaded 1024, added 1382, done
+#18 28.65 [WARN] Request took 10076ms: https://registry.npmjs.org/@typescript-eslint%2Fscope-manager
+#18 29.19 [WARN] Request took 10352ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+#18 29.39 [WARN] Request took 10171ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+#18 29.58 [WARN] Request took 10556ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+#18 29.64 ✓ Lockfile passes supply-chain policies (1393 entries in 16s)
+#18 29.66 .../node_modules/core-js-pure postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+#18 29.67 .../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+#18 29.67 .../core-js@3.49.0/node_modules/core-js postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+#18 29.88 .../node_modules/core-js-pure postinstall: Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+#18 29.88 .../node_modules/core-js-pure postinstall: The project needs your help! Please consider supporting core-js:
+#18 29.88 .../node_modules/core-js-pure postinstall: > https://opencollective.com/core-js 
+#18 29.88 .../node_modules/core-js-pure postinstall: > https://patreon.com/zloirock 
+#18 29.88 .../node_modules/core-js-pure postinstall: > https://boosty.to/zloirock 
+#18 29.88 .../node_modules/core-js-pure postinstall: > bitcoin: bc1qlea7544qtsmj2rayg0lthvza9fau63ux0fstcz 
+#18 29.88 .../node_modules/core-js-pure postinstall: I highly recommend reading this: https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md 
+#18 29.88 .../node_modules/@parcel/watcher install: Done
+#18 29.89 .../node_modules/core-js-pure postinstall: Done
+#18 29.91 .../core-js@3.49.0/node_modules/core-js postinstall: Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+#18 29.91 .../core-js@3.49.0/node_modules/core-js postinstall: The project needs your help! Please consider supporting core-js:
+#18 29.91 .../core-js@3.49.0/node_modules/core-js postinstall: > https://opencollective.com/core-js 
+#18 29.91 .../core-js@3.49.0/node_modules/core-js postinstall: > https://patreon.com/zloirock 
+#18 29.91 .../core-js@3.49.0/node_modules/core-js postinstall: > https://boosty.to/zloirock 
+#18 29.91 .../core-js@3.49.0/node_modules/core-js postinstall: > bitcoin: bc1qlea7544qtsmj2rayg0lthvza9fau63ux0fstcz 
+#18 29.92 .../core-js@3.49.0/node_modules/core-js postinstall: I highly recommend reading this: https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md 
+#18 29.92 .../core-js@3.49.0/node_modules/core-js postinstall: Done
+#18 30.28 
+#18 30.28 dependencies:
+#18 30.28 + @codemirror/autocomplete 6.20.3
+#18 30.28 + @codemirror/commands 6.11.1
+#18 30.28 + @codemirror/language 6.13.1
+#18 30.28 + @codemirror/lint 6.9.7
+#18 30.28 + @codemirror/search 6.7.2
+#18 30.28 + @codemirror/state 6.7.6
+#18 30.28 + @codemirror/view 6.43.14
+#18 30.28 + @forevolve/bootstrap-dark 4.0.2
+#18 30.28 + @fortawesome/fontawesome-common-types 6.7.2
+#18 30.28 + @fortawesome/fontawesome-svg-core 6.7.2
+#18 30.28 + @fortawesome/free-solid-svg-icons 6.7.2
+#18 30.28 + @fortawesome/react-fontawesome 3.5.0
+#18 30.28 + @lezer/common 1.5.3
+#18 30.28 + @lezer/highlight 1.2.5
+#18 30.28 + @lezer/lr 1.4.11
+#18 30.28 + @nexucis/fuzzy 0.5.1
+#18 30.28 + @nexucis/kvsearch 0.9.1
+#18 30.28 + @prometheus-io/codemirror-promql 0.317.0 <- ../module/codemirror-promql
+#18 30.28 + bootstrap 4.6.2
+#18 30.28 + css.escape 1.5.1
+#18 30.28 + downshift 9.4.0
+#18 30.28 + http-proxy-middleware 4.2.2
+#18 30.28 + jquery 3.7.1
+#18 30.28 + jquery.flot.tooltip 0.9.0
+#18 30.28 + moment 2.31.0
+#18 30.28 + moment-timezone 0.6.5
+#18 30.28 + popper.js 1.16.1
+#18 30.28 + react 18.3.1
+#18 30.28 + react-copy-to-clipboard 5.1.1
+#18 30.28 + react-dom 18.3.1
+#18 30.28 + react-infinite-scroll-component 6.1.1
+#18 30.28 + react-resize-detector 9.1.1
+#18 30.28 + react-router-dom 7.18.4
+#18 30.28 + reactstrap 8.10.1
+#18 30.28 + sanitize-html 2.18.1
+#18 30.28 + sass 1.105.2
+#18 30.28 + tempusdominus-bootstrap-4 5.39.2
+#18 30.28 + tempusdominus-core 5.19.3
+#18 30.28 
+#18 30.28 devDependencies:
+#18 30.28 + @babel/plugin-proposal-private-property-in-object 7.21.11
+#18 30.28 + @eslint/compat 2.1.1
+#18 30.28 + @testing-library/dom 10.4.2
+#18 30.28 + @testing-library/react 16.3.3
+#18 30.28 + @types/flot 0.0.36
+#18 30.28 + @types/jest 30.0.0
+#18 30.28 + @types/jquery 3.5.34
+#18 30.28 + @types/node 24.19.2
+#18 30.28 + @types/react 18.3.31
+#18 30.28 + @types/react-copy-to-clipboard 5.0.7
+#18 30.28 + @types/react-dom 18.3.7
+#18 30.28 + @types/sanitize-html 2.16.2
+#18 30.28 + @typescript-eslint/eslint-plugin 8.71.2
+#18 30.28 + @typescript-eslint/parser 8.71.2
+#18 30.28 + confusing-browser-globals 1.0.11
+#18 30.28 + eslint 10.13.0
+#18 30.28 + eslint-config-prettier 10.1.8
+#18 30.28 + eslint-plugin-import 2.32.0
+#18 30.28 + eslint-plugin-jsx-a11y 6.10.2
+#18 30.28 + eslint-plugin-prettier 5.5.7
+#18 30.28 + eslint-plugin-react 7.37.5
+#18 30.28 + eslint-plugin-react-hooks 7.1.1
+#18 30.28 + eslint-webpack-plugin 6.0.0
+#18 30.28 + globals 17.13.0
+#18 30.28 + identity-obj-proxy 3.0.0
+#18 30.28 + jest-canvas-mock 2.5.8
+#18 30.28 + jest-fetch-mock 4.2.0
+#18 30.28 + mutationobserver-shim 0.3.7
+#18 30.28 + prettier 3.9.10
+#18 30.28 + react-app-rewired 2.2.1
+#18 30.28 + react-router 7.18.8
+#18 30.28 + react-scripts 5.0.1
+#18 30.28 + typescript 4.9.5
+#18 30.28 
+#18 30.37 Done in 17.2s using pnpm v11.11.0
+#18 32.06 11 vulnerabilities found
+#18 32.06 Severity: 1 low | 10 moderate
+#18 33.88 28 vulnerabilities found
+#18 33.88 Severity: 3 low | 25 moderate
+#18 33.92 build lezer-promql
+#18 34.68 $ bash ./build.sh
+#18 34.70 + pnpm exec lezer-generator src/promql.grammar -o src/parser
+#18 35.59 Unused rule 'TsOfMaxFirstTime' (src/promql.grammar 503:2)
+#18 36.20 Wrote src/parser.js and src/parser.terms.js
+#18 36.26 + cat src/parser.terms.js
+#18 36.26 + bash ./generate-types.sh
+#18 36.26 + mkdir -p ./dist
+#18 36.27 + indexFile=./dist/index.d.ts
+#18 36.27 + [[ -f ./dist/index.d.ts ]]
+#18 36.27 + cat
+#18 36.27 ++ sed -E 's/ = [0-9]+/: number/' src/parser.terms.js
+#18 36.27 + pnpm exec rollup -c
+#18 37.51 
+#18 37.51 ./src/parser.js → ./dist/index.cjs, ./dist/index.es.js...
+#18 38.21 created ./dist/index.cjs, ./dist/index.es.js in 700ms
+#18 38.29 build codemirror-promql
+#18 39.32 $ pnpm run build:lib
+#18 39.74 $ bash ./build.sh
+#18 39.76 + tsc --module esnext --target es2018 --outDir dist/esm
+#18 39.96 + tsc6 --module commonjs --moduleResolution node --target es5 --outDir dist/cjs --downlevelIteration --ignoreDeprecations 6.0
+#18 41.59 build react-app
+#18 42.15 $ react-app-rewired build
+#18 44.04 (node:280) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+#18 44.04 (Use `node --trace-deprecation ...` to show where the warning was created)
+#18 44.05 Creating an optimized production build...
+#18 46.10 postcss-resolve-url: postcss.plugin was deprecated. Migration guide:
+#18 46.10 https://evilmartians.com/chronicles/postcss-8-plugin-migration
+#18 78.43 postcss-resolve-url: postcss.plugin was deprecated. Migration guide:
+#18 78.43 https://evilmartians.com/chronicles/postcss-8-plugin-migration
+#18 79.13 postcss-resolve-url: postcss.plugin was deprecated. Migration guide:
+#18 79.13 https://evilmartians.com/chronicles/postcss-8-plugin-migration
+#18 107.1 Compiled with warnings.
+#18 107.1 
+#18 107.1 [eslint] 
+#18 107.1 src/pages/graph/SeriesName.tsx
+#18 107.1   Line 1:21:  'useContext' is defined but never used  @typescript-eslint/no-unused-vars
+#18 107.1 
+#18 107.1 src/pages/status/Status.tsx
+#18 107.1   Line 130:37:  Expected '!==' and instead saw '!='                                                                                                                                                                                                          eqeqeq
+#18 107.1   Line 133:6:   React Hook useEffect has a missing dependency: 'setAnimateLogo'. Either include it or remove the dependency array. If 'setAnimateLogo' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+#18 107.1 
+#18 107.1 Search for the keywords to learn more about each warning.
+#18 107.1 To ignore, add // eslint-disable-next-line to the line before.
+#18 107.1 
+#18 107.1 File sizes after gzip:
+#18 107.1 
+#18 107.2   490.1 kB  build/static/js/main.befa8176.js
+#18 107.2   54.18 kB  build/static/css/main.88d39a17.css
+#18 107.3 
+#18 107.3 The project was built assuming it is hosted at ./.
+#18 107.3 You can control this with the homepage field in your package.json.
+#18 107.3 
+#18 107.3 The build folder is ready to be deployed.
+#18 107.3 
+#18 107.3 Find out more about deployment here:
+#18 107.3 
+#18 107.3   https://cra.link/deployment
+#18 107.3 
+#18 107.6 build mantine-ui
+#18 108.6 $ tsc && vite build
+#18 110.9 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+#18 110.9   - `__dirname` (vite.config.ts:21:17). Use `import.meta.dirname` instead
+#18 110.9 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+#18 110.9 vite v8.4.6 building client environment for production...
+#18 111.0 transforming...
+#18 113.7 ✓ 7585 modules transformed.
+#18 116.4 rendering chunks...
+#18 117.9 computing gzip size...
+#18 117.9 dist/index.html                       1.83 kB │ gzip:   0.82 kB
+#18 117.9 dist/assets/codicon-B_nZgZYP.ttf     61.02 kB
+#18 117.9 dist/assets/index-D-ppnS0l.css      314.54 kB │ gzip:  44.98 kB
+#18 117.9 dist/assets/index-uPC5Sqdd.js     1,982.48 kB │ gzip: 594.61 kB
+#18 117.9 
+#18 117.9 [plugin builtin:vite-reporter] 
+#18 117.9 (!) Some chunks are larger than 500 kB after minification. Consider:
+#18 117.9 - Using dynamic import() to code-split the application
+#18 117.9 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+#18 117.9 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#18 118.3 ✓ built in 7.36s
+#18 DONE 118.6s
+
+#19 [build 1/4] WORKDIR /src
+#19 CACHED
+
+#20 [build 2/4] COPY --from=ui /ui/static /src/web/ui/static
+#20 DONE 0.3s
+
+#21 [build 3/4] RUN apk add --no-cache bash gzip && bash scripts/compress_assets.sh
+#21 1.541 (1/6) Installing ncurses-terminfo-base (6.6_p20261114-r0)
+#21 1.569 (2/6) Installing libncursesw (6.6_p20261114-r0)
+#21 1.598 (3/6) Installing readline (8.3.3-r1)
+#21 1.624 (4/6) Installing bash (5.3.9-r2)
+#21 1.684   Executing bash-5.3.9-r2.post-install
+#21 1.693 (5/6) Installing less (710-r0)
+#21 1.722 (6/6) Installing gzip (1.15-r0)
+#21 1.744 Executing busybox-1.38.0-r9.trigger
+#21 1.753 OK: 23.4 MiB in 35 packages
+#21 DONE 2.6s
+
+#22 [build 4/4] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/prometheus ./cmd/prometheus &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/promtool ./cmd/promtool
+#22 3.059 go: downloading golang.org/x/net v0.64.0
+#22 4.953 go: downloading golang.org/x/crypto v0.60.0
+#22 5.204 go: upgraded golang.org/x/crypto v0.59.0 => v0.60.0
+#22 5.204 go: upgraded golang.org/x/net v0.63.0 => v0.64.0
+#22 5.229 go: downloading github.com/prometheus/client_golang v1.25.0
+#22 5.229 go: downloading github.com/KimMachineGun/automemlimit v1.0.2
+#22 5.229 go: downloading github.com/grafana/regexp v0.0.0-20261125153703-2a302228d4e4
+#22 5.229 go: downloading github.com/mwitkow/go-conntrack v0.0.0-20190716064945-2f068394615f
+#22 5.229 go: downloading github.com/prometheus/client_golang/exp v0.0.0-20261126113921-fa68a132eaca
+#22 5.230 go: downloading github.com/alecthomas/kingpin/v2 v2.4.0
+#22 5.230 go: downloading github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b
+#22 5.230 go: downloading github.com/oklog/run v1.2.0
+#22 5.241 go: downloading github.com/prometheus/common v0.74.0
+#22 5.353 go: downloading github.com/prometheus/exporter-toolkit v0.21.0
+#22 5.510 go: downloading go.uber.org/atomic v1.12.0
+#22 5.519 go: downloading go.uber.org/automaxprocs v1.6.0
+#22 5.522 go: downloading go.yaml.in/yaml/v2 v2.4.5
+#22 5.552 go: downloading k8s.io/client-go v0.37.3
+#22 5.556 go: downloading k8s.io/klog v1.0.0
+#22 5.556 go: downloading k8s.io/klog/v2 v2.140.0
+#22 6.114 go: downloading github.com/jpillora/backoff v1.0.0
+#22 6.127 go: downloading github.com/xhit/go-str2duration/v2 v2.1.0
+#22 6.136 go: downloading github.com/beorn7/perks v1.0.1
+#22 6.140 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#22 6.142 go: downloading github.com/prometheus/client_model v0.6.3
+#22 6.142 go: downloading github.com/prometheus/procfs v0.22.0
+#22 6.149 go: downloading google.golang.org/protobuf v1.36.12
+#22 6.187 go: downloading github.com/prometheus/otlptranslator v1.0.0
+#22 6.199 go: downloading github.com/prometheus/sigv4 v0.5.0
+#22 6.218 go: downloading github.com/cenkalti/backoff/v5 v5.0.3
+#22 6.436 go: downloading github.com/go-openapi/strfmt v0.27.4
+#22 6.436 go: downloading github.com/prometheus/alertmanager v0.35.1
+#22 6.443 go: downloading golang.org/x/text v0.44.0
+#22 6.731 go: downloading github.com/edsrzf/mmap-go v1.2.1-0.20241212181136-fad1cd13edbd
+#22 6.812 go: downloading github.com/facette/natsort v0.0.0-20181210072756-2cd4dd1e2dcb
+#22 6.989 go: downloading go.opentelemetry.io/otel v1.47.0
+#22 7.488 go: downloading go.opentelemetry.io/otel/trace v1.47.0
+#22 7.531 go: downloading golang.org/x/sync v0.25.0
+#22 7.677 go: downloading github.com/gogo/protobuf v1.3.2
+#22 7.804 go: downloading github.com/klauspost/compress v1.20.5
+#22 8.119 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0
+#22 8.131 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
+#22 8.952 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0
+#22 9.098 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
+#22 9.146 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
+#22 9.146 go: downloading go.opentelemetry.io/otel/sdk v1.47.0
+#22 9.399 go: downloading google.golang.org/grpc v1.85.0
+#22 9.399 go: downloading github.com/golang/snappy v1.0.0
+#22 9.399 go: downloading github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor v0.166.0
+#22 9.412 go: downloading go.opentelemetry.io/collector/component v1.72.0
+#22 9.412 go: downloading go.opentelemetry.io/collector/consumer v1.72.0
+#22 9.412 go: downloading go.opentelemetry.io/collector/pdata v1.72.0
+#22 9.414 go: downloading go.opentelemetry.io/collector/processor v1.72.0
+#22 9.418 go: downloading go.opentelemetry.io/otel/metric v1.47.0
+#22 9.490 go: downloading golang.org/x/sys v0.50.0
+#22 9.502 go: downloading github.com/oklog/ulid/v2 v2.1.2
+#22 9.723 go: downloading github.com/stretchr/testify v1.12.1
+#22 10.32 go: downloading github.com/felixge/fgprof v0.9.5
+#22 10.52 go: downloading github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
+#22 10.70 go: downloading github.com/coreos/go-systemd/v22 v22.7.0
+#22 10.72 go: downloading github.com/mdlayher/vsock v1.4.0
+#22 10.73 go: downloading golang.org/x/time v0.16.0
+#22 10.84 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#22 10.84 go: downloading github.com/pandatix/go-abnf v0.5.5
+#22 10.86 go: downloading github.com/golang-jwt/jwt/v5 v5.3.1
+#22 10.87 go: downloading github.com/google/uuid v1.6.0
+#22 10.87 go: downloading golang.org/x/oauth2 v0.38.0
+#22 10.97 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0
+#22 11.00 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
+#22 11.04 go: downloading google.golang.org/api v0.317.0
+#22 11.13 go: downloading github.com/go-logr/logr v1.4.4
+#22 11.15 go: downloading github.com/aws/aws-sdk-go-v2 v1.48.1
+#22 11.15 go: downloading github.com/aws/aws-sdk-go-v2/config v1.33.22
+#22 11.16 go: downloading github.com/aws/aws-sdk-go-v2/credentials v1.21.4
+#22 11.16 go: downloading github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.10
+#22 11.30 go: downloading github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.1
+#22 11.65 go: downloading github.com/aws/aws-sdk-go-v2/service/ecs v1.106.1
+#22 11.65 go: downloading github.com/aws/aws-sdk-go-v2/service/elasticache v1.66.1
+#22 11.66 go: downloading github.com/aws/aws-sdk-go-v2/service/kafka v1.66.1
+#22 12.50 go: downloading github.com/aws/aws-sdk-go-v2/service/lightsail v1.72.1
+#22 12.55 go: downloading github.com/aws/aws-sdk-go-v2/service/mq v1.45.13
+#22 12.58 go: downloading github.com/aws/aws-sdk-go-v2/service/rds v1.134.1
+#22 12.97 go: downloading github.com/aws/aws-sdk-go-v2/service/sts v1.53.1
+#22 12.97 go: downloading github.com/aws/smithy-go v1.28.10
+#22 13.00 go: downloading github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0
+#22 13.01 go: downloading github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0
+#22 13.09 go: downloading github.com/Code-Hex/go-generics-cache v1.5.1
+#22 13.31 go: downloading github.com/digitalocean/godo v1.247.0
+#22 13.31 go: downloading github.com/hashicorp/consul/api v1.35.0
+#22 13.45 go: downloading github.com/miekg/dns v1.1.73
+#22 13.49 go: downloading github.com/fsnotify/fsnotify v1.10.1
+#22 13.63 go: downloading github.com/hetznercloud/hcloud-go/v2 v2.53.0
+#22 14.03 go: downloading github.com/ionos-cloud/sdk-go/v6 v6.3.11
+#22 14.04 go: downloading k8s.io/api v0.37.3
+#22 15.45 go: downloading k8s.io/apimachinery v0.37.3
+#22 16.38 go: downloading github.com/linode/linodego v1.69.1
+#22 16.62 go: downloading github.com/moby/moby/api v1.57.0
+#22 16.84 go: downloading github.com/moby/moby/client v0.6.3
+#22 16.84 go: downloading github.com/hashicorp/nomad/api v0.0.0-20261126093134-4e5e3946827f
+#22 16.84 go: downloading github.com/oracle/oci-go-sdk/v65 v65.132.0
+#22 17.59 go: downloading github.com/gophercloud/gophercloud/v2 v2.16.0
+#22 18.93 go: downloading github.com/outscale/osc-sdk-go/v2 v2.36.0
+#22 18.93 go: downloading github.com/ovh/go-ovh v1.10.0
+#22 19.37 go: downloading github.com/scaleway/scaleway-sdk-go v1.40.1
+#22 20.44 go: downloading github.com/stackitcloud/stackit-sdk-go/core v0.27.1
+#22 20.44 go: downloading github.com/kolo/xmlrpc v0.0.0-20220921171641-a4b6fa1dd06b
+#22 20.44 go: downloading github.com/vultr/govultr/v3 v3.34.0
+#22 20.59 go: downloading github.com/envoyproxy/go-control-plane/envoy v1.40.0
+#22 20.64 go: downloading github.com/envoyproxy/protoc-gen-validate v1.3.3
+#22 21.31 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2
+#22 21.45 go: downloading github.com/go-zookeeper/zk v1.0.4
+#22 21.59 go: downloading github.com/go-openapi/errors v0.22.9
+#22 21.80 go: downloading github.com/go-viper/mapstructure/v2 v2.5.0
+#22 21.82 go: downloading github.com/dennwc/varint v1.0.0
+#22 21.82 go: downloading go.yaml.in/yaml/v3 v3.0.6
+#22 21.84 go: downloading k8s.io/utils v0.0.0-20260626114624-be93311217bd
+#22 21.85 go: downloading github.com/go-openapi/swag v0.29.2
+#22 21.87 go: downloading github.com/go-openapi/validate v1.0.0
+#22 21.95 go: downloading github.com/felixge/httpsnoop v1.1.0
+#22 21.99 go: downloading go.opentelemetry.io/otel/log v1.47.0
+#22 22.04 go: downloading go.opentelemetry.io/proto/otlp v1.11.0
+#22 22.10 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f
+#22 22.16 go: downloading github.com/kylelemons/godebug v1.1.0
+#22 22.24 go: downloading github.com/bboreham/go-loser v0.0.0-20230920113527-fcc2c21820a3
+#22 22.26 go: downloading go.uber.org/zap v1.28.0
+#22 22.44 go: downloading github.com/julienschmidt/httprouter v1.3.0
+#22 22.46 go: downloading github.com/json-iterator/go v1.1.12
+#22 22.50 go: downloading github.com/pb33f/go-yaml v0.2.0
+#22 22.57 go: downloading github.com/pb33f/libopenapi v0.44.0
+#22 23.41 go: downloading github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics v0.166.0
+#22 23.42 go: downloading github.com/puzpuzpuz/xsync/v4 v4.5.0
+#22 23.75 go: downloading go.opentelemetry.io/collector/confmap v1.72.0
+#22 23.81 go: downloading go.opentelemetry.io/collector/processor/xprocessor v0.166.0
+#22 23.97 go: downloading github.com/prometheus/common/assets v0.2.0
+#22 23.99 go: downloading go.opentelemetry.io/collector/internal/componentalias v0.166.0
+#22 23.99 go: downloading go.opentelemetry.io/collector/pipeline v1.72.0
+#22 24.28 go: downloading github.com/google/pprof v0.0.0-20261118010117-084b33a85f63
+#22 24.47 go: downloading github.com/mdlayher/socket v0.8.0
+#22 24.47 go: downloading cloud.google.com/go/compute/metadata v0.10.0
+#22 24.48 go: downloading github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0
+#22 25.10 go: downloading github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1
+#22 25.26 go: downloading github.com/aws/aws-sdk-go-v2/service/signin v1.14.1
+#22 25.26 go: downloading github.com/aws/aws-sdk-go-v2/service/sso v1.39.6
+#22 25.26 go: downloading github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.6
+#22 25.27 go: downloading github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.13
+#22 25.34 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.26
+#22 25.35 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.13
+#22 25.35 go: downloading github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.13
+#22 25.36 go: downloading golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4
+#22 25.36 go: downloading github.com/google/go-querystring v1.2.0
+#22 25.37 go: downloading github.com/hashicorp/go-retryablehttp v0.7.8
+#22 25.38 go: downloading github.com/hashicorp/go-cleanhttp v0.5.2
+#22 25.40 go: downloading github.com/hashicorp/go-hclog v1.6.3
+#22 25.49 go: downloading github.com/hashicorp/go-multierror v1.1.1
+#22 25.51 go: downloading github.com/hashicorp/go-rootcerts v1.0.2
+#22 25.52 go: downloading github.com/hashicorp/serf v0.10.4
+#22 25.55 go: downloading sigs.k8s.io/randfill v1.0.0
+#22 25.56 go: downloading k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad
+#22 25.57 go: downloading sigs.k8s.io/structured-merge-diff/v6 v6.4.2
+#22 25.70 go: downloading github.com/spf13/pflag v1.0.10
+#22 25.70 go: downloading golang.org/x/term v0.48.0
+#22 26.12 go: downloading github.com/go-resty/resty/v2 v2.17.2
+#22 26.15 go: downloading gopkg.in/ini.v1 v1.67.2
+#22 26.22 go: downloading github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
+#22 26.38 go: downloading github.com/hashicorp/cronexpr v1.1.3
+#22 26.44 go: downloading github.com/containerd/errdefs v1.0.0
+#22 26.70 go: downloading github.com/distribution/reference v0.6.0
+#22 26.71 go: downloading github.com/docker/go-connections v0.8.2
+#22 26.72 go: downloading github.com/opencontainers/go-digest v1.0.0
+#22 26.72 go: downloading github.com/opencontainers/image-spec v1.1.1
+#22 26.73 go: downloading github.com/docker/go-units v0.5.0
+#22 26.75 go: downloading github.com/moby/docker-image-spec v1.3.1
+#22 26.76 go: downloading gopkg.in/yaml.v3 v3.0.1
+#22 26.78 go: downloading github.com/aws/aws-sdk-go v1.55.8
+#22 26.80 go: downloading github.com/fxamacker/cbor/v2 v2.9.1
+#22 26.81 go: downloading github.com/go-logr/stdr v1.2.2
+#22 26.82 go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+#22 26.85 go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0
+#22 26.86 go: downloading github.com/go-openapi/jsonpointer v1.0.2
+#22 26.97 go: downloading github.com/go-openapi/swag/cmdutils v0.29.2
+#22 27.10 go: downloading github.com/go-openapi/swag/conv v0.29.2
+#22 27.10 go: downloading github.com/go-openapi/swag/fileutils v0.29.2
+#22 27.11 go: downloading github.com/go-openapi/swag/jsonutils v0.29.2
+#22 27.13 go: downloading github.com/go-openapi/swag/loading v0.29.2
+#22 27.13 go: downloading github.com/go-openapi/swag/mangling v0.29.2
+#22 27.14 go: downloading github.com/go-openapi/swag/netutils v0.29.2
+#22 27.15 go: downloading github.com/go-openapi/swag/stringutils v0.29.2
+#22 27.16 go: downloading github.com/go-openapi/swag/typeutils v0.29.2
+#22 27.17 go: downloading github.com/go-openapi/swag/yamlutils v0.29.2
+#22 27.17 go: downloading go.uber.org/multierr v1.11.0
+#22 27.19 go: downloading github.com/google/go-cmp v0.7.0
+#22 27.19 go: downloading go.uber.org/goleak v1.3.0
+#22 27.26 go: downloading github.com/go-openapi/analysis v1.0.1
+#22 27.26 go: downloading github.com/go-openapi/loads v0.25.3
+#22 27.40 go: downloading github.com/go-openapi/spec v1.0.1
+#22 27.45 go: downloading github.com/go-openapi/swag/pools v0.29.2
+#22 27.51 go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+#22 27.51 go: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee
+#22 27.54 go: downloading github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
+#22 27.64 go: downloading go.opentelemetry.io/collector/pdata/xpdata v0.166.0
+#22 27.65 go: downloading go.opentelemetry.io/collector/consumer/xconsumer v0.166.0
+#22 27.79 go: downloading github.com/pb33f/ordered-map/v2 v2.3.2
+#22 27.83 go: downloading github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
+#22 27.84 go: downloading github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.13
+#22 27.87 go: downloading github.com/fatih/color v1.19.0
+#22 27.87 go: downloading github.com/mattn/go-isatty v0.0.24
+#22 27.90 go: downloading github.com/hashicorp/errwrap v1.1.0
+#22 27.91 go: downloading gopkg.in/inf.v0 v0.9.1
+#22 27.91 go: downloading sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
+#22 27.93 go: downloading github.com/google/gnostic-models v0.7.0
+#22 27.93 go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+#22 28.00 go: downloading github.com/hashicorp/go-metrics v0.6.0
+#22 28.03 go: downloading github.com/containerd/errdefs/pkg v0.3.0
+#22 28.06 go: downloading sigs.k8s.io/yaml v1.6.0
+#22 28.08 go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+#22 28.11 go: downloading github.com/x448/float16 v0.8.4
+#22 28.12 go: downloading github.com/gobwas/glob v0.2.3
+#22 28.13 go: downloading github.com/knadh/koanf/maps v0.1.3
+#22 28.16 go: downloading github.com/knadh/koanf/providers/confmap v1.0.1
+#22 28.21 go: downloading github.com/knadh/koanf/v2 v2.4.1
+#22 28.24 go: downloading github.com/go-openapi/jsonreference v1.0.2
+#22 28.31 go: downloading go.opentelemetry.io/collector/featuregate v1.72.0
+#22 28.38 go: downloading github.com/pb33f/jsonpath v0.8.5
+#22 28.52 go: downloading github.com/bahlo/generic-list-go v0.2.0
+#22 28.55 go: downloading github.com/buger/jsonparser v1.6.1
+#22 29.04 go: downloading github.com/mattn/go-colorable v0.1.16
+#22 29.04 go: downloading go.opentelemetry.io/collector/pdata/pprofile v0.166.0
+#22 29.06 go: downloading gopkg.in/evanphx/json-patch.v4 v4.13.0
+#22 29.07 go: downloading github.com/armon/go-metrics v0.4.1
+#22 29.09 go: downloading github.com/mitchellh/copystructure v1.2.0
+#22 29.12 go: downloading github.com/hashicorp/go-version v1.9.0
+#22 29.15 go: downloading github.com/mitchellh/reflectwalk v1.0.2
+#22 29.16 go: downloading github.com/emicklei/go-restful/v3 v3.13.0
+#22 29.36 go: downloading github.com/hashicorp/go-immutable-radix v1.3.1
+#22 29.43 go: downloading github.com/hashicorp/golang-lru v1.0.2
+#22 35.03 go: downloading cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a
+#22 35.03 go: downloading github.com/googleapis/gax-go/v2 v2.27.0
+#22 35.03 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.25
+#22 35.03 go: downloading cloud.google.com/go/auth/oauth2adapt v0.3.1
+#22 35.11 go: downloading github.com/google/s2a-go v0.1.11
+#22 40.19 go: downloading github.com/jmespath/go-jmespath v0.4.0
+#22 40.86 go: downloading github.com/gofrs/flock v0.13.1
+#22 40.86 go: downloading github.com/sony/gobreaker/v2 v2.4.0
+#22 40.86 go: downloading github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78
+#22 308.4 go: downloading github.com/nsf/jsondiff v0.0.0-20260207060731-8e8d90c4c0ac
+#22 DONE 321.6s
+
+#10 [stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#10 CACHED
+
+#23 [stage-3 2/3] COPY --from=build /out/prometheus /bin/prometheus
+#23 DONE 0.3s
+
+#24 [stage-3 3/3] COPY --from=build /out/promtool /bin/promtool
+#24 DONE 0.4s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 6.0s done
+#25 exporting manifest sha256:a7aa2a2524312827fbf3044aaa3856def30269d7b543a1ea4e1d65bb42e0fc71 0.0s done
+#25 exporting config sha256:f0af595b5c6229e3ca0ff3b378f937b5b22ba46ea33b3d168bb45528678d699b 0.0s done
+#25 exporting attestation manifest sha256:010516946a8bc77e272bf4c53ae11e876ce3f5f05081244f6286f5d77ce9c968
+#25 exporting attestation manifest sha256:010516946a8bc77e272bf4c53ae11e876ce3f5f05081244f6286f5d77ce9c968 0.0s done
+#25 exporting manifest list sha256:f59fdbb790a8045739fbec8fa054cc37d41edffa258d20d0f7df85e8052584ff 0.0s done
+#25 naming to docker.io/library/edxso-prometheus:patched-ui done
+#25 unpacking to docker.io/library/edxso-prometheus:patched-ui
+#25 unpacking to docker.io/library/edxso-prometheus:patched-ui 1.3s done
+#25 DONE 7.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/whmfmvhr59mdw9ef9jjqhzk2u

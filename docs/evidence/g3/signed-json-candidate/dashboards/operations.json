@@ -1,0 +1,1220 @@
+{
+  "uid": "edxso-json-candidate",
+  "title": "EDXSO Signed JSON Datasource Candidate",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": [
+    "fictional",
+    "local"
+  ],
+  "timezone": "utc",
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request rate by status",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(sum(rate(api_http_requests_total[1m]))) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "all status",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "API 5xx rate",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(sum(rate(api_http_requests_total{status_class=\"5xx\"}[1m]))) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "5xx",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Response latency p50 and p95",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(histogram_quantile(0.95, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "p95",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "refId": "B",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(histogram_quantile(0.50, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "p50",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Queued jobs",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 6
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(queue_jobs) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "queued",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Worker delivery failure rate",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 6
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(rate(worker_deliveries_failed_total[2m])) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "failures/s",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Worker heartbeat age",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 6
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(time() - worker_heartbeat_timestamp_seconds) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "age",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Synthetic journey success",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 12
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(synthetic_last_run_success) or vector(0)"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "latest",
+              "jsonPath": "$.data.result[0].value[1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Oldest queued job",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 12
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(queue_oldest_seconds) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "oldest",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Firing alerts",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 12
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(sum(ALERTS{alertstate=\"firing\"}) or vector(0)) or vector(0)"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "count",
+              "jsonPath": "$.data.result[0].value[1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 10,
+      "title": "Observation time (UTC)",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 18
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(vector(time() * 1000)) or vector(0)"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "UTC",
+              "jsonPath": "$.data.result[0].value[1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 11,
+      "title": "SyntheticJourneyFailed (1 = firing)",
+      "type": "stat",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 18
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(sum(ALERTS{alertname=\"SyntheticJourneyFailed\",alertstate=\"firing\"}) or vector(0)) or vector(0)"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "firing",
+              "jsonPath": "$.data.result[0].value[1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 12,
+      "title": "Terminal job failure fraction",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 18
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(sum(jobs_terminal{state=\"failed\"}) / clamp_min(sum(jobs_terminal), 1)) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "failure fraction",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "Attempts and retries",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(worker_attempts_total) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "attempts",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "refId": "B",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(worker_retry_attempts_total) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "retry generations",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "Successful reconciliations",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 24
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(worker_reconciliations_total) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "reconciled",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "Active and aged reservations",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 24
+      },
+      "datasource": {
+        "type": "marcusolsson-json-datasource",
+        "uid": "json-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(reservations_active) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "active",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "refId": "B",
+          "method": "GET",
+          "urlPath": "/api/v1/query_range",
+          "cacheDurationSeconds": 0,
+          "headers": [],
+          "body": "",
+          "params": [
+            [
+              "query",
+              "(reservations_aged) or vector(0)"
+            ],
+            [
+              "start",
+              "$__unixEpochFrom()"
+            ],
+            [
+              "end",
+              "$__unixEpochTo()"
+            ],
+            [
+              "step",
+              "10"
+            ]
+          ],
+          "fields": [
+            {
+              "name": "Time",
+              "jsonPath": "$.data.result[0].values[*][0]",
+              "type": "time"
+            },
+            {
+              "name": "aged over 15m",
+              "jsonPath": "$.data.result[0].values[*][1]",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.77kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 180B done
+#5 DONE 0.0s
+
+#6 [ui 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#7 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.0s done
+#7 DONE 0.0s
+
+#8 [source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#8 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 1.87kB done
+#9 DONE 0.0s
+
+#10 [source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#10 CACHED
+
+#11 [ui 2/6] RUN npm install -g pnpm@11.11.0
+#11 CACHED
+
+#12 [source 2/3] RUN apk add --no-cache git
+#12 CACHED
+
+#13 [ui 3/6] COPY --from=source /src/web/ui /ui
+#13 CACHED
+
+#14 [ui 4/6] COPY infra/prometheus/ui-patch/ /ui/
+#14 DONE 0.0s
+
+#15 [ui 5/6] WORKDIR /ui
+#15 DONE 0.0s
+
+#16 [ui 6/6] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#16 0.398 NODE_FORGE_AGE_EXCEPTION_ACTIVE
+#16 1.143 Scope: all 4 workspace projects
+#16 1.315 ? Verifying lockfile against supply-chain policies (725 entries)...
+#16 1.326 Lockfile is up to date, resolution step is skipped
+#16 1.553 Progress: resolved 1, reused 0, downloaded 0, added 0
+#16 1.696 Packages: +620
+#16 1.696 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#16 2.580 Progress: resolved 620, reused 0, downloaded 37, added 0
+#16 3.603 Progress: resolved 620, reused 0, downloaded 172, added 12
+#16 4.700 Progress: resolved 620, reused 0, downloaded 361, added 36
+#16 5.707 Progress: resolved 620, reused 0, downloaded 514, added 124
+#16 6.325 
+#16 6.325    ╭──────────────────────────────────────────╮
+#16 6.325    │                                          │
+#16 6.325    │   Update available! 11.11.0 → 12.31.0.   │
+#16 6.325    │   Changelog: https://pnpm.io/v/12.31.0   │
+#16 6.325    │     To update, run: pnpm add -g pnpm     │
+#16 6.325    │                                          │
+#16 6.325    ╰──────────────────────────────────────────╯
+#16 6.325 
+#16 6.712 Progress: resolved 620, reused 0, downloaded 553, added 497
+#16 6.783 [WARN] Tarball download average speed 15 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/whatwg-url/-/whatwg-url-17.3.0.tgz (GET)
+#16 7.522 [WARN] Tarball download average speed 31 KiB/s (size 42 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.1.tgz (GET)
+#16 7.719 Progress: resolved 620, reused 0, downloaded 601, added 603
+#16 8.731 Progress: resolved 620, reused 0, downloaded 608, added 610
+#16 9.730 Progress: resolved 620, reused 0, downloaded 616, added 618
+#16 11.14 ✓ Lockfile passes supply-chain policies (725 entries in 9.8s)
+#16 11.30 Progress: resolved 620, reused 0, downloaded 617, added 618
+#16 12.30 Progress: resolved 620, reused 0, downloaded 617, added 619
+#16 13.23 [WARN] Tarball download average speed 9 KiB/s (size 45 KiB) is below 50 KiB/s: https://registry.npmjs.org/synckit/-/synckit-0.12.3.tgz (GET)
+#16 13.24 Progress: resolved 620, reused 0, downloaded 618, added 620, done
+#16 13.64 .../node_modules/unrs-resolver postinstall$ node postinstall.js
+#16 13.73 .../node_modules/unrs-resolver postinstall: Done
+#16 13.86 
+#16 13.86 devDependencies:
+#16 13.86 + @types/jest 30.0.0
+#16 13.86 + @typescript-eslint/eslint-plugin 8.71.2
+#16 13.86 + @typescript-eslint/parser 8.71.2
+#16 13.86 + @typescript/native <- typescript 7.0.2
+#16 13.86 + eslint-config-prettier 10.1.8
+#16 13.86 + prettier 3.9.10
+#16 13.86 + ts-jest 29.4.15
+#16 13.86 + typescript <- @typescript/typescript6 6.0.2
+#16 13.86 + vite 8.4.6
+#16 13.86 
+#16 14.00 Done in 13.5s using pnpm v11.11.0
+#16 14.73 ? Verifying lockfile against supply-chain policies (1393 entries)...
+#16 14.74 Lockfile is up to date, resolution step is skipped
+#16 14.88 Progress: resolved 1, reused 0, downloaded 0, added 0
+#16 15.06 Packages: +1382
+#16 15.06 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#16 15.88 Progress: resolved 1382, reused 332, downloaded 0, added 0
+#16 16.90 Progress: resolved 1382, reused 356, downloaded 192, added 8
+#16 17.94 Progress: resolved 1382, reused 356, downloaded 318, added 20
+#16 18.98 Progress: resolved 1382, reused 356, downloaded 450, added 36
+#16 20.00 Progress: resolved 1382, reused 356, downloaded 596, added 62
+#16 21.13 Progress: resolved 1382, reused 356, downloaded 868, added 180
+#16 22.14 Progress: resolved 1382, reused 356, downloaded 1024, added 287
+#16 23.15 Progress: resolved 1382, reused 356, downloaded 1024, added 706
+#16 24.15 Progress: resolved 1382, reused 356, downloaded 1024, added 990
+#16 25.16 Progress: resolved 1382, reused 356, downloaded 1024, added 1381
+#16 25.30 Progress: resolved 1382, reused 356, downloaded 1024, added 1382, done
+#16 27.67 ✓ Lockfile passes supply-chain policies (1393 entries in 12.9s)
+#16 27.70 .../core-js@3.49.0/node_modules/core-js postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+#16 27.70 .../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+#16 27.70 .../node_modules/core-js-pure postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: The project needs your help! Please consider supporting core-js:
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: > https://opencollective.com/core-js 
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: > https://patreon.com/zloirock 
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: > https://boosty.to/zloirock 
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: > bitcoin: bc1qlea7544qtsmj2rayg0lthvza9fau63ux0fstcz 
+#16 27.94 .../core-js@3.49.0/node_modules/core-js postinstall: I highly recommend reading this: https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md 
+#16 27.95 .../core-js@3.49.0/node_modules/core-js postinstall: Done
+#16 27.99 .../node_modules/core-js-pure postinstall: Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+#16 27.99 .../node_modules/core-js-pure postinstall: The project needs your help! Please consider supporting core-js:
+#16 27.99 .../node_modules/core-js-pure postinstall: > https://opencollective.com/core-js 
+#16 27.99 .../node_modules/core-js-pure postinstall: > https://patreon.com/zloirock 
+#16 27.99 .../node_modules/core-js-pure postinstall: > https://boosty.to/zloirock 
+#16 27.99 .../node_modules/core-js-pure postinstall: > bitcoin: bc1qlea7544qtsmj2rayg0lthvza9fau63ux0fstcz 
+#16 27.99 .../node_modules/core-js-pure postinstall: I highly recommend reading this: https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md 
+#16 27.99 .../node_modules/core-js-pure postinstall: Done
+#16 28.00 .../node_modules/@parcel/watcher install: Done
+#16 28.78 
+#16 28.78 dependencies:
+#16 28.78 + @codemirror/autocomplete 6.20.3
+#16 28.78 + @codemirror/commands 6.11.1
+#16 28.78 + @codemirror/language 6.13.1
+#16 28.78 + @codemirror/lint 6.9.7
+#16 28.78 + @codemirror/search 6.7.2
+#16 28.78 + @codemirror/state 6.7.6
+#16 28.78 + @codemirror/view 6.43.14
+#16 28.78 + @forevolve/bootstrap-dark 4.0.2
+#16 28.78 + @fortawesome/fontawesome-common-types 6.7.2
+#16 28.78 + @fortawesome/fontawesome-svg-core 6.7.2
+#16 28.78 + @fortawesome/free-solid-svg-icons 6.7.2
+#16 28.78 + @fortawesome/react-fontawesome 3.5.0
+#16 28.78 + @lezer/common 1.5.3
+#16 28.78 + @lezer/highlight 1.2.5
+#16 28.78 + @lezer/lr 1.4.11
+#16 28.78 + @nexucis/fuzzy 0.5.1
+#16 28.78 + @nexucis/kvsearch 0.9.1
+#16 28.78 + @prometheus-io/codemirror-promql 0.317.0 <- ../module/codemirror-promql
+#16 28.78 + bootstrap 4.6.2
+#16 28.78 + css.escape 1.5.1
+#16 28.78 + downshift 9.4.0
+#16 28.78 + http-proxy-middleware 4.2.2
+#16 28.78 + jquery 3.7.1
+#16 28.78 + jquery.flot.tooltip 0.9.0
+#16 28.78 + moment 2.31.0
+#16 28.78 + moment-timezone 0.6.5
+#16 28.78 + popper.js 1.16.1
+#16 28.78 + react 18.3.1
+#16 28.78 + react-copy-to-clipboard 5.1.1
+#16 28.78 + react-dom 18.3.1
+#16 28.78 + react-infinite-scroll-component 6.1.1
+#16 28.78 + react-resize-detector 9.1.1
+#16 28.78 + react-router-dom 7.18.4
+#16 28.78 + reactstrap 8.10.1
+#16 28.78 + sanitize-html 2.18.1
+#16 28.78 + sass 1.105.2
+#16 28.78 + tempusdominus-bootstrap-4 5.39.2
+#16 28.78 + tempusdominus-core 5.19.3
+#16 28.78 
+#16 28.78 devDependencies:
+#16 28.78 + @babel/plugin-proposal-private-property-in-object 7.21.11
+#16 28.78 + @eslint/compat 2.1.1
+#16 28.78 + @testing-library/dom 10.4.2
+#16 28.78 + @testing-library/react 16.3.3
+#16 28.78 + @types/flot 0.0.36
+#16 28.78 + @types/jest 30.0.0
+#16 28.78 + @types/jquery 3.5.34
+#16 28.78 + @types/node 24.19.2
+#16 28.78 + @types/react 18.3.31
+#16 28.78 + @types/react-copy-to-clipboard 5.0.7
+#16 28.78 + @types/react-dom 18.3.7
+#16 28.78 + @types/sanitize-html 2.16.2
+#16 28.78 + @typescript-eslint/eslint-plugin 8.71.2
+#16 28.78 + @typescript-eslint/parser 8.71.2
+#16 28.78 + confusing-browser-globals 1.0.11
+#16 28.78 + eslint 10.13.0
+#16 28.78 + eslint-config-prettier 10.1.8
+#16 28.78 + eslint-plugin-import 2.32.0
+#16 28.78 + eslint-plugin-jsx-a11y 6.10.2
+#16 28.78 + eslint-plugin-prettier 5.5.7
+#16 28.78 + eslint-plugin-react 7.37.5
+#16 28.78 + eslint-plugin-react-hooks 7.1.1
+#16 28.78 + eslint-webpack-plugin 6.0.0
+#16 28.78 + globals 17.13.0
+#16 28.78 + identity-obj-proxy 3.0.0
+#16 28.78 + jest-canvas-mock 2.5.8
+#16 28.78 + jest-fetch-mock 4.2.0
+#16 28.78 + mutationobserver-shim 0.3.7
+#16 28.78 + prettier 3.9.10
+#16 28.78 + react-app-rewired 2.2.1
+#16 28.78 + react-router 7.18.8
+#16 28.78 + react-scripts 5.0.1
+#16 28.78 + typescript 4.9.5
+#16 28.78 
+#16 28.94 Done in 14.7s using pnpm v11.11.0
+#16 30.23 11 vulnerabilities found
+#16 30.23 Severity: 1 low | 10 moderate
+#16 31.25 28 vulnerabilities found
+#16 31.25 Severity: 3 low | 25 moderate
+#16 31.27 build lezer-promql
+#16 31.67 $ bash ./build.sh
+#16 31.67 + pnpm exec lezer-generator src/promql.grammar -o src/parser
+#16 32.27 Unused rule 'TsOfMaxFirstTime' (src/promql.grammar 503:2)
+#16 32.57 Wrote src/parser.js and src/parser.terms.js
+#16 32.59 + cat src/parser.terms.js
+#16 32.59 + bash ./generate-types.sh
+#16 32.59 + mkdir -p ./dist
+#16 32.60 + indexFile=./dist/index.d.ts
+#16 32.60 + [[ -f ./dist/index.d.ts ]]
+#16 32.60 + cat
+#16 32.60 ++ sed -E 's/ = [0-9]+/: number/' src/parser.terms.js
+#16 32.60 + pnpm exec rollup -c
+#16 33.08 
+#16 33.08 ./src/parser.js → ./dist/index.cjs, ./dist/index.es.js...
+#16 33.19 created ./dist/index.cjs, ./dist/index.es.js in 106ms
+#16 33.21 build codemirror-promql
+#16 33.59 $ pnpm run build:lib
+#16 33.94 $ bash ./build.sh
+#16 33.95 + tsc --module esnext --target es2018 --outDir dist/esm
+#16 34.07 + tsc6 --module commonjs --moduleResolution node --target es5 --outDir dist/cjs --downlevelIteration --ignoreDeprecations 6.0
+#16 35.40 build react-app
+#16 35.81 $ react-app-rewired build
+#16 37.06 (node:285) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+#16 37.06 (Use `node --trace-deprecation ...` to show where the warning was created)
+#16 37.06 Creating an optimized production build...
+#16 38.55 postcss-resolve-url: postcss.plugin was deprecated. Migration guide:
+#16 38.55 https://evilmartians.com/chronicles/postcss-8-plugin-migration
+#16 48.36 postcss-resolve-url: postcss.plugin was deprecated. Migration guide:
+#16 48.36 https://evilmartians.com/chronicles/postcss-8-plugin-migration
+#16 48.74 postcss-resolve-url: postcss.plugin was deprecated. Migration guide:
+#16 48.74 https://evilmartians.com/chronicles/postcss-8-plugin-migration
+#16 64.65 Compiled with warnings.
+#16 64.65 
+#16 64.65 [eslint] 
+#16 64.65 src/pages/graph/SeriesName.tsx
+#16 64.65   Line 1:21:  'useContext' is defined but never used  @typescript-eslint/no-unused-vars
+#16 64.65 
+#16 64.65 src/pages/status/Status.tsx
+#16 64.65   Line 130:37:  Expected '!==' and instead saw '!='                                                                                                                                                                                                          eqeqeq
+#16 64.65   Line 133:6:   React Hook useEffect has a missing dependency: 'setAnimateLogo'. Either include it or remove the dependency array. If 'setAnimateLogo' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+#16 64.65 
+#16 64.65 Search for the keywords to learn more about each warning.
+#16 64.65 To ignore, add // eslint-disable-next-line to the line before.
+#16 64.65 
+#16 64.65 File sizes after gzip:
+#16 64.65 
+#16 64.74   490.1 kB  build/static/js/main.befa8176.js
+#16 64.74   54.18 kB  build/static/css/main.88d39a17.css
+#16 64.74 
+#16 64.74 The project was built assuming it is hosted at ./.
+#16 64.74 You can control this with the homepage field in your package.json.
+#16 64.74 
+#16 64.74 The build folder is ready to be deployed.
+#16 64.74 
+#16 64.74 Find out more about deployment here:
+#16 64.74 
+#16 64.74   https://cra.link/deployment
+#16 64.74 
+#16 64.96 build mantine-ui
+#16 65.49 $ tsc && vite build
+#16 66.69 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+#16 66.69   - `__dirname` (vite.config.ts:21:17). Use `import.meta.dirname` instead
+#16 66.69 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+#16 66.71 vite v8.4.6 building client environment for production...
+#16 66.72 transforming...
+#16 69.02 ✓ 7585 modules transformed.
+#16 69.89 rendering chunks...
+#16 70.32 computing gzip size...
+#16 70.34 dist/index.html                       1.83 kB │ gzip:   0.82 kB
+#16 70.34 dist/assets/codicon-B_nZgZYP.ttf     61.02 kB
+#16 70.34 dist/assets/index-D-ppnS0l.css      314.54 kB │ gzip:  44.98 kB
+#16 70.34 dist/assets/index-uPC5Sqdd.js     1,982.48 kB │ gzip: 594.61 kB
+#16 70.34 
+#16 70.34 [plugin builtin:vite-reporter] 
+#16 70.34 (!) Some chunks are larger than 500 kB after minification. Consider:
+#16 70.34 - Using dynamic import() to code-split the application
+#16 70.34 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+#16 70.34 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#16 70.44 ✓ built in 3.72s
+#16 DONE 70.6s
+
+#17 [build 4/4] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/prometheus ./cmd/prometheus &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/promtool ./cmd/promtool
+#17 CACHED
+
+#18 [stage-3 2/3] COPY --from=build /out/prometheus /bin/prometheus
+#18 CACHED
+
+#19 [build 1/4] WORKDIR /src
+#19 CACHED
+
+#20 [build 2/4] COPY --from=ui /ui/static /src/web/ui/static
+#20 CACHED
+
+#21 [build 3/4] RUN apk add --no-cache bash gzip && bash scripts/compress_assets.sh
+#21 CACHED
+
+#22 [stage-3 3/3] COPY --from=build /out/promtool /bin/promtool
+#22 CACHED
+
+#23 exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:a7aa2a2524312827fbf3044aaa3856def30269d7b543a1ea4e1d65bb42e0fc71 done
+#23 exporting config sha256:f0af595b5c6229e3ca0ff3b378f937b5b22ba46ea33b3d168bb45528678d699b done
+#23 exporting attestation manifest sha256:f099f70f02d75e5eb2705b6bc756a15f7c98c38375b5b6ed257a33288bf0b308 0.0s done
+#23 exporting manifest list sha256:819e9ef4cf3cc2ec70cdcb9515a9487f7627bdca86aa07faecf25c34baef1e50 0.0s done
+#23 naming to docker.io/library/edxso-prometheus:g3-reviewed
+#23 naming to docker.io/library/edxso-prometheus:g3-reviewed done
+#23 unpacking to docker.io/library/edxso-prometheus:g3-reviewed 0.0s done
+#23 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wl9fm75bpp2sm2ksys76hyju5

@@ -1,0 +1,14 @@
+SIMULATED_TIME=2026-12-30T18:29:26Z; exception=removed; store=fresh; policy_cache=fresh
+? Verifying lockfile against supply-chain policies (1393 entries)...
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 11.11.0 → 12.31.0.   │
+   │   Changelog: https://pnpm.io/v/12.31.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+✓ Lockfile passes supply-chain policies (1393 entries in 0ms)
+Done in 0ms using pnpm v11.11.0
+SIMULATED POST-EXPIRY UNCACHED POLICY CHECK PASS

@@ -1,0 +1,2 @@
+UI_ROUTE /graph HTTP=200 BYTES=1752
+UI_ROUTE /classic/graph FAILED=Response status code does not indicate success: 404 (Not Found).

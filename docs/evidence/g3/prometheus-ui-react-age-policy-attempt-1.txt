@@ -1,0 +1,6 @@
+? Verifying lockfile against supply-chain policies (1393 entries)...
+✗ Lockfile failed supply-chain policy check (1393 entries in 2.9s)
+[ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION] 1 lockfile entries failed verification:
+  node-forge@1.5.0 was published at 2026-12-27T18:29:25.212Z, within the minimumReleaseAge cutoff (2026-12-26T14:14:30.359Z)
+
+The lockfile contains entries that the active policies reject. This can mean the lockfile is stale, or that someone committed a lockfile that bypassed the policy locally — inspect recent changes to pnpm-lock.yaml before trusting it. If the changes look expected, run "pnpm clean --lockfile" and then "pnpm install" to rebuild from a fresh resolution. Alternatively, relax the policy that flagged them.

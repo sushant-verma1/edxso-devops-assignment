@@ -1,0 +1,7 @@
+PROMETHEUS_FINAL ready=200 query=1 ui=200 ui_asset=200
+prometheus, version 3.17.0 (branch: , revision: 09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild)
+  build user:       
+  build date:       
+  go version:       go1.27.5
+  platform:         linux/amd64
+  tags:             netgo,builtinassets

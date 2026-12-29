@@ -1,0 +1,4 @@
+TIMESTAMP: 2026-12-29T14:27:24.0478905+00:00; candidate=vendor-signed-json
+{"event":"plugin_signature","signature":"valid","signatureType":"grafana"}
+{"event":"candidate_dashboard","noDataPanels":0,"observationTimeMatches":1}
+SIGNED JSON CANDIDATE PASS
