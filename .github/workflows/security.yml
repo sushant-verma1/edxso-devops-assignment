@@ -34,6 +34,7 @@ jobs:
           node --check infra/alerting/receiver.mjs
           node --check scripts/monitoring/capture-dashboard.mjs
           node --check scripts/monitoring/verify-bundle.mjs
+          node --check scripts/monitoring/test-prometheus-ui.mjs
           node tests/integration/verify-monitoring-bundle.mjs
           node tests/integration/prometheus-age-policy.mjs
           docker build -t edxso-prometheus:ci -f infra/prometheus/Dockerfile .
