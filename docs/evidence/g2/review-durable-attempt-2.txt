@@ -1,0 +1,354 @@
+TIMESTAMP: 2026-12-29T17:34:43.5863311+05:30
+PROJECT: edxso-test-durable-1aa75cb276; ORIGIN: http://localhost:18439; GROUP: durable; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+87371f9ce0f92658c04c74845a5dcf4380615acd
+COMMAND: git status --short
+ M .github/workflows/security.yml
+ M README.md
+ M apps/api/server.mjs
+ M apps/web/src/main.jsx
+ M checkpoint.md
+ M compose.yaml
+ M docs/ai-disclosure.md
+ M docs/security/attack-surface.md
+ M infra/edge/default.conf.template
+ M scripts/security/ci-integration.sh
+ M tests/integration/durable-submission.mjs
+ M tests/integration/edge.mjs
+ M tests/integration/helpers.mjs
+ M tests/integration/run-isolated.ps1
+ M tests/integration/surface.mjs
+?? docs/evidence/g2/review-audit-attempt-1.txt
+?? docs/evidence/g2/review-audit-attempt-2.txt
+?? docs/evidence/g2/review-audit-attempt-3.txt
+?? docs/evidence/g2/review-authz-attempt-1.txt
+?? docs/evidence/g2/review-authz-attempt-2.txt
+?? docs/evidence/g2/review-diff-gate.txt
+?? docs/evidence/g2/review-durable-attempt-1.txt
+?? docs/evidence/g2/review-durable-attempt-2.txt
+?? docs/evidence/g2/review-edge-attempt-1.txt
+?? docs/evidence/g2/review-surface-attempt-1.txt
+?? docs/evidence/g2/review-syntax-gate.txt
+?? scripts/security/check-syntax.sh
+?? scripts/security/scan-images.ps1
+?? tests/integration/audit-logging.mjs
+?? tests/integration/authorization-review.mjs
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-durable-1aa75cb276 up -d --build
+ Image edxso-test-durable-1aa75cb276-redis Building 
+ Image edxso-test-durable-1aa75cb276-migrate Building 
+ Image edxso-test-durable-1aa75cb276-api Building 
+ Image edxso-test-durable-1aa75cb276-worker Building 
+ Image edxso-test-durable-1aa75cb276-db Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.51kB done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B done
+#2 DONE 0.0s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.07kB done
+#3 DONE 0.0s
+
+#4 [redis internal] load build definition from Dockerfile
+#4 transferring dockerfile: 229B done
+#4 DONE 0.0s
+
+#5 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#5 DONE 0.0s
+
+#6 [migrate internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 DONE 0.0s
+
+#7 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#7 DONE 0.0s
+
+#8 [redis internal] load .dockerignore
+#8 transferring context: 180B done
+#8 DONE 0.0s
+
+#9 [worker internal] load build context
+#9 DONE 0.0s
+
+#10 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#10 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#10 DONE 0.0s
+
+#11 [worker build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#11 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#11 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#11 DONE 0.0s
+
+#12 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#12 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#12 DONE 0.0s
+
+#13 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#13 CACHED
+
+#14 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#14 CACHED
+
+#9 [worker internal] load build context
+#9 transferring context: 12.70kB 0.0s done
+#9 DONE 0.0s
+
+#15 [api build 2/8] WORKDIR /srv/app
+#15 CACHED
+
+#16 [api build 3/8] COPY package*.json ./
+#16 CACHED
+
+#17 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#17 CACHED
+
+#18 [db] exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:f5cd8108efd5517fb03c96b9813359ed08b7278a1938ce86d53045795c939ead 0.0s done
+#18 exporting config sha256:88b7fd3e0f3464b46dcf7a3980c079f6868ef78c4802a3e108e24fd41f64be60 0.0s done
+#18 exporting attestation manifest sha256:6d52c7295b5c64ce150468ae6d14f3a2501cb11f6488de91fbedf56c8eceb569
+#18 exporting attestation manifest sha256:6d52c7295b5c64ce150468ae6d14f3a2501cb11f6488de91fbedf56c8eceb569 0.0s done
+#18 exporting manifest list sha256:75fdd4c557939c27a7b0e0cf91709d3ca1c00d87e819aa0714e5ae875d0424a0 0.0s done
+#18 naming to docker.io/library/edxso-test-durable-1aa75cb276-db:latest done
+#18 unpacking to docker.io/library/edxso-test-durable-1aa75cb276-db:latest 0.0s done
+#18 DONE 0.2s
+
+#19 [api build 5/8] COPY apps ./apps
+#19 DONE 0.0s
+
+#20 [migrate build 6/8] COPY packages/db ./packages/db
+#20 DONE 0.0s
+
+#21 [redis] exporting to image
+#21 exporting layers done
+#21 exporting manifest sha256:a6136ffd6af9050af624c5dcaa9c14f6b4df314276f73f8089c73d720db3305a 0.0s done
+#21 exporting config sha256:da0d1e9e71b74de1f340be689cd10ab70e2404a6379d9b5ee0fa07992e82cdbc 0.0s done
+#21 exporting attestation manifest sha256:e4265245d4ba9de2f8cc530d4e0417cd2cc65c2f03cf3d4eee2fc150ca417ed1 0.0s done
+#21 exporting manifest list sha256:659c3612bf023e2d944d1c6308ed1b940b27ba73bc9db05cf263388b6bc71d7f 0.0s done
+#21 naming to docker.io/library/edxso-test-durable-1aa75cb276-redis:latest done
+#21 unpacking to docker.io/library/edxso-test-durable-1aa75cb276-redis:latest 0.0s done
+#21 DONE 0.2s
+
+#22 [worker build 7/8] RUN npm run build
+#22 ...
+
+#23 [redis] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [db] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#22 [worker build 7/8] RUN npm run build
+#22 0.471 
+#22 0.471 > edxso-phase-zero@0.0.0 build
+#22 0.471 > vite build --config apps/web/vite.config.mjs
+#22 0.471 
+#22 0.871 vite v8.4.6 building client environment for production...
+#22 0.890 transforming...
+#22 0.968 ✓ 15 modules transformed.
+#22 1.019 rendering chunks...
+#22 1.081 computing gzip size...
+#22 1.084 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#22 1.084 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#22 1.084 dist/web/assets/index-BOawanpP.js   227.18 kB │ gzip: 71.38 kB
+#22 1.084 
+#22 1.086 ✓ built in 211ms
+#22 DONE 1.1s
+
+#22 [worker build 7/8] RUN npm run build
+#22 DONE 1.1s
+
+#25 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#25 8.328 
+#25 8.328 removed 56 packages in 8s
+#25 DONE 8.4s
+
+#26 [api stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#26 CACHED
+
+#27 [api stage-1 3/9] WORKDIR /srv/app
+#27 CACHED
+
+#28 [api stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#28 CACHED
+
+#29 [api stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#29 CACHED
+
+#30 [api stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#30 CACHED
+
+#31 [api stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#31 CACHED
+
+#32 [api stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#32 CACHED
+
+#30 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#30 CACHED
+
+#31 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#31 CACHED
+
+#28 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#28 CACHED
+
+#29 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#29 CACHED
+
+#26 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#26 CACHED
+
+#27 [migrate stage-1 3/9] WORKDIR /srv/app
+#27 CACHED
+
+#33 [migrate stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#33 DONE 0.0s
+
+#34 [api] exporting to image
+#34 exporting layers 0.1s done
+#34 exporting manifest sha256:8f78d6f1a97a4e529a8b5354eb388f5f53b67efb98a029dccd42f92cd34cc45d 0.0s done
+#34 exporting config sha256:b153fb815e48ac49609b2895c663efade13396b8bde3d4bf1c6cd4d98cc4d26e 0.0s done
+#34 exporting attestation manifest sha256:8b00681bec852f89a51c87828eb6a17703c1e4d5b351f099c49ba1a7ef52375c
+#34 exporting attestation manifest sha256:8b00681bec852f89a51c87828eb6a17703c1e4d5b351f099c49ba1a7ef52375c 0.0s done
+#34 exporting manifest list sha256:44073a44c065d2c1eb4d773cd6ba038cb5d522b90fb8955ed4782a0b6ac428b9 0.0s done
+#34 naming to docker.io/library/edxso-test-durable-1aa75cb276-api:latest done
+#34 unpacking to docker.io/library/edxso-test-durable-1aa75cb276-api:latest 0.0s done
+#34 DONE 0.3s
+
+#35 [migrate] exporting to image
+#35 exporting layers 0.1s done
+#35 exporting manifest sha256:566bccb87204df6a67d925326fd26364f8534066cbb2467b59e771eb24895e5d 0.0s done
+#35 exporting config sha256:24560213dd915e840869f40a0996eb7d41a60446fb2b1bbcdafb31fbb082659c 0.0s done
+#35 exporting attestation manifest sha256:10a1fcae965457c9b2bacdbe88d46e1236ca0fad7200319e0dc6df8028bc732f 0.0s done
+#35 exporting manifest list sha256:824cbffb291160839832b13dde767f57cac515b8f78eb9ca0ed74466810a5b75 0.0s done
+#35 naming to docker.io/library/edxso-test-durable-1aa75cb276-migrate:latest done
+#35 unpacking to docker.io/library/edxso-test-durable-1aa75cb276-migrate:latest 0.0s done
+#35 DONE 0.3s
+
+#36 [worker] exporting to image
+#36 exporting layers 0.1s done
+#36 exporting manifest sha256:cf2f1eaf022c7de46dcbf56d2af635a19bd1e1d5ed123a8ab028dc88f3392fce 0.0s done
+#36 exporting config sha256:6902508188ea43c14e6a9d0efb002bf2d74d96e8eccbc2e81ba28ee941628425 0.0s done
+#36 exporting attestation manifest sha256:aae4ebf4105dee7e3d70b77b3cee0c4b3700c8dfd78f04f2dec58857c9b3bc52 0.0s done
+#36 exporting manifest list sha256:e80495ce42fbca66756df257f0fdbe23d6851132453e3a7c10e22ee36ac1d53e 0.0s done
+#36 naming to docker.io/library/edxso-test-durable-1aa75cb276-worker:latest done
+#36 unpacking to docker.io/library/edxso-test-durable-1aa75cb276-worker:latest 0.0s done
+#36 DONE 0.3s
+
+#37 [api] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [worker] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#39 [migrate] resolving provenance for metadata file
+#39 DONE 0.1s
+ Image edxso-test-durable-1aa75cb276-db Built 
+ Image edxso-test-durable-1aa75cb276-migrate Built 
+ Image edxso-test-durable-1aa75cb276-redis Built 
+ Image edxso-test-durable-1aa75cb276-worker Built 
+ Image edxso-test-durable-1aa75cb276-api Built 
+ Network edxso-test-durable-1aa75cb276_origin Creating 
+ Volume edxso-test-durable-1aa75cb276_pg_data Creating 
+ Volume edxso-test-durable-1aa75cb276_redis_data Creating 
+ Network edxso-test-durable-1aa75cb276_private Creating 
+ Volume edxso-test-durable-1aa75cb276_pg_data Creating 
+ Volume edxso-test-durable-1aa75cb276_redis_data Creating 
+ Network edxso-test-durable-1aa75cb276_private Creating 
+ Network edxso-test-durable-1aa75cb276_origin Creating 
+ Network edxso-test-durable-1aa75cb276_frontend Creating 
+ Network edxso-test-durable-1aa75cb276_frontend Creating 
+ Volume edxso-test-durable-1aa75cb276_redis_data Created 
+ Volume edxso-test-durable-1aa75cb276_redis_data Created 
+ Volume edxso-test-durable-1aa75cb276_pg_data Created 
+ Volume edxso-test-durable-1aa75cb276_pg_data Created 
+ Network edxso-test-durable-1aa75cb276_frontend Created 
+ Network edxso-test-durable-1aa75cb276_frontend Created 
+ Network edxso-test-durable-1aa75cb276_private Created 
+ Network edxso-test-durable-1aa75cb276_private Created 
+ Container edxso-test-durable-1aa75cb276-redis-1 Creating 
+ Container edxso-test-durable-1aa75cb276-db-1 Creating 
+ Network edxso-test-durable-1aa75cb276_origin Created 
+ Network edxso-test-durable-1aa75cb276_origin Created 
+ Container edxso-test-durable-1aa75cb276-redis-1 Created 
+ Container edxso-test-durable-1aa75cb276-db-1 Created 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Creating 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Created 
+ Container edxso-test-durable-1aa75cb276-worker-1 Creating 
+ Container edxso-test-durable-1aa75cb276-api-1 Creating 
+ Container edxso-test-durable-1aa75cb276-worker-1 Created 
+ Container edxso-test-durable-1aa75cb276-api-1 Created 
+ Container edxso-test-durable-1aa75cb276-edge-1 Creating 
+ Container edxso-test-durable-1aa75cb276-edge-1 Created 
+ Container edxso-test-durable-1aa75cb276-redis-1 Starting 
+ Container edxso-test-durable-1aa75cb276-db-1 Starting 
+ Container edxso-test-durable-1aa75cb276-redis-1 Started 
+ Container edxso-test-durable-1aa75cb276-db-1 Started 
+ Container edxso-test-durable-1aa75cb276-db-1 Waiting 
+ Container edxso-test-durable-1aa75cb276-db-1 Healthy 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Starting 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Started 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Waiting 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Waiting 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Exited 
+ Container edxso-test-durable-1aa75cb276-api-1 Starting 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Exited 
+ Container edxso-test-durable-1aa75cb276-worker-1 Starting 
+ Container edxso-test-durable-1aa75cb276-api-1 Started 
+ Container edxso-test-durable-1aa75cb276-api-1 Waiting 
+ Container edxso-test-durable-1aa75cb276-worker-1 Started 
+ Container edxso-test-durable-1aa75cb276-api-1 Healthy 
+ Container edxso-test-durable-1aa75cb276-edge-1 Starting 
+ Container edxso-test-durable-1aa75cb276-edge-1 Started 
+COMMAND: node tests/integration/durable-submission.mjs
+{"scenario":"lost_generation_response_survives_browser_restart_one_settlement","result":"PASS"}
+{"scenario":"malformed_success_retains_pending_key_after_reload","result":"PASS"}
+{"scenario":"ambiguous_submission_isolated_across_account_switch","result":"PASS"}
+{"scenario":"oversized_retry_does_not_exhaust_pending_storage","result":"PASS"}
+{"scenario":"definitive_first_request_rejections_do_not_exhaust_pending_storage","result":"PASS"}
+{"scenario":"lost_retry_response_survives_reload_one_settlement","result":"PASS"}
+GROUP durable PASS
+COMMAND: docker compose -p edxso-test-durable-1aa75cb276 down --volumes (only resources created by this run)
+ Container edxso-test-durable-1aa75cb276-worker-1 Stopping 
+ Container edxso-test-durable-1aa75cb276-edge-1 Stopping 
+ Container edxso-test-durable-1aa75cb276-redis-1 Stopping 
+ Container edxso-test-durable-1aa75cb276-redis-1 Stopped 
+ Container edxso-test-durable-1aa75cb276-redis-1 Removing 
+ Container edxso-test-durable-1aa75cb276-redis-1 Removed 
+ Container edxso-test-durable-1aa75cb276-edge-1 Stopped 
+ Container edxso-test-durable-1aa75cb276-edge-1 Removing 
+ Container edxso-test-durable-1aa75cb276-edge-1 Removed 
+ Container edxso-test-durable-1aa75cb276-api-1 Stopping 
+ Container edxso-test-durable-1aa75cb276-worker-1 Stopped 
+ Container edxso-test-durable-1aa75cb276-worker-1 Removing 
+ Container edxso-test-durable-1aa75cb276-worker-1 Removed 
+ Container edxso-test-durable-1aa75cb276-api-1 Stopped 
+ Container edxso-test-durable-1aa75cb276-api-1 Removing 
+ Container edxso-test-durable-1aa75cb276-api-1 Removed 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Stopping 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Stopped 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Removing 
+ Container edxso-test-durable-1aa75cb276-migrate-1 Removed 
+ Container edxso-test-durable-1aa75cb276-db-1 Stopping 
+ Container edxso-test-durable-1aa75cb276-db-1 Stopped 
+ Container edxso-test-durable-1aa75cb276-db-1 Removing 
+ Container edxso-test-durable-1aa75cb276-db-1 Removed 
+ Network edxso-test-durable-1aa75cb276_origin Removing 
+ Network edxso-test-durable-1aa75cb276_frontend Removing 
+ Volume edxso-test-durable-1aa75cb276_pg_data Removing 
+ Network edxso-test-durable-1aa75cb276_private Removing 
+ Volume edxso-test-durable-1aa75cb276_redis_data Removing 
+ Volume edxso-test-durable-1aa75cb276_redis_data Removed 
+ Volume edxso-test-durable-1aa75cb276_pg_data Removed 
+ Network edxso-test-durable-1aa75cb276_origin Removed 
+ Network edxso-test-durable-1aa75cb276_frontend Removed 
+ Network edxso-test-durable-1aa75cb276_private Removed 
+ENVIRONMENT_RESTORED PASS

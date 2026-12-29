@@ -1,0 +1,1 @@
+committed_bad_diff_exit=2; result=PASS

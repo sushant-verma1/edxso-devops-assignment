@@ -1,0 +1,302 @@
+TIMESTAMP: 2026-12-29T17:28:19.2272901+05:30
+PROJECT: edxso-test-audit-20b62b52e4; ORIGIN: http://localhost:18443; GROUP: audit; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=2
+COMMAND: git rev-parse HEAD
+87371f9ce0f92658c04c74845a5dcf4380615acd
+COMMAND: git status --short
+ M .github/workflows/security.yml
+ M apps/api/server.mjs
+ M apps/web/src/main.jsx
+ M checkpoint.md
+ M compose.yaml
+ M docs/ai-disclosure.md
+ M docs/security/attack-surface.md
+ M infra/edge/default.conf.template
+ M tests/integration/durable-submission.mjs
+ M tests/integration/edge.mjs
+ M tests/integration/helpers.mjs
+ M tests/integration/run-isolated.ps1
+ M tests/integration/surface.mjs
+?? docs/evidence/g2/review-audit-attempt-1.txt
+?? docs/evidence/g2/review-audit-attempt-2.txt
+?? docs/evidence/g2/review-audit-attempt-3.txt
+?? docs/evidence/g2/review-authz-attempt-1.txt
+?? scripts/security/check-syntax.sh
+?? tests/integration/audit-logging.mjs
+?? tests/integration/authorization-review.mjs
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-audit-20b62b52e4 up -d --build
+ Image edxso-test-audit-20b62b52e4-worker Building 
+ Image edxso-test-audit-20b62b52e4-db Building 
+ Image edxso-test-audit-20b62b52e4-redis Building 
+ Image edxso-test-audit-20b62b52e4-migrate Building 
+ Image edxso-test-audit-20b62b52e4-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.49kB done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B done
+#2 DONE 0.0s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.07kB done
+#3 DONE 0.0s
+
+#4 [redis internal] load build definition from Dockerfile
+#4 transferring dockerfile: 229B done
+#4 DONE 0.0s
+
+#5 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#5 DONE 0.0s
+
+#6 [worker internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 DONE 0.0s
+
+#7 [redis internal] load .dockerignore
+#7 transferring context: 180B done
+#7 DONE 0.0s
+
+#8 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#8 DONE 0.0s
+
+#9 [api internal] load build context
+#9 DONE 0.0s
+
+#10 [migrate build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#10 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#10 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#10 DONE 0.0s
+
+#11 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#11 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#11 DONE 0.0s
+
+#12 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#12 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#12 DONE 0.0s
+
+#13 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#13 CACHED
+
+#14 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#14 CACHED
+
+#9 [api internal] load build context
+#9 transferring context: 906B done
+#9 DONE 0.0s
+
+#15 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#15 CACHED
+
+#16 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#16 CACHED
+
+#17 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#17 CACHED
+
+#18 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#18 CACHED
+
+#19 [migrate stage-1 3/9] WORKDIR /srv/app
+#19 CACHED
+
+#20 [migrate build 7/8] RUN npm run build
+#20 CACHED
+
+#21 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#21 CACHED
+
+#22 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#22 CACHED
+
+#23 [migrate build 5/8] COPY apps ./apps
+#23 CACHED
+
+#24 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#24 CACHED
+
+#25 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#25 CACHED
+
+#26 [migrate build 2/8] WORKDIR /srv/app
+#26 CACHED
+
+#27 [migrate build 3/8] COPY package*.json ./
+#27 CACHED
+
+#28 [migrate build 6/8] COPY packages/db ./packages/db
+#28 CACHED
+
+#29 [worker stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#29 CACHED
+
+#30 [redis] exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:a5613127b2196764206d08c69fd5ec077f6e3bcd2633530068aa8831d6f274c3 0.0s done
+#30 exporting config sha256:2c6ea80dafb22e8e50625a65379f3f6e880a5c9e6a46a5a8517ca15c504236c3 0.0s done
+#30 exporting attestation manifest sha256:4a9a983f9686b6a1ed5bece43677a39caba7033b297fc187d38f1e7041084933 0.1s done
+#30 exporting manifest list sha256:90e6c8cb8f9b60e05f8c97703992a0eb5eaf30e32b6351894ec005ae9e42b9c4 0.0s done
+#30 naming to docker.io/library/edxso-test-audit-20b62b52e4-redis:latest 0.0s done
+#30 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-redis:latest
+#30 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-redis:latest 0.0s done
+#30 DONE 0.3s
+
+#31 [worker] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:8f2ff6ee8cf34ba533701fadfa699729d0001d4ab0ebef24d86279ad38c8ed44 0.0s done
+#31 exporting config sha256:4dfff1773e06f800c6f83f4b98f3ba5640fe839be1540599431d7a7be3a1d5d1 0.0s done
+#31 exporting attestation manifest sha256:f9796dba0a2a31a717346166d7e57871fbb9f93dbcc62256c048e440563ec0ec 0.0s done
+#31 exporting manifest list sha256:36710249d3ff77906c15295214cd54d8bc95c01ff7bec7a29e93e493d0e1de9e 0.0s done
+#31 naming to docker.io/library/edxso-test-audit-20b62b52e4-worker:latest 0.0s done
+#31 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-worker:latest
+#31 ...
+
+#32 [db] exporting to image
+#32 exporting layers 0.0s done
+#32 exporting manifest sha256:41030641a61af6a69059eeb55d26d486083b0a34098cf93beb0f92194f4216ee 0.0s done
+#32 exporting config sha256:afd6b586a2adbdd44bf5853541897849c1a4d2019f3b9c13698c22b7df36a6ad 0.0s done
+#32 exporting attestation manifest sha256:2058ddcbb7a9d8d09514c8e25d1899d8793683813712c5c8b7045f464ceb2fe5 0.1s done
+#32 exporting manifest list sha256:04ee946dcc53221895ade5f630cc0d9bb5c0efa6ae8eb7c74f6f8184ff9e1ffe 0.0s done
+#32 naming to docker.io/library/edxso-test-audit-20b62b52e4-db:latest 0.0s done
+#32 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-db:latest 0.0s done
+#32 DONE 0.3s
+
+#33 [migrate] exporting to image
+#33 exporting layers 0.0s done
+#33 exporting manifest sha256:2aa476fe79f7469a1ae405a3eece545590e5663044d0166cc0d6a5727ba8d0c0 0.0s done
+#33 exporting config sha256:9428cfe0594b90ac9d732637afdad4b728a668f32f9e51b284adc3fca98a5d6e 0.0s done
+#33 exporting attestation manifest sha256:14db94a2f01b184d76e3b7880abff7d181ad8176c4ada074c2bcedd9ba8ab649 0.0s done
+#33 exporting manifest list sha256:cc51fdaec539edb023a2a63a2602e238725bc557d3f4b3f62f05dd9acb3f461d 0.0s done
+#33 naming to docker.io/library/edxso-test-audit-20b62b52e4-migrate:latest 0.0s done
+#33 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-migrate:latest 0.0s done
+#33 DONE 0.3s
+
+#31 [worker] exporting to image
+#31 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-worker:latest 0.0s done
+#31 DONE 0.3s
+
+#34 [api] exporting to image
+#34 exporting layers 0.0s done
+#34 exporting manifest sha256:0f7f4f4dfa5786d9ba8847b8b9769a21149337d7c432c17e2b735b5fa89984e4 0.0s done
+#34 exporting config sha256:7a821ee35f2cb9dccac4c8f748c3fa4419007f2d4cae5d3a3c4fe0fdfb7b98dc 0.0s done
+#34 exporting attestation manifest sha256:07cb1933d5f0fcdf93fc20419b165c02a1cbddeae4948b5e7f118bfdad757a8c 0.0s done
+#34 exporting manifest list sha256:c0f74ff95b62517660477416f9e6eff10e255003ecdfc5b917b80cbd6f07ae61 0.0s done
+#34 naming to docker.io/library/edxso-test-audit-20b62b52e4-api:latest 0.0s done
+#34 unpacking to docker.io/library/edxso-test-audit-20b62b52e4-api:latest 0.1s done
+#34 DONE 0.3s
+
+#35 [redis] resolving provenance for metadata file
+#35 DONE 0.2s
+
+#36 [db] resolving provenance for metadata file
+#36 DONE 0.2s
+
+#37 [worker] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.1s
+
+#39 [api] resolving provenance for metadata file
+#39 DONE 0.0s
+ Image edxso-test-audit-20b62b52e4-db Built 
+ Image edxso-test-audit-20b62b52e4-migrate Built 
+ Image edxso-test-audit-20b62b52e4-api Built 
+ Image edxso-test-audit-20b62b52e4-redis Built 
+ Image edxso-test-audit-20b62b52e4-worker Built 
+ Network edxso-test-audit-20b62b52e4_frontend Creating 
+ Network edxso-test-audit-20b62b52e4_origin Creating 
+ Volume edxso-test-audit-20b62b52e4_pg_data Creating 
+ Network edxso-test-audit-20b62b52e4_frontend Creating 
+ Volume edxso-test-audit-20b62b52e4_pg_data Creating 
+ Network edxso-test-audit-20b62b52e4_private Creating 
+ Network edxso-test-audit-20b62b52e4_private Creating 
+ Volume edxso-test-audit-20b62b52e4_redis_data Creating 
+ Volume edxso-test-audit-20b62b52e4_redis_data Creating 
+ Network edxso-test-audit-20b62b52e4_origin Creating 
+ Volume edxso-test-audit-20b62b52e4_redis_data Created 
+ Volume edxso-test-audit-20b62b52e4_redis_data Created 
+ Volume edxso-test-audit-20b62b52e4_pg_data Created 
+ Volume edxso-test-audit-20b62b52e4_pg_data Created 
+ Network edxso-test-audit-20b62b52e4_frontend Created 
+ Network edxso-test-audit-20b62b52e4_frontend Created 
+ Network edxso-test-audit-20b62b52e4_private Created 
+ Network edxso-test-audit-20b62b52e4_private Created 
+ Container edxso-test-audit-20b62b52e4-db-1 Creating 
+ Container edxso-test-audit-20b62b52e4-redis-1 Creating 
+ Network edxso-test-audit-20b62b52e4_origin Created 
+ Network edxso-test-audit-20b62b52e4_origin Created 
+ Container edxso-test-audit-20b62b52e4-redis-1 Created 
+ Container edxso-test-audit-20b62b52e4-db-1 Created 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Creating 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Created 
+ Container edxso-test-audit-20b62b52e4-worker-1 Creating 
+ Container edxso-test-audit-20b62b52e4-api-1 Creating 
+ Container edxso-test-audit-20b62b52e4-api-1 Created 
+ Container edxso-test-audit-20b62b52e4-edge-1 Creating 
+ Container edxso-test-audit-20b62b52e4-worker-1 Created 
+ Container edxso-test-audit-20b62b52e4-edge-1 Created 
+ Container edxso-test-audit-20b62b52e4-redis-1 Starting 
+ Container edxso-test-audit-20b62b52e4-db-1 Starting 
+ Container edxso-test-audit-20b62b52e4-redis-1 Started 
+ Container edxso-test-audit-20b62b52e4-db-1 Started 
+ Container edxso-test-audit-20b62b52e4-db-1 Waiting 
+ Container edxso-test-audit-20b62b52e4-db-1 Healthy 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Starting 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Started 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Waiting 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Waiting 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Exited 
+ Container edxso-test-audit-20b62b52e4-worker-1 Starting 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Exited 
+ Container edxso-test-audit-20b62b52e4-api-1 Starting 
+ Container edxso-test-audit-20b62b52e4-worker-1 Started 
+ Container edxso-test-audit-20b62b52e4-api-1 Started 
+ Container edxso-test-audit-20b62b52e4-api-1 Waiting 
+ Container edxso-test-audit-20b62b52e4-api-1 Healthy 
+ Container edxso-test-audit-20b62b52e4-edge-1 Starting 
+ Container edxso-test-audit-20b62b52e4-edge-1 Started 
+COMMAND: node tests/integration/audit-logging.mjs
+{"scenario":"edge_logs_omit_synthetic_credentials_and_body_on_denials","statuses":[401,403,400,403,429],"safe_metadata_present":true,"result":"PASS"}
+GROUP audit PASS
+COMMAND: docker compose -p edxso-test-audit-20b62b52e4 down --volumes (only resources created by this run)
+ Container edxso-test-audit-20b62b52e4-edge-1 Stopping 
+ Container edxso-test-audit-20b62b52e4-worker-1 Stopping 
+ Container edxso-test-audit-20b62b52e4-redis-1 Stopping 
+ Container edxso-test-audit-20b62b52e4-worker-1 Stopped 
+ Container edxso-test-audit-20b62b52e4-worker-1 Removing 
+ Container edxso-test-audit-20b62b52e4-redis-1 Stopped 
+ Container edxso-test-audit-20b62b52e4-redis-1 Removing 
+ Container edxso-test-audit-20b62b52e4-worker-1 Removed 
+ Container edxso-test-audit-20b62b52e4-redis-1 Removed 
+ Container edxso-test-audit-20b62b52e4-edge-1 Stopped 
+ Container edxso-test-audit-20b62b52e4-edge-1 Removing 
+ Container edxso-test-audit-20b62b52e4-edge-1 Removed 
+ Container edxso-test-audit-20b62b52e4-api-1 Stopping 
+ Container edxso-test-audit-20b62b52e4-api-1 Stopped 
+ Container edxso-test-audit-20b62b52e4-api-1 Removing 
+ Container edxso-test-audit-20b62b52e4-api-1 Removed 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Stopping 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Stopped 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Removing 
+ Container edxso-test-audit-20b62b52e4-migrate-1 Removed 
+ Container edxso-test-audit-20b62b52e4-db-1 Stopping 
+ Container edxso-test-audit-20b62b52e4-db-1 Stopped 
+ Container edxso-test-audit-20b62b52e4-db-1 Removing 
+ Container edxso-test-audit-20b62b52e4-db-1 Removed 
+ Volume edxso-test-audit-20b62b52e4_redis_data Removing 
+ Network edxso-test-audit-20b62b52e4_private Removing 
+ Volume edxso-test-audit-20b62b52e4_pg_data Removing 
+ Network edxso-test-audit-20b62b52e4_frontend Removing 
+ Network edxso-test-audit-20b62b52e4_origin Removing 
+ Volume edxso-test-audit-20b62b52e4_redis_data Removed 
+ Volume edxso-test-audit-20b62b52e4_pg_data Removed 
+ Network edxso-test-audit-20b62b52e4_private Removed 
+ Network edxso-test-audit-20b62b52e4_origin Removed 
+ Network edxso-test-audit-20b62b52e4_frontend Removed 
+ENVIRONMENT_RESTORED PASS

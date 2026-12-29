@@ -1,0 +1,1 @@
+broken_fixture_exit=1; source_exit=0; result=PASS

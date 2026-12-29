@@ -15,4 +15,8 @@ for _ in {1..60}; do if curl --fail --silent "$TEST_ORIGIN/health/ready" >/dev/n
 node tests/integration/g1.mjs
 node tests/integration/security.mjs
 node tests/integration/edge.mjs
+sleep 5
+node tests/integration/authorization-review.mjs
+sleep 5
+node tests/integration/audit-logging.mjs
 echo 'CI real-service integration PASS'

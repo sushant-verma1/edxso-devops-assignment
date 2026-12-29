@@ -3,9 +3,11 @@ limit_req_zone $binary_remote_addr zone=auth:10m rate=5r/s;
 limit_req_zone $binary_remote_addr zone=catalog:10m rate=2r/s;
 limit_req_status 429;
 server_tokens off;
+log_format safe_edge escape=json '{"service":"edge","method":"$request_method","status":$status,"upstream":"$upstream_status","limit":"$limit_req_status"}';
 
 server {
     listen 8080 default_server;
+    access_log /dev/stdout safe_edge;
     client_max_body_size 8k;
     error_page 429 = @rate_limited;
     location @rate_limited {

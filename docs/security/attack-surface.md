@@ -1,4 +1,4 @@
-# Proposed attack-surface inventory
+# Attack-surface inventory
 
 | Surface / asset | Threat | Planned control and evidence |
 |---|---|---|
@@ -13,16 +13,17 @@
 | CI/dependencies/images | malicious dependency, leaked token, vulnerable image | least-privilege actions, lockfiles, dependency/secret/image scans, release gates; verify actual CI output |
 | External services | unintended testing or disclosure | none required; hosted edge only with explicit domain approval; fictional data only |
 
-Finding register: no findings investigated yet; do not fill with hypothetical defects. Two real findings must be captured before fix and retested.
+Actual findings and retests are recorded in [findings.md](findings.md); candidate independent verification remains pending.
 
-## Proposed exposure and route inventory
+## Local exposure and route inventory
 
-All bindings and paths are proposals, not deployed endpoints. Local browser origin is `http://localhost:<edge-port>`; production origin requires HTTPS and explicit approval. No public application port except edge; Grafana binds localhost on a separate configured port; database 5432, Redis 6379, API, worker, Prometheus and alert receiver are internal only. Exact port assignments and container network rules await Compose and direct-connect tests. No external API or hosted integration is required; GitHub Actions is a future CI integration, not an authorized publishing destination.
+The local browser origin is `http://localhost:<edge-port>`; production origin requires HTTPS and explicit approval. Only the edge is published, and only on loopback. Database 5432, Redis 6379, API and worker are private. Grafana, Prometheus and alerting remain planned. GitHub Actions is configured but has not been observed on a hosted runner; it is not an authorized publishing destination.
 
 | Method / path | Principal and object scope | Exposure |
 |---|---|---|
 | GET `/` and static assets | Visitor; public frontend | Edge |
 | GET `/api/demo-content` | Visitor; bounded fictional catalog | Edge, WAF/rate/challenge |
+| GET `/api/csrf` | Visitor or user; creates/refreshes a CSRF token | Edge; token is browser-visible and is not a session credential |
 | POST `/api/auth/register`, `/api/auth/login` | Visitor; pre-auth CSRF/origin checks, rate limits | Edge |
 | POST `/api/auth/logout` | Authenticated session; own session | Edge |
 | GET `/api/me` | User; own account | Edge |

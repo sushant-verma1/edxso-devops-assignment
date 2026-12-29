@@ -1,4 +1,4 @@
-name: edxso-local
+name: edxso-phase2
 services:
   db:
     build:
@@ -67,6 +67,8 @@ services:
       BACKEND: http://api:8080
       MODSEC_RULE_ENGINE: "On"
       ACCESSLOG: /dev/null
+      ERRORLOG: /dev/null
+      MODSEC_AUDIT_ENGINE: "Off"
     volumes:
       - ./infra/edge/default.conf.template:/etc/nginx/templates/conf.d/default.conf.template:ro
     ports: ["127.0.0.1:${APP_PORT:-18431}:8080"]

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {base,docker,sleep} from './helpers.mjs';
+const marker=`fictional_log_probe_${crypto.randomBytes(12).toString('hex')}`;
+const headers={cookie:`sid=${marker}`,authorization:`Bearer ${marker}`,'x-csrf-token':marker,'content-type':'application/json'};
+const denied=await fetch(`${base}/api/me`,{headers});assert.equal(denied.status,401);
+const csrf=await fetch(`${base}/api/generate`,{method:'POST',headers,body:JSON.stringify({prompt:marker})});assert.equal(csrf.status,403);
+const malformed=await fetch(`${base}/api/auth/login`,{method:'POST',headers,body:`{"password":"${marker}"`});assert.ok([400,403,500].includes(malformed.status));
+const attack=await fetch(`${base}/health/live?marker=${marker}&probe=${encodeURIComponent("' OR '1'='1")}`,{headers});assert.equal(attack.status,403);
+await sleep(5000);const flood=await Promise.all(Array.from({length:60},()=>fetch(`${base}/health/live`,{headers})));assert.ok(flood.some(r=>r.status===429));
+await sleep(1000);const logs=docker('logs','--no-color','edge');assert.equal(logs.includes(marker),false);assert.match(logs,/"service":"edge"/);assert.match(logs,/"status":429/);assert.match(logs,/"status":403/);assert.match(logs,/"status":401/);
+console.log(JSON.stringify({scenario:'edge_logs_omit_synthetic_credentials_and_body_on_denials',statuses:[401,403,malformed.status,attack.status,429],safe_metadata_present:true,result:'PASS'}));

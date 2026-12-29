@@ -1,0 +1,1 @@
+verdict rejects failed, cancelled, skipped; accepts success: PASS
