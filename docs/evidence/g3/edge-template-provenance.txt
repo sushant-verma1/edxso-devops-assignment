@@ -1,0 +1,4 @@
+UTC=2026-12-29T16:00:37.1166852+00:00
+COMMAND: git diff --exit-code 37d2de5 -- infra/edge/default.conf.template
+CURRENT_EDGE_TEMPLATE_SHA256=F4AFEB5C5C7C6FC00C2E48236C6BC215AEE7128795F4A7D1D4CDC1F7A4C5B5FA
+The original drill did not capture this mount hash; current equality to the committed tested revision is shown, and the updated harness records it prospectively.

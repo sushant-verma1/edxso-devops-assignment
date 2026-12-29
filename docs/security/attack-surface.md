@@ -17,7 +17,7 @@ Actual findings and retests are recorded in [findings.md](findings.md); candidat
 
 ## Local exposure and route inventory
 
-The local browser origin is `http://localhost:<edge-port>`; production origin requires HTTPS and explicit approval. Only the edge is published, and only on loopback. Database 5432, Redis 6379, API and worker are private. Grafana, Prometheus and alerting remain planned. GitHub Actions is configured but has not been observed on a hosted runner; it is not an authorized publishing destination.
+The local browser origin is `http://localhost:<edge-port>`; production origin requires HTTPS and explicit approval. The application edge and authenticated operations dashboard are published on loopback only. Database 5432, Redis 6379, API, worker, Prometheus and alerting remain on private networks. Grafana was removed from the active stack after the approved dashboard replacement. GitHub Actions is configured but has not been observed on a hosted runner; it is not an authorized publishing destination.
 
 | Method / path | Principal and object scope | Exposure |
 |---|---|---|
@@ -33,4 +33,5 @@ The local browser origin is `http://localhost:<edge-port>`; production origin re
 | GET `/api/admin/summary` | Server-verified admin; aggregate only | Edge, RBAC |
 | GET `/health/live`, `/health/ready` | Minimal operational health | Edge only if needed; no internals |
 | GET `/metrics` | Prometheus only | Private network, not edge-routed |
+| GET dashboard `/`, `/api/v1/query`, `/api/v1/alerts` | Local authenticated operator; fixed Prometheus upstream | Loopback-only dashboard; anonymous requests denied in local tests |
 | Claim, heartbeat, finish, release, dispatch and reconcile DB functions | Restricted service role, validated job/fence and narrow grants | Private PostgreSQL only |

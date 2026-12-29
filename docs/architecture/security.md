@@ -43,6 +43,6 @@ flowchart LR
 
 No client is trusted to supply identity, balance, job status or role. RLS is defense in depth against application query mistakes, not protection from a compromised API credential that can set arbitrary identity. The DB, queue, worker, result records and metrics have no public route. CI receives only scoped ephemeral credentials where required; external publishing is separately approved.
 
-The original Grafana image failed the vulnerability gate and has been replaced by the candidate-approved Prometheus-backed dashboard. Its authenticated loopback operations boundary is under verification.
+The original Grafana image failed the vulnerability gate and has been replaced by the candidate-approved Prometheus-backed dashboard. Local tests verified its authenticated loopback operations boundary, including anonymous denial; see `docs/evidence/g3/dashboard-drill-attempt-4/attempt-4.txt`.
 
-Candidate approved the proposed Prometheus-backed dashboard access design on 2026-12-29 UTC. Authentication and private access require the pending real-service tests before they are treated as verified.
+The candidate approved the dashboard access design on 2026-12-29 UTC; the G3 independent gate assessment remains pending.

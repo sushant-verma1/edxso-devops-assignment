@@ -1,0 +1,2 @@
+{"scenario":"dashboard_auth_live_refresh","result":"PASS","cards":8,"anonymousStatus":401,"postStatus":405,"allDisplayedMetricsAndAlertsMatchConsumedResponses":true,"refresh":true}
+{"scenario":"dashboard_display_fixture","result":"PASS","fixture":true,"nonzeroQueue":7,"emptyTerminal":"No data"}

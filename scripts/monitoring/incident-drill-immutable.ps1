@@ -67,7 +67,7 @@ try{
  $null=Wait-Series 'synthetic_runs_total > 0 and synthetic_last_run_success == 1' 180
  if(-not (Ready-Host)){throw 'Baseline API not ready'}
  Write-Output 'COMMAND: hash mounted monitoring configuration and receiver source'
- foreach($file in @('infra/prometheus/prometheus.yml','infra/prometheus/alerts.yml','infra/alerting/alertmanager.yml','infra/alerting/receiver.mjs','infra/dashboard/server.mjs','infra/dashboard/index.html','infra/dashboard/dashboard.js','infra/dashboard/dashboard.css')){if(Test-Path -LiteralPath $file){$hash=Get-FileHash -Algorithm SHA256 -LiteralPath $file;$mountHashes[$file]=$hash.Hash;Write-Output "MOUNT_SOURCE_SHA256: $file $($hash.Hash)"}else{throw "Missing monitoring mount source $file"}}
+ foreach($file in @('infra/edge/default.conf.template','infra/prometheus/prometheus.yml','infra/prometheus/alerts.yml','infra/alerting/alertmanager.yml','infra/alerting/receiver.mjs','infra/dashboard/server.mjs','infra/dashboard/index.html','infra/dashboard/dashboard.js','infra/dashboard/dashboard.css')){if(Test-Path -LiteralPath $file){$hash=Get-FileHash -Algorithm SHA256 -LiteralPath $file;$mountHashes[$file]=$hash.Hash;Write-Output "MOUNT_SOURCE_SHA256: $file $($hash.Hash)"}else{throw "Missing monitoring mount source $file"}}
  Write-Output 'COMMAND: scan actual running images by immutable image ID with the unchanged HIGH,CRITICAL failure threshold'
  foreach($s in @('prometheus','alertmanager','dashboard','synthetic','worker','alert-receiver','db','redis','edge','api')){
   $container=docker compose @argsCompose ps -q $s

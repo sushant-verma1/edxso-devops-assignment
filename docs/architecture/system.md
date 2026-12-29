@@ -28,4 +28,4 @@ Result payloads are small private PostgreSQL records. The edge and authenticated
 
 The candidate approved replacing Grafana with the Prometheus-backed dashboard. The recorded [monitoring decision](../evidence/g3/monitoring-decision.md) retains the original Grafana vulnerability analysis and rejected alternatives.
 
-The approved Prometheus-backed dashboard is under verification; consult `checkpoint.md` for the current gate status.
+The approved Prometheus-backed dashboard passed the documented local privacy and incident checks; consult `checkpoint.md` for the independent gate status.
