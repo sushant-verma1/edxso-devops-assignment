@@ -1,7 +1,7 @@
 Second positive run: exact path /api/generate and a UUID job ID were checked, using the then-uncommitted working tree.
 Corrected shell and JavaScript syntax checks passed.
 Negative invocation: set FRONTEND_GENERATE_API_BASE=http://localhost:8000/api and run tests/integration/run-isolated.ps1 -Group surface -Concurrency 10 against its disposable project; expected rejection.
-A subsequent inspection confirmed the bad URL in /srv/app/dist/web/assets/*.js of the negative image. See release-image-identity-check.txt for image IDs.
+A subsequent inspection confirmed the bad URL in /srv/app/dist/web/assets/*.js of the negative image. See release-image-identity-check.txt for the earlier negative image ID and release-image-identity-live.txt for the second positive run.
 Second positive output:
 TIMESTAMP: 2026-12-30T00:06:09.0758427+05:30
 PROJECT: edxso-test-surface-4ce1d2c81d; ORIGIN: http://localhost:18441; GROUP: surface; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
