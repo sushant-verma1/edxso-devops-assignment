@@ -1,0 +1,33 @@
+TIMESTAMP: 2026-12-29T17:39:08.1325477+05:30
+COMMAND: git rev-parse HEAD
+8344e5bb181ad19a8641719d05387055f75280ab
+COMMAND: git status --short
+?? docs/evidence/g2/review-ci-final.txt
+?? docs/evidence/g2/review-scan-provenance.txt
+COMMAND: docker compose -p edxso-test-scan build api db redis
+ Image edxso-test-scan-api Building 
+ Image edxso-test-scan-db Building 
+ Image edxso-test-scan-redis Building 
+ Image edxso-test-scan-db Built 
+ Image edxso-test-scan-redis Built 
+ Image edxso-test-scan-api Built 
+TARGET: app; IMAGE: edxso-test-scan-api:latest; IMAGE_ID: sha256:a92bc2a6f0b47070a66a9e8858afd7f415510bad320a7c644400e8e0fb8f6bef
+COMMAND: trivy image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json edxso-test-scan-api:latest
+RESULT: exit=0; high_critical=0
+TARGET: postgres; IMAGE: edxso-test-scan-db:latest; IMAGE_ID: sha256:2c9f674544d2815ffb46d74e0b890ce4995a01aba0b3a84258381168d2f8b398
+COMMAND: trivy image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json edxso-test-scan-db:latest
+RESULT: exit=0; high_critical=0
+TARGET: redis; IMAGE: edxso-test-scan-redis:latest; IMAGE_ID: sha256:d6cba73dc6a62f9ef6109b3af41fde08153a328fba7f2269318597f135d2a116
+COMMAND: trivy image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json edxso-test-scan-redis:latest
+RESULT: exit=0; high_critical=0
+TARGET: waf; IMAGE: owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; IMAGE_ID: sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+COMMAND: trivy image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+RESULT: exit=0; high_critical=0
+COMMAND: trivy --version (including downloaded database metadata)
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-29 07:14:17.871466528 +0000 UTC
+  NextUpdate: 2026-12-30 07:14:17.871465711 +0000 UTC
+  DownloadedAt: 2026-12-29 12:09:32.963800361 +0000 UTC
+ALL IMAGE GATES PASS

@@ -1,0 +1,1 @@
+YAML parsed, all shell blocks pass bash -n, always-running verdict configured: PASS
