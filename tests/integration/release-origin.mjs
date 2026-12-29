@@ -15,13 +15,15 @@ try {
   await page.getByRole('button', {name:'Register'}).click();
   await page.getByRole('heading', {name:'Generate'}).waitFor();
   await page.getByLabel('Prompt').fill('Fictional release origin check');
-  const submitted = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/api/generate'));
+  const submitted = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/api/generate');
   await page.getByRole('button', {name:'Generate (10 credits)'}).click();
   const request = await submitted;
   assert.equal(new URL(request.url()).origin, base, 'generation request left the release origin');
   const response = await request.response();
   assert.ok(response, 'generation request did not receive a response');
   assert.equal(response.status(), 202);
+  const body = await response.json();
+  assert.match(body.id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, 'generation response lacks a job ID');
   assert.deepEqual([...destinations], [base], 'frontend contacted another origin');
   console.log(JSON.stringify({scenario:'release_bundle_generation_same_origin',result:'PASS'}));
 } finally { await browser.close(); }

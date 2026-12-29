@@ -6,7 +6,7 @@
 **Submission deadline (IST):** Receipt + 72h, TBD  
 **Current phase:** Phase 5 — provisionally authorized and IN PROGRESS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Resolve the failed full-history secret gate and rerun the final Prometheus UI audit when GitHub is reachable. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and obtain fresh GPT-6.3 Astra High G3 review; reassess dependent formal gates. Complete independent whole-project review and candidate verification. Hosted CI, branch protection, publication and submission approvals remain pending.
+**Next action:** Rescan the release HEAD and rerun both Prometheus UI audits when GitHub is reachable. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and obtain fresh GPT-6.3 Astra High G3 review; reassess dependent formal gates. Fresh independent review of the CI image-identity changes and candidate verification remain pending. Hosted CI, branch protection, publication and submission approvals remain pending.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -406,3 +406,7 @@ The candidate accepted G4 local technical review and authorized provisional Phas
 - Full-history scan after the release-origin gate found one new generic-api-key false positive in the review's prose describing untested role passwords. The exact committed line was inspected; one exact fingerprint was added. No broad scanner exclusion was used. Fresh full-history rescan required (docs/evidence/g5/gitleaks-assessment-6-false-positive.txt).
 
 - The next history scan flagged the single-line false-positive audit note itself. It was individually inspected as explanatory prose with no secret and one exact fingerprint was added; a further history scan is required.
+
+- Fresh GPT-6.3 Astra High review of 3955bfb through e99e1d0 estimated 90/100, local PARTIAL and submission BLOCKED (docs/evidence/g5/independent-assessment-7.md). It independently confirmed all 304 precise exceptions. Full history passed at e99e1d0. CI image identity, exact generation path and response job ID were strengthened after review; local tests and fresh independent reassessment remain required. Prometheus audit, G3 timing, hosted execution and candidate verification remain pending.
+
+- The browser test now checks exact /api/generate and a returned job UUID; the positive run and surface regression passed on isolated services. The CI workflow carries the running API image ID as a step output and fails if the scan image differs. A local comparison confirmed running container, tested image and scan alias IDs match (docs/evidence/g5/release-image-identity-live.txt). Hosted Linux workflow remains unverified; the prior bad-URL test was rejected by timeout, with exact cause unproven. Fresh GPT-6.3 Astra High review remains required.

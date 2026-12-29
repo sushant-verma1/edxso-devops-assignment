@@ -62,12 +62,21 @@ jobs:
           ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
           git --redact --no-banner --exit-code 1
       - name: Real PostgreSQL, Redis, WAF and worker integration
+        id: real_service_tests
         env:
           EDXSO_TEST_PROJECT: edxso-test-ci-${{ github.run_id }}-${{ github.run_attempt }}
         run: bash scripts/security/ci-integration.sh
       - name: Build and scan all runtime images
+        env:
+          EDXSO_TEST_PROJECT: edxso-test-ci-${{ github.run_id }}-${{ github.run_attempt }}
+          TESTED_API_IMAGE_ID: ${{ steps.real_service_tests.outputs.tested_api_image_id }}
         run: |
-          docker build -t edxso-release-candidate:ci .
+          tested_api="${EDXSO_TEST_PROJECT}-api:latest"
+          tested_id=$(docker image inspect --format '{{.Id}}' "$tested_api")
+          [[ -n "$TESTED_API_IMAGE_ID" && "$tested_id" == "$TESTED_API_IMAGE_ID" ]] || { echo 'Tested API image changed before scanning'; exit 1; }
+          docker tag "$tested_api" edxso-release-candidate:ci
+          [[ "$(docker image inspect --format '{{.Id}}' edxso-release-candidate:ci)" == "$tested_id" ]] || { echo 'Scan image differs from tested API image'; exit 1; }
+          echo "SCANNED_API_IMAGE_ID=$tested_id"
           docker tag edxso-release-candidate:ci edxso-dashboard:ci
           docker build -t edxso-postgres:ci -f infra/postgres/Dockerfile .
           docker build -t edxso-redis:ci -f infra/redis/Dockerfile .

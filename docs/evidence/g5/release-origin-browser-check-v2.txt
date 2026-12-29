@@ -1,0 +1,16 @@
+Second positive run: exact path /api/generate and a UUID job ID were checked, using the then-uncommitted working tree.
+Corrected shell and JavaScript syntax checks passed.
+Negative invocation: set FRONTEND_GENERATE_API_BASE=http://localhost:8000/api and run tests/integration/run-isolated.ps1 -Group surface -Concurrency 10 against its disposable project; expected rejection.
+A subsequent inspection confirmed the bad URL in /srv/app/dist/web/assets/*.js of the negative image. See release-image-identity-check.txt for image IDs.
+Second positive output:
+TIMESTAMP: 2026-12-30T00:06:09.0758427+05:30
+PROJECT: edxso-test-surface-4ce1d2c81d; ORIGIN: http://localhost:18441; GROUP: surface; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: node tests/integration/release-origin.mjs
+{"scenario":"release_bundle_generation_same_origin","result":"PASS"}
+COMMAND: node tests/integration/surface.mjs
+{"scenario":"production_bundle_headers_no_sourcemaps_or_direct_private_files","result":"PASS","bundle_count":1}
+{"scenario":"browser_network_same_origin_private_response_allowlists_and_httponly","result":"PASS"}
+{"scenario":"per_account_login_rate_limit","statuses":[401,401,401,401,401,429],"result":"PASS"}
+{"scenario":"private_security_metrics_increment","result":"PASS"}
+GROUP surface PASS
+ENVIRONMENT_RESTORED PASS

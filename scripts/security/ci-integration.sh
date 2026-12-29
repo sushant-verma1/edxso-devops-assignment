@@ -12,6 +12,12 @@ docker compose -p "$project" up -d --build
 ready=0
 for _ in {1..60}; do if curl --fail --silent "$TEST_ORIGIN/health/ready" >/dev/null; then ready=1; break; fi; sleep 1; done
 [[ "$ready" == 1 ]] || { echo 'Service readiness failed'; exit 1; }
+container_id=$(docker compose -p "$project" ps -q api)
+tested_image=$(docker inspect --format '{{.Image}}' "$container_id")
+tagged_image=$(docker image inspect --format '{{.Id}}' "${project}-api:latest")
+[[ "$tested_image" == "$tagged_image" ]] || { echo 'Running API image does not match test image'; exit 1; }
+echo "TESTED_API_IMAGE_ID=$tested_image"
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then echo "tested_api_image_id=$tested_image" >> "$GITHUB_OUTPUT"; fi
 node tests/integration/g1.mjs
 sleep 5
 PLAYWRIGHT_MODULE="$PWD/apps/probe/node_modules/playwright" node tests/integration/release-origin.mjs
