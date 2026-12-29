@@ -55,3 +55,4 @@ ROLES_SCOPE=existing_cluster_roles_not_independently_restored
 RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED
 DISPOSABLE_FIXTURE_CLEANUP_COMPLETE
 PRESERVED_LEGACY_VOLUME=edxso-local_pg_data
+Caller line-ending clarification: its recorded working-tree SHA-256 is B7AFFA93D8E1C42051F33D7C2FFAE37587204D873813D755F16F2ABE5FA3BEF2; that file had 31 CRLF and 5 bare LF line endings. After normalizing CRLF to LF, its SHA-256 is B1CA7D4F4D2B2400FD053CB666F47101E2E4C6421514EDEC71B69AEC8C7C54B5, identical to the committed 893d0a0 Git blob. Other checkout line-ending settings may yield a different raw working-tree hash.
