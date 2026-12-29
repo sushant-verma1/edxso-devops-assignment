@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 3 — local technical assessment PASS; checkpoint remains BLOCKED on the outstanding reviewer verification and fresh review
+**Current phase:** Phase 4 — provisionally authorized and IN PROGRESS; G3 remains formally BLOCKED pending actual post-expiry verification and fresh review
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** At or after 2026-12-30T18:29:25.212Z, run the actual uncached frozen-lockfile package-age check without the expired exception, then request a fresh GPT-6.3 Astra High review of the outstanding finding before passing the checkpoint. Candidate independent verification, hosted Actions and branch protection remain pending; Phase 4 requires separate approval.
+**Next action:** Execute isolated 50-user baseline, measure queue/drain and credit correctness, tune from evidence, repeat comparable load and resilience/security regressions. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and fresh G3 review. G4 cannot pass until G3 resolves and its own GPT-6.3 Astra High review passes; Phase 5 requires candidate approval.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -339,3 +339,7 @@ Candidate approved G0 and explicitly authorized Phase 1. Independent candidate v
 - A fresh GPT-6.3 Astra High reviewer requested live verification of p50 and retry metrics. `monitoring-extra-live-attempt-1.txt` records private Prometheus responses for p50 latency (0.0128378 seconds), `worker_retry_attempts_total` (0) and `worker_attempts_total` (25). The zero retry value verifies metric exposure only, not a demonstrated retry increment. Independent G3 assessment remains in progress; candidate verification and hosted controls remain pending.
 
 - Fresh GPT-6.3 Astra High independent reassessment returned **PASS for G3 local technical criteria**, with no Critical/High findings in that scope (`docs/evidence/g3/independent-g3-local-pass.md`). It identified a Medium future release-verification item: the real uncached package-age check can first run at or after 2026-12-30T18:29:25.212Z. Under the mandatory instruction to resolve reviewer findings and obtain a fresh review before passing a checkpoint, the overall G3 checkpoint remains **BLOCKED** pending that check and reassessment. Hosted Actions and branch protection remain separate pending final-release verification; candidate independent verification remains PENDING. Phase 4 is not authorized.
+
+### Provisional Phase 4 authorization
+
+The candidate accepted G3 local technical review and explicitly authorized provisional Phase 4 while keeping G3 formally blocked. The system clock and security gates must remain intact. G4 PASS requires resolved G3 and its own independent GPT-6.3 Astra High review. Candidate independent verification remains PENDING; Phase 5 is unauthorized.
