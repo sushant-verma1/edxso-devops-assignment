@@ -1,0 +1,309 @@
+TIMESTAMP: 2026-12-29T18:15:38.7241843+05:30; PROJECT: edxso-test-monitoring-fb64d55f14; SIMULATION_SECONDS=30
+COMMAND: git rev-parse HEAD
+04a4f96205222abd8d5833f37142791fb25608b1
+COMMAND: git status --short
+ M .gitignore
+ M Dockerfile
+ M apps/api/server.mjs
+ M apps/web/src/main.jsx
+ M apps/worker/worker.mjs
+ M checkpoint.md
+ M compose.yaml
+ M packages/db/migrate.mjs
+ M tests/integration/run-isolated.ps1
+?? .env.monitoring.example
+?? apps/probe/
+?? compose.monitoring.yaml
+?? docs/evidence/g3/
+?? docs/runbooks/
+?? infra/alerting/
+?? infra/grafana/
+?? infra/prometheus/
+?? packages/db/migrations/007.sql
+?? scripts/monitoring/
+?? scripts/setup-monitoring.ps1
+?? tests/integration/probe-db.mjs
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: isolated monitoring compose up -d --build
+ Image edxso-test-monitoring-fb64d55f14-redis Building 
+ Image edxso-test-monitoring-fb64d55f14-db Building 
+ Image edxso-test-monitoring-fb64d55f14-synthetic Building 
+ Image edxso-test-monitoring-fb64d55f14-api Building 
+ Image edxso-test-monitoring-fb64d55f14-migrate Building 
+ Image edxso-test-monitoring-fb64d55f14-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.12kB done
+#1 DONE 0.0s
+
+#2 [synthetic internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.10kB 0.0s done
+#3 DONE 0.0s
+
+#4 [redis internal] load build definition from Dockerfile
+#4 transferring dockerfile: 229B 0.0s done
+#4 DONE 0.1s
+
+#5 [db internal] load build definition from Dockerfile
+#5 transferring dockerfile: 539B 0.0s done
+#5 DONE 0.1s
+
+#6 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#6 DONE 0.1s
+
+#7 [api internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 DONE 0.1s
+
+#8 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#8 DONE 0.1s
+
+#9 [redis internal] load .dockerignore
+#9 transferring context: 180B done
+#9 ...
+
+#10 [synthetic internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#10 DONE 0.3s
+
+#9 [synthetic internal] load .dockerignore
+#9 transferring context: 180B done
+#9 DONE 0.5s
+
+#11 [api internal] load build context
+#11 DONE 0.0s
+
+#12 [synthetic internal] load build context
+#12 transferring context: 187B 0.0s done
+#12 DONE 0.0s
+
+#13 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#13 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#13 DONE 0.1s
+
+#14 [synthetic 1/5] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#14 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.0s done
+#14 DONE 0.0s
+
+#15 [migrate build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#15 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#15 DONE 0.0s
+
+#16 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#16 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#16 DONE 0.1s
+
+#17 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#17 CACHED
+
+#18 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#18 CACHED
+
+#19 [synthetic 3/5] COPY apps/probe/package*.json ./
+#19 CACHED
+
+#20 [synthetic 2/5] WORKDIR /probe
+#20 CACHED
+
+#21 [synthetic 4/5] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#21 CACHED
+
+#22 [synthetic 5/5] COPY apps/probe/probe.mjs ./probe.mjs
+#22 CACHED
+
+#11 [migrate internal] load build context
+#11 transferring context: 180.88kB 0.0s done
+#11 DONE 0.1s
+
+#23 [synthetic] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:92d522bcb693006d2966f1ac7a3528e5b06efbaab726a52c68e348c583f69d36 0.0s done
+#23 exporting config sha256:77b8eab54ab0a580b6e0713cd18d23c1ed5739867270e07e2ebfc502cf44d709
+#23 ...
+
+#24 [worker stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#24 CACHED
+
+#25 [worker build 2/8] WORKDIR /srv/app
+#25 CACHED
+
+#26 [worker stage-1 3/9] WORKDIR /srv/app
+#26 CACHED
+
+#27 [worker build 3/8] COPY package*.json ./
+#27 CACHED
+
+#28 [worker stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#28 CACHED
+
+#29 [worker build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#29 CACHED
+
+#30 [worker stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#30 CACHED
+
+#31 [worker build 7/8] RUN npm run build
+#31 CACHED
+
+#32 [worker stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#32 CACHED
+
+#33 [worker stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#33 CACHED
+
+#34 [worker build 6/8] COPY packages/db ./packages/db
+#34 CACHED
+
+#35 [worker stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#35 CACHED
+
+#36 [worker build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#36 CACHED
+
+#37 [worker build 5/8] COPY apps ./apps
+#37 CACHED
+
+#38 [api stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#38 CACHED
+
+#23 [synthetic] exporting to image
+#23 exporting config sha256:77b8eab54ab0a580b6e0713cd18d23c1ed5739867270e07e2ebfc502cf44d709 0.0s done
+#23 exporting attestation manifest sha256:223df6def81ec6093e3ea8c84dafe8bf2d52561bfb6ca6b4b0f90c923052757f
+#23 exporting attestation manifest sha256:223df6def81ec6093e3ea8c84dafe8bf2d52561bfb6ca6b4b0f90c923052757f 0.1s done
+#23 exporting manifest list sha256:ed21badd6402fe9a0c0b7b67cd5cbc8a42d10503c1a53b8e454ea4798dc61909 0.1s done
+#23 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-synthetic:latest
+#23 ...
+
+#39 [redis] exporting to image
+#39 exporting layers 0.0s done
+#39 exporting manifest sha256:cf2291393a291daa84c1fe1adb46e0870fe3d938fc8acff07e0fc5e33ea9e92b 0.0s done
+#39 exporting config sha256:becf181939dc8f0052be12c920072b51649d5337104c9e28094fbcd4ad35e219 0.0s done
+#39 exporting attestation manifest sha256:d82ef1f32cb7ded4ad02f3669c67b5f1d5aa01012ed3104bf4ff6d3a097b75bb 0.1s done
+#39 exporting manifest list sha256:37be5b399cfc71f3081133704cb2c609cb44ab4258c91222a156bedb04177a31 0.1s done
+#39 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-redis:latest 0.0s done
+#39 unpacking to docker.io/library/edxso-test-monitoring-fb64d55f14-redis:latest 0.0s done
+#39 DONE 0.4s
+
+#23 [synthetic] exporting to image
+#23 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-synthetic:latest 0.0s done
+#23 unpacking to docker.io/library/edxso-test-monitoring-fb64d55f14-synthetic:latest 0.1s done
+#23 DONE 0.4s
+
+#40 [db] exporting to image
+#40 exporting layers 0.0s done
+#40 exporting manifest sha256:05520c83848cd1bb69e80647bcbeb928d7e52200f1680b3bc329781f9ebff4d6 0.0s done
+#40 exporting config sha256:2f808c0dad4c73c6116d9b833a009343104e15b41274edeead3059d98ff5a29a 0.0s done
+#40 exporting attestation manifest sha256:cebd26eb9cc06356fd40336ad5ccea72e09332916741a43e243093837bf30dab 0.1s done
+#40 exporting manifest list sha256:796efb346e685effe57c9d0dc3a19eaccf68c169e4301a7d389964e8194db1c1 0.1s done
+#40 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-db:latest 0.0s done
+#40 unpacking to docker.io/library/edxso-test-monitoring-fb64d55f14-db:latest 0.0s done
+#40 DONE 0.4s
+
+#41 [migrate] exporting to image
+#41 exporting layers done
+#41 exporting manifest sha256:dbf7c6b5492095906ec70d90d8e526b1e8a71a60a66bb81d29c493c22848711a 0.0s done
+#41 exporting config sha256:1ff49974b1d084fb2617725f5f37729fe02b42f6912b433d13de7718bc94dd5c 0.1s done
+#41 exporting attestation manifest sha256:72443442c420e017b3a8dac7108d57162edb797b84ded497ced477a68a22747d 0.1s done
+#41 exporting manifest list sha256:93333bcd8f24ef6f2fd3bec8548d3734d2507ce1d9cdb0af69d9758301668be3 0.0s done
+#41 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-migrate:latest 0.0s done
+#41 unpacking to docker.io/library/edxso-test-monitoring-fb64d55f14-migrate:latest 0.0s done
+#41 DONE 0.4s
+
+#42 [worker] exporting to image
+#42 exporting layers done
+#42 exporting manifest sha256:ce1881990a2f872a95121758f58710d61b6818dd2605da46b49f0ecc9b099abe 0.1s done
+#42 exporting config sha256:ba0054d03b81047d65b1ea1291191d7c2b5e8672ef523f4205b2c3441522f63b 0.1s done
+#42 exporting attestation manifest sha256:b9f3acd28403b66bc07571e2c5abbbd8cd00ce8628d38f5219ffb2d44ef2c750 0.0s done
+#42 exporting manifest list sha256:cb6adc3108a138ae243a63b1ba63d00d0d5ada676a8a887c44867e218ba720a9 0.0s done
+#42 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-worker:latest 0.0s done
+#42 unpacking to docker.io/library/edxso-test-monitoring-fb64d55f14-worker:latest 0.0s done
+#42 DONE 0.4s
+
+#43 [api] exporting to image
+#43 exporting layers done
+#43 exporting manifest sha256:f381965b62a3d31f7bd8e106deb9a8f821ce471f6d2a2688c43f587f8c94b84d 0.0s done
+#43 exporting config sha256:a5b5f3172d905057c45cd6564ce7073f541e6efbff4ecacafc75b0182741051b 0.1s done
+#43 exporting attestation manifest sha256:a9c09d3da79b6a8bacefc62e444c61bd2eaa1a44c2a853e347d41929ebe92aca 0.1s done
+#43 exporting manifest list sha256:88802f9ce893c69b64e4b9f7e133658630a30904daa2d45e5a997afa6a0f0bfe 0.0s done
+#43 naming to docker.io/library/edxso-test-monitoring-fb64d55f14-api:latest 0.0s done
+#43 unpacking to docker.io/library/edxso-test-monitoring-fb64d55f14-api:latest 0.0s done
+#43 DONE 0.4s
+
+#44 [redis] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#45 [db] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#46 [synthetic] resolving provenance for metadata file
+#46 DONE 0.1s
+
+#47 [migrate] resolving provenance for metadata file
+#47 DONE 0.1s
+
+#48 [worker] resolving provenance for metadata file
+#48 DONE 0.1s
+
+#49 [api] resolving provenance for metadata file
+#49 DONE 0.0s
+ Image edxso-test-monitoring-fb64d55f14-worker Built 
+ Image edxso-test-monitoring-fb64d55f14-redis Built 
+ Image edxso-test-monitoring-fb64d55f14-db Built 
+ Image edxso-test-monitoring-fb64d55f14-migrate Built 
+ Image edxso-test-monitoring-fb64d55f14-api Built 
+ Image edxso-test-monitoring-fb64d55f14-synthetic Built 
+ Network edxso-test-monitoring-fb64d55f14_ops Creating 
+ Network edxso-test-monitoring-fb64d55f14_frontend Creating 
+ Volume edxso-test-monitoring-fb64d55f14_grafana_data Creating 
+ Volume edxso-test-monitoring-fb64d55f14_grafana_data Creating 
+ Volume edxso-test-monitoring-fb64d55f14_pg_data Creating 
+ Volume edxso-test-monitoring-fb64d55f14_pg_data Creating 
+ Network edxso-test-monitoring-fb64d55f14_private Creating 
+ Network edxso-test-monitoring-fb64d55f14_private Creating 
+ Network edxso-test-monitoring-fb64d55f14_monitor Creating 
+ Volume edxso-test-monitoring-fb64d55f14_prometheus_data Creating 
+ Network edxso-test-monitoring-fb64d55f14_monitor Creating 
+ Volume edxso-test-monitoring-fb64d55f14_prometheus_data Creating 
+ Network edxso-test-monitoring-fb64d55f14_ops Creating 
+ Volume edxso-test-monitoring-fb64d55f14_alertmanager_data Creating 
+ Volume edxso-test-monitoring-fb64d55f14_alertmanager_data Creating 
+ Network edxso-test-monitoring-fb64d55f14_frontend Creating 
+ Network edxso-test-monitoring-fb64d55f14_origin Creating 
+ Network edxso-test-monitoring-fb64d55f14_origin Creating 
+ Volume edxso-test-monitoring-fb64d55f14_redis_data Creating 
+ Volume edxso-test-monitoring-fb64d55f14_redis_data Creating 
+ Volume edxso-test-monitoring-fb64d55f14_alertmanager_data Created 
+ Volume edxso-test-monitoring-fb64d55f14_alertmanager_data Created 
+ Network edxso-test-monitoring-fb64d55f14_private Error Error response from daemon: all predefined address pools have been fully subnetted
+ network:private failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted 
+ Network edxso-test-monitoring-fb64d55f14_origin Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume edxso-test-monitoring-fb64d55f14_prometheus_data Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/volumes/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume edxso-test-monitoring-fb64d55f14_pg_data Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/volumes/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume edxso-test-monitoring-fb64d55f14_redis_data Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/volumes/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-fb64d55f14_monitor Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-fb64d55f14_frontend Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-fb64d55f14_ops Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume edxso-test-monitoring-fb64d55f14_grafana_data Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/volumes/create": failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+failed to create network edxso-test-monitoring-fb64d55f14_private: Error response from daemon: all predefined address pools have been fully subnetted
+COMMAND: docker compose -p edxso-test-monitoring-fb64d55f14 down --volumes (only disposable drill resources)
+ Network edxso-test-monitoring-fb64d55f14_ops Removing 
+ Network edxso-test-monitoring-fb64d55f14_monitor Removing 
+ Volume edxso-test-monitoring-fb64d55f14_alertmanager_data Removing 
+ Volume edxso-test-monitoring-fb64d55f14_grafana_data Removing 
+ Volume edxso-test-monitoring-fb64d55f14_redis_data Removing 
+ Volume edxso-test-monitoring-fb64d55f14_pg_data Removing 
+ Volume edxso-test-monitoring-fb64d55f14_prometheus_data Removing 
+ Volume edxso-test-monitoring-fb64d55f14_alertmanager_data Removed 
+ Volume edxso-test-monitoring-fb64d55f14_grafana_data Removed 
+ Volume edxso-test-monitoring-fb64d55f14_redis_data Removed 
+ Volume edxso-test-monitoring-fb64d55f14_prometheus_data Removed 
+ Volume edxso-test-monitoring-fb64d55f14_pg_data Removed 
+ Network edxso-test-monitoring-fb64d55f14_monitor Removed 
+ Network edxso-test-monitoring-fb64d55f14_ops Removed 
+ENVIRONMENT_RESTORED AND LEGACY_VOLUME_PRESENT

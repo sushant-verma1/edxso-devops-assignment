@@ -1,0 +1,16 @@
+TIMESTAMP UTC: 2026-12-29T13:44:23.0146393+00:00
+SERVICE          STATUS                    PORTS
+alert-receiver   Up 17 minutes             
+alertmanager     Up 10 seconds             9093/tcp
+api              Up 17 minutes (healthy)   
+db               Up 17 minutes (healthy)   5432/tcp
+edge             Up 17 minutes (healthy)   127.0.0.1:18431->8080/tcp
+grafana          Up 17 minutes             127.0.0.1:18432->3000/tcp
+prometheus       Up 10 seconds             9090/tcp
+redis            Up 17 minutes (healthy)   6379/tcp
+synthetic        Up 17 minutes             
+worker           Up 17 minutes (healthy)   
+prometheus_ready_status=200
+alertmanager_ready_status=200
+prometheus_query_status=success
+LEGACY_VOLUME=edxso-local_pg_data

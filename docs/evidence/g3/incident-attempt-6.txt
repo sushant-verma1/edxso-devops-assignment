@@ -1,0 +1,667 @@
+TIMESTAMP: 2026-12-29T18:47:05.1109333+05:30; PROJECT: edxso-test-monitoring-5eeca53754; SIMULATION_SECONDS=30
+COMMAND: git rev-parse HEAD
+d8997ce84f8cf1c4ab4dd9de09f68ded7ffc5bf9
+COMMAND: git status --short
+?? docs/evidence/g3/
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: isolated monitoring compose up -d --build
+ Image edxso-test-monitoring-5eeca53754-migrate Building 
+ Image edxso-test-monitoring-5eeca53754-api Building 
+ Image edxso-test-monitoring-5eeca53754-redis Building 
+ Image edxso-test-monitoring-5eeca53754-synthetic Building 
+ Image edxso-test-monitoring-5eeca53754-db Building 
+ Image edxso-test-monitoring-5eeca53754-alert-receiver Building 
+ Image edxso-test-monitoring-5eeca53754-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.64kB done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B 0.0s done
+#2 DONE 0.1s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.10kB 0.0s done
+#3 DONE 0.2s
+
+#4 [synthetic internal] load build definition from Dockerfile
+#4 transferring dockerfile: 806B 0.0s done
+#4 DONE 0.1s
+
+#5 [alert-receiver internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 ...
+
+#6 [redis internal] load build definition from Dockerfile
+#6 transferring dockerfile: 229B 0.0s done
+#6 DONE 0.2s
+
+#7 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#7 DONE 0.1s
+
+#8 [db internal] load .dockerignore
+#8 transferring context: 180B 0.0s done
+#8 DONE 0.0s
+
+#9 [synthetic internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#9 DONE 0.1s
+
+#5 [migrate internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 DONE 0.1s
+
+#8 [migrate internal] load .dockerignore
+#8 transferring context: 180B 0.0s done
+#8 DONE 0.0s
+
+#10 [synthetic internal] load build context
+#10 DONE 0.0s
+
+#11 [synthetic dependencies 1/4] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#11 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#11 ...
+
+#8 [redis internal] load .dockerignore
+#8 transferring context: 180B 0.0s done
+#8 DONE 0.0s
+
+#12 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#12 DONE 0.2s
+
+#13 [migrate internal] load build context
+#13 DONE 0.0s
+
+#10 [synthetic internal] load build context
+#10 transferring context: 187B 0.0s done
+#10 DONE 0.1s
+
+#14 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#14 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.3s done
+#14 DONE 0.3s
+
+#11 [synthetic dependencies 1/4] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#11 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.2s done
+#11 DONE 0.3s
+
+#15 [api build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#15 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+#15 DONE 0.1s
+
+#16 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#16 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.1s done
+#16 DONE 0.1s
+
+#17 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#17 CACHED
+
+#18 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#18 CACHED
+
+#13 [worker internal] load build context
+#13 transferring context: 183.81kB 0.0s done
+#13 DONE 0.1s
+
+#19 [synthetic stage-1 4/5] COPY --from=dependencies /probe/node_modules ./node_modules
+#19 CACHED
+
+#20 [synthetic stage-1 2/5] RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -qq && apt-get purge -y gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 && apt-get autoremove -y && rm -rf /usr/lib/node_modules/npm /var/lib/apt/lists/*
+#20 CACHED
+
+#21 [synthetic stage-1 3/5] WORKDIR /probe
+#21 CACHED
+
+#22 [synthetic dependencies 3/4] COPY apps/probe/package*.json ./
+#22 CACHED
+
+#23 [synthetic dependencies 2/4] WORKDIR /probe
+#23 CACHED
+
+#24 [synthetic dependencies 4/4] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#24 CACHED
+
+#25 [synthetic stage-1 5/5] COPY apps/probe/package.json apps/probe/probe.mjs ./
+#25 CACHED
+
+#26 [synthetic] exporting to image
+#26 exporting layers 0.0s done
+#26 ...
+
+#27 [alert-receiver stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#27 CACHED
+
+#28 [alert-receiver stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#28 CACHED
+
+#29 [alert-receiver build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#29 CACHED
+
+#30 [alert-receiver stage-1 3/9] WORKDIR /srv/app
+#30 CACHED
+
+#31 [alert-receiver build 2/8] WORKDIR /srv/app
+#31 CACHED
+
+#32 [alert-receiver build 3/8] COPY package*.json ./
+#32 CACHED
+
+#33 [alert-receiver stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#33 CACHED
+
+#34 [alert-receiver build 5/8] COPY apps ./apps
+#34 CACHED
+
+#35 [alert-receiver stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#35 CACHED
+
+#36 [alert-receiver build 7/8] RUN npm run build
+#36 CACHED
+
+#37 [alert-receiver build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#37 CACHED
+
+#38 [alert-receiver stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#38 CACHED
+
+#39 [alert-receiver build 6/8] COPY packages/db ./packages/db
+#39 CACHED
+
+#40 [alert-receiver stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#40 CACHED
+
+#41 [worker stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#41 CACHED
+
+#26 [synthetic] exporting to image
+#26 exporting manifest sha256:88b611d144fb64be216b0ae9316ffa01d5ff88c12b7a3d701194ffec06e8ee29 0.1s done
+#26 exporting config sha256:3a6647e11f977561b636162ba3e9fa8f03017a8306609d7ba7b73b6d40db9600
+#26 exporting config sha256:3a6647e11f977561b636162ba3e9fa8f03017a8306609d7ba7b73b6d40db9600 0.2s done
+#26 exporting attestation manifest sha256:5952066d90fd0832724b603e34e4a1d7a285e3f1f819b42c2b2de87b6a3bef45
+#26 exporting attestation manifest sha256:5952066d90fd0832724b603e34e4a1d7a285e3f1f819b42c2b2de87b6a3bef45 0.3s done
+#26 exporting manifest list sha256:2ecbd2a7e365a7ebaca17afd009e1e494b951ec450f32ed4a81542f5c75a596e
+#26 ...
+
+#42 [db] exporting to image
+#42 exporting layers 0.0s done
+#42 exporting manifest sha256:e728b07a2b413169b7bfa8d1705c23da9645e519eb3a8537505df841533ef4ce 0.0s done
+#42 exporting config sha256:f3becf9b8e4e1f10ac100fc9b8d314efd6f44b3948d6d75e426ab1361c469a18 0.1s done
+#42 exporting attestation manifest sha256:f72a56307b9300a39a9df98ec983960e1e50d47723f8cbf60855522186a4b7a6 0.1s done
+#42 exporting manifest list sha256:17ac2a1f72386e6d8713a73b66b3d9f2a67f1740dbb1f9bc3a46267a8107145d 1.3s done
+#42 naming to docker.io/library/edxso-test-monitoring-5eeca53754-db:latest 0.2s done
+#42 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-db:latest 0.2s done
+#42 DONE 2.4s
+
+#26 [synthetic] exporting to image
+#26 exporting manifest list sha256:2ecbd2a7e365a7ebaca17afd009e1e494b951ec450f32ed4a81542f5c75a596e 0.2s done
+#26 naming to docker.io/library/edxso-test-monitoring-5eeca53754-synthetic:latest
+#26 naming to docker.io/library/edxso-test-monitoring-5eeca53754-synthetic:latest 0.1s done
+#26 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-synthetic:latest
+#26 ...
+
+#43 [redis] exporting to image
+#43 exporting layers 0.0s done
+#43 exporting manifest sha256:026b9cfe283a083fb2d6a8c629c3b7fb9c9572f49c6884cf9d87333c2cd6321c 0.1s done
+#43 exporting config sha256:13d4c023c29d0f96e8f8ddc893012290c54793de683ecc1e1077285f0609d97a 0.1s done
+#43 exporting attestation manifest sha256:f67bb173fc33898e853fec352d253616aaef733707aa60b2fc48a19d1b008b69 0.3s done
+#43 exporting manifest list sha256:88fc35f05bb202a76c5f37ad40f10c93ee6f055d6b7de64590d8aa974c5fb565 1.2s done
+#43 naming to docker.io/library/edxso-test-monitoring-5eeca53754-redis:latest 0.2s done
+#43 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-redis:latest 0.2s done
+#43 DONE 2.5s
+
+#26 [synthetic] exporting to image
+#26 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-synthetic:latest 0.1s done
+#26 DONE 2.6s
+
+#26 [synthetic] exporting to image
+#26 DONE 2.6s
+
+#44 [api] exporting to image
+#44 exporting layers 0.0s done
+#44 exporting manifest sha256:8c74c528cbaa5f3e3d07dfda2093604880bfb5ddfd232959c3a67be7b06e8b7a 0.2s done
+#44 exporting config sha256:efcb0521237e6b992e79b2a895f1f4e1aa5adaed68a3c895b946762665101317 1.2s done
+#44 exporting attestation manifest sha256:821138d5797953df55548fc351ddadfaade27d698e26730469f322675334b36e 0.2s done
+#44 exporting manifest list sha256:4ba21802cdf1d2d36eae544f6b8f92f428941579caaa40504f30282c5f798517 0.2s done
+#44 naming to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest 0.0s done
+#44 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest 0.1s done
+#44 DONE 2.5s
+
+#45 [worker] exporting to image
+#45 exporting layers 0.0s done
+#45 exporting manifest sha256:95703ac660f97eaf83f97922bcedc290b2d7a48b42f6d301eb4d1c348745a83c 1.2s done
+#45 exporting config sha256:43882b73dcd31ef776bc5112196072bfd6929d34d70d6ed6f42d11337b6cdffd 0.2s done
+#45 exporting attestation manifest sha256:2015540974fc4b7658574108eca642bcc26868a2c5a81148f07fbe9c631af719 0.2s done
+#45 exporting manifest list sha256:3684cfeaff885ccfc577a3e3870f3aa551b7c1cf294c9f9fa72eda647777a066 0.1s done
+#45 naming to docker.io/library/edxso-test-monitoring-5eeca53754-worker:latest 0.0s done
+#45 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-worker:latest 0.1s done
+#45 DONE 2.5s
+
+#46 [alert-receiver] exporting to image
+#46 exporting layers 0.0s done
+#46 exporting manifest sha256:bad2584ebbf69c19dbb9fb3c3b111ebcf5148bbf849bfe24e71457b8e7c4f1f0 0.2s done
+#46 exporting config sha256:1af95cb227922875aa71071304afe01603f48ea0ee32a0f816b2119aa20a8d41 1.2s done
+#46 exporting attestation manifest sha256:11255b50737a4f15ce2a798c8f4601cb6648c57245cac321771ef175754e3572 0.3s done
+#46 exporting manifest list sha256:f951a6857330be7c8e64570a3efa469d88c3c5e38ccaacfd95177dffc0f212cb 0.2s done
+#46 naming to docker.io/library/edxso-test-monitoring-5eeca53754-alert-receiver:latest 0.1s done
+#46 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-alert-receiver:latest 0.1s done
+#46 DONE 2.5s
+
+#47 [migrate] exporting to image
+#47 exporting layers 0.0s done
+#47 exporting manifest sha256:22186e6c1ebf8f2798b8fa4cbb64948cc8d6e8f09149af70e2eb1c0717709fda 0.2s done
+#47 exporting config sha256:428dc3e999f06d3db65204dda7f0337b1d2a720c7d62b3e3fb74db0e8df71f22 1.2s done
+#47 exporting attestation manifest sha256:1c1341aff84a4eb5e0182884c1ebfa9c8cf72c9d8ee42596bade2b9c00a00111 0.3s done
+#47 exporting manifest list sha256:e89b2fd593538036ae35ee876d26393b0ad7032217ca329a02fde64b08affe35 0.2s done
+#47 naming to docker.io/library/edxso-test-monitoring-5eeca53754-migrate:latest 0.1s done
+#47 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-migrate:latest 0.1s done
+#47 DONE 2.5s
+
+#48 [db] resolving provenance for metadata file
+#48 DONE 0.4s
+
+#49 [redis] resolving provenance for metadata file
+#49 DONE 0.4s
+
+#50 [synthetic] resolving provenance for metadata file
+#50 DONE 0.1s
+
+#51 [migrate] resolving provenance for metadata file
+#51 DONE 0.3s
+
+#52 [api] resolving provenance for metadata file
+#52 ...
+
+#53 [worker] resolving provenance for metadata file
+#53 DONE 0.3s
+
+#52 [api] resolving provenance for metadata file
+#52 DONE 0.6s
+
+#54 [alert-receiver] resolving provenance for metadata file
+#54 DONE 0.1s
+ Image edxso-test-monitoring-5eeca53754-api Built 
+ Image edxso-test-monitoring-5eeca53754-synthetic Built 
+ Image edxso-test-monitoring-5eeca53754-worker Built 
+ Image edxso-test-monitoring-5eeca53754-redis Built 
+ Image edxso-test-monitoring-5eeca53754-alert-receiver Built 
+ Image edxso-test-monitoring-5eeca53754-db Built 
+ Image edxso-test-monitoring-5eeca53754-migrate Built 
+ Volume edxso-test-monitoring-5eeca53754_redis_data Creating 
+ Network edxso-test-monitoring-5eeca53754_ops Creating 
+ Volume edxso-test-monitoring-5eeca53754_alertmanager_data Creating 
+ Volume edxso-test-monitoring-5eeca53754_grafana_data Creating 
+ Volume edxso-test-monitoring-5eeca53754_pg_data Creating 
+ Network edxso-test-monitoring-5eeca53754_origin Creating 
+ Volume edxso-test-monitoring-5eeca53754_prometheus_data Creating 
+ Network edxso-test-monitoring-5eeca53754_frontend Creating 
+ Volume edxso-test-monitoring-5eeca53754_prometheus_data Creating 
+ Network edxso-test-monitoring-5eeca53754_frontend Creating 
+ Volume edxso-test-monitoring-5eeca53754_pg_data Creating 
+ Volume edxso-test-monitoring-5eeca53754_grafana_data Creating 
+ Volume edxso-test-monitoring-5eeca53754_alertmanager_data Creating 
+ Network edxso-test-monitoring-5eeca53754_ops Creating 
+ Network edxso-test-monitoring-5eeca53754_private Creating 
+ Network edxso-test-monitoring-5eeca53754_private Creating 
+ Volume edxso-test-monitoring-5eeca53754_redis_data Creating 
+ Network edxso-test-monitoring-5eeca53754_origin Creating 
+ Network edxso-test-monitoring-5eeca53754_monitor Creating 
+ Network edxso-test-monitoring-5eeca53754_monitor Creating 
+ Volume edxso-test-monitoring-5eeca53754_prometheus_data Created 
+ Volume edxso-test-monitoring-5eeca53754_prometheus_data Created 
+ Volume edxso-test-monitoring-5eeca53754_pg_data Created 
+ Volume edxso-test-monitoring-5eeca53754_pg_data Created 
+ Volume edxso-test-monitoring-5eeca53754_grafana_data Created 
+ Volume edxso-test-monitoring-5eeca53754_grafana_data Created 
+ Volume edxso-test-monitoring-5eeca53754_alertmanager_data Created 
+ Volume edxso-test-monitoring-5eeca53754_alertmanager_data Created 
+ Volume edxso-test-monitoring-5eeca53754_redis_data Created 
+ Volume edxso-test-monitoring-5eeca53754_redis_data Created 
+ Network edxso-test-monitoring-5eeca53754_frontend Created 
+ Network edxso-test-monitoring-5eeca53754_frontend Created 
+ Network edxso-test-monitoring-5eeca53754_origin Created 
+ Network edxso-test-monitoring-5eeca53754_origin Created 
+ Network edxso-test-monitoring-5eeca53754_private Created 
+ Network edxso-test-monitoring-5eeca53754_private Created 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-db-1 Creating 
+ Network edxso-test-monitoring-5eeca53754_ops Created 
+ Network edxso-test-monitoring-5eeca53754_ops Created 
+ Network edxso-test-monitoring-5eeca53754_monitor Created 
+ Network edxso-test-monitoring-5eeca53754_monitor Created 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Created 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Created 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Created 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Created 
+ Container edxso-test-monitoring-5eeca53754-db-1 Created 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Created 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Created 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-api-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Created 
+ Container edxso-test-monitoring-5eeca53754-api-1 Created 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Created 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Creating 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Created 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-db-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Started 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Started 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Started 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Started 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Started 
+ Container edxso-test-monitoring-5eeca53754-db-1 Started 
+ Container edxso-test-monitoring-5eeca53754-db-1 Waiting 
+ Container edxso-test-monitoring-5eeca53754-db-1 Healthy 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Started 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Waiting 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Waiting 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Exited 
+ Container edxso-test-monitoring-5eeca53754-api-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Exited 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-api-1 Started 
+ Container edxso-test-monitoring-5eeca53754-api-1 Waiting 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Started 
+ Container edxso-test-monitoring-5eeca53754-api-1 Healthy 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Started 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Waiting 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Waiting 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Exited 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Healthy 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Started 
+COMMAND: verify published ports and anonymous endpoint access
+SERVICE          STATUS                        PORTS
+alert-receiver   Up About a minute             
+alertmanager     Up About a minute             9093/tcp
+api              Up About a minute (healthy)   
+db               Up About a minute (healthy)   5432/tcp
+edge             Up About a minute (healthy)   127.0.0.1:18446->8080/tcp
+grafana          Up About a minute             127.0.0.1:18447->3000/tcp
+prometheus       Up About a minute             9090/tcp
+redis            Up About a minute (healthy)   6379/tcp
+synthetic        Up 54 seconds                 
+worker           Up About a minute (healthy)   
+PRIVATE_ACCESS edge_metrics=404 grafana_anonymous=401
+BASELINE: browser journey succeeded; api_ready=true; timestamp=2026-12-29T13:19:11.1511853+00:00
+{"scenario":"grafana_dashboard_screenshot","timestamp":"2026-12-29T13:19:24.717Z","output":"docs/evidence/g3/dashboard-baseline.png","result":"CAPTURED"}
+COMMAND: build API frontend with fictional incorrect localhost generation URL
+ Image edxso-test-monitoring-5eeca53754-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.60kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.10kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 183.81kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build 5/8] COPY apps ./apps
+#7 CACHED
+
+#8 [stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#8 CACHED
+
+#9 [stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#9 CACHED
+
+#10 [build 7/8] RUN npm run build
+#10 CACHED
+
+#11 [build 3/8] COPY package*.json ./
+#11 CACHED
+
+#12 [stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#12 CACHED
+
+#13 [stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#13 CACHED
+
+#14 [stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#14 CACHED
+
+#15 [stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#15 CACHED
+
+#16 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#16 CACHED
+
+#17 [stage-1 3/9] WORKDIR /srv/app
+#17 CACHED
+
+#18 [build 2/8] WORKDIR /srv/app
+#18 CACHED
+
+#19 [build 6/8] COPY packages/db ./packages/db
+#19 CACHED
+
+#20 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#20 CACHED
+
+#21 [stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:e4dca263615e97c0628bee7961cb2614d60aa9007430e3e41a20502b5be94fbe 0.0s done
+#22 exporting config sha256:3bb4e011a51ee8ae5abcaebb936f05451a90bc27279d0f7ef4af4faf7d5c47fe
+#22 exporting config sha256:3bb4e011a51ee8ae5abcaebb936f05451a90bc27279d0f7ef4af4faf7d5c47fe 0.0s done
+#22 exporting attestation manifest sha256:d984bf967e3d202d8df8898dc716c3470005431cd78ddd05f1715e8ef224dd80 0.0s done
+#22 exporting manifest list sha256:afaee7265955b077993762044657cf1068e15138eb755f0ccd3d69ecb1ac8f69 0.0s done
+#22 naming to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest done
+#22 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest 0.0s done
+#22 DONE 0.1s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.2s
+ Image edxso-test-monitoring-5eeca53754-api Built 
+INCIDENT_ACTIVATION: 2026-12-29T13:19:27.8144130+00:00; starting isolated wrong-frontend deployment
+ Container edxso-test-monitoring-5eeca53754-api-1 Recreate 
+ Container edxso-test-monitoring-5eeca53754-api-1 Recreated 
+ Container edxso-test-monitoring-5eeca53754-api-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-api-1 Started 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Recreate 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Recreated 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Started 
+SERVED_BAD_GENERATION_URL_PRESENT=true
+SYNTHETIC_FAILURE: {"time":"2026-12-29T13:20:31.709Z","service":"synthetic","event":"journey_failed","step":"generate"}
+ALERT_DELIVERY: {"time":"2026-12-29T13:21:14.148Z","service":"alert-receiver","event":"alert","name":"SyntheticJourneyFailed","status":"firing"}; delivery_seconds=106.33
+ALERT_FIRING_OBSERVED: 2026-12-29T13:21:14.5451722+00:00; detection_seconds=106.73; api_ready=true; synthetic_step=generate
+{"scenario":"grafana_dashboard_screenshot","timestamp":"2026-12-29T13:21:24.324Z","output":"docs/evidence/g3/alert-firing.png","result":"CAPTURED"}
+COMMAND: rebuild and restore correct same-origin frontend
+ Image edxso-test-monitoring-5eeca53754-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.58kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.10kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.26kB 0.0s done
+#5 DONE 0.0s
+
+#7 [stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#7 CACHED
+
+#8 [build 2/8] WORKDIR /srv/app
+#8 CACHED
+
+#9 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [stage-1 3/9] WORKDIR /srv/app
+#10 CACHED
+
+#11 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#11 CACHED
+
+#12 [build 7/8] RUN npm run build
+#12 CACHED
+
+#13 [stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#13 CACHED
+
+#14 [stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#14 CACHED
+
+#15 [build 3/8] COPY package*.json ./
+#15 CACHED
+
+#16 [stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#16 CACHED
+
+#17 [stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#17 CACHED
+
+#18 [stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#18 CACHED
+
+#19 [build 6/8] COPY packages/db ./packages/db
+#19 CACHED
+
+#20 [build 5/8] COPY apps ./apps
+#20 CACHED
+
+#21 [stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:8c74c528cbaa5f3e3d07dfda2093604880bfb5ddfd232959c3a67be7b06e8b7a 0.0s done
+#22 exporting config sha256:efcb0521237e6b992e79b2a895f1f4e1aa5adaed68a3c895b946762665101317 0.0s done
+#22 exporting attestation manifest sha256:5043b8dedcfadc4fd79a965a35ab390c8c5d1e13843b638598a08335e3d7b981
+#22 exporting attestation manifest sha256:5043b8dedcfadc4fd79a965a35ab390c8c5d1e13843b638598a08335e3d7b981 0.1s done
+#22 exporting manifest list sha256:f68b682d6132cc73d402a9de2acb6007bfc6b523c7f3d11307708a1b2f5395de 0.0s done
+#22 naming to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest
+#22 naming to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest done
+#22 unpacking to docker.io/library/edxso-test-monitoring-5eeca53754-api:latest 0.0s done
+#22 DONE 0.4s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.3s
+ Image edxso-test-monitoring-5eeca53754-api Built 
+ Container edxso-test-monitoring-5eeca53754-api-1 Recreate 
+ Container edxso-test-monitoring-5eeca53754-api-1 Recreated 
+ Container edxso-test-monitoring-5eeca53754-api-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-api-1 Started 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Recreate 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Recreated 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Starting 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Started 
+ALERT_RESOLUTION_DELIVERY: {"time":"2026-12-29T13:23:04.134Z","service":"alert-receiver","event":"alert","name":"SyntheticJourneyFailed","status":"resolved"}
+RECOVERY_JOURNEY: {"time":"2026-12-29T13:22:37.725Z","service":"synthetic","event":"journey_succeeded","jobId":"30842d52-f8de-44b0-843e-12ddcb9eb2f4","requestId":"5e1bd81e-bb3f-4784-84f5-0791d76547b2"}
+CORRELATED_EVENT: {"time":"2026-12-29T13:22:02.669Z","service":"api","event":"job_accepted","requestId":"5e1bd81e-bb3f-4784-84f5-0791d76547b2","jobId":"30842d52-f8de-44b0-843e-12ddcb9eb2f4"}
+CORRELATED_EVENT: {"time":"2026-12-29T13:22:03.955Z","service":"worker","event":"job_started","jobId":"30842d52-f8de-44b0-843e-12ddcb9eb2f4","generation":1,"fence":"1"}
+CORRELATED_EVENT: {"time":"2026-12-29T13:22:33.959Z","service":"worker","event":"job_completed","jobId":"30842d52-f8de-44b0-843e-12ddcb9eb2f4","generation":1,"fence":"1"}
+RECOVERY: 2026-12-29T13:23:07.7988397+00:00; synthetic_success=true; alert_resolved=true; api_ready=true
+INCIDENT DRILL PASS
+COMMAND: docker compose -p edxso-test-monitoring-5eeca53754 down --volumes (only disposable drill resources)
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-alertmanager-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-prometheus-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-redis-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-grafana-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-alert-receiver-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-worker-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-synthetic-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-edge-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-api-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-api-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-api-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-api-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-migrate-1 Removed 
+ Container edxso-test-monitoring-5eeca53754-db-1 Stopping 
+ Container edxso-test-monitoring-5eeca53754-db-1 Stopped 
+ Container edxso-test-monitoring-5eeca53754-db-1 Removing 
+ Container edxso-test-monitoring-5eeca53754-db-1 Removed 
+ Network edxso-test-monitoring-5eeca53754_private Removing 
+ Network edxso-test-monitoring-5eeca53754_ops Removing 
+ Network edxso-test-monitoring-5eeca53754_frontend Removing 
+ Volume edxso-test-monitoring-5eeca53754_prometheus_data Removing 
+ Volume edxso-test-monitoring-5eeca53754_pg_data Removing 
+ Volume edxso-test-monitoring-5eeca53754_redis_data Removing 
+ Network edxso-test-monitoring-5eeca53754_monitor Removing 
+ Volume edxso-test-monitoring-5eeca53754_alertmanager_data Removing 
+ Volume edxso-test-monitoring-5eeca53754_grafana_data Removing 
+ Network edxso-test-monitoring-5eeca53754_origin Removing 
+ Volume edxso-test-monitoring-5eeca53754_prometheus_data Removed 
+ Volume edxso-test-monitoring-5eeca53754_pg_data Removed 
+ Volume edxso-test-monitoring-5eeca53754_grafana_data Removed 
+ Volume edxso-test-monitoring-5eeca53754_alertmanager_data Removed 
+ Volume edxso-test-monitoring-5eeca53754_redis_data Removed 
+ Network edxso-test-monitoring-5eeca53754_frontend Removed 
+ Network edxso-test-monitoring-5eeca53754_ops Removed 
+ Network edxso-test-monitoring-5eeca53754_private Removed 
+ Network edxso-test-monitoring-5eeca53754_monitor Removed 
+ Network edxso-test-monitoring-5eeca53754_origin Removed 
+ENVIRONMENT_RESTORED; LEGACY_VOLUME_PRESENT_AT_START=True; PRESERVATION_CHECK=PASS

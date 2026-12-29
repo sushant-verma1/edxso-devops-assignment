@@ -1,0 +1,1 @@
+{"scenario":"grafana_dashboard_screenshot","timestamp":"2026-12-29T12:43:04.995Z","output":"docs/evidence/g3/dashboard-attempt-1.png","result":"CAPTURED"}

@@ -1,0 +1,6 @@
+TIMESTAMP: 2026-12-29T18:13:44.9217344+05:30
+{"time":"2026-12-29T12:42:59.536Z","service":"api","event":"job_accepted","jobId":"518b3445-703e-435b-a077-02fce2fcd7e1","requestId":"8811c49a-c526-4a2f-88cf-695292993b2f"}
+{"time":"2026-12-29T12:43:00.547Z","service":"worker","event":"job_started","jobId":"518b3445-703e-435b-a077-02fce2fcd7e1","requestId":null}
+{"time":"2026-12-29T12:43:30.553Z","service":"worker","event":"job_completed","jobId":"518b3445-703e-435b-a077-02fce2fcd7e1","requestId":null}
+{"time":"2026-12-29T12:43:34.623Z","service":"synthetic","event":"journey_succeeded","jobId":"518b3445-703e-435b-a077-02fce2fcd7e1","requestId":"8811c49a-c526-4a2f-88cf-695292993b2f"}
+CORRELATION PASS

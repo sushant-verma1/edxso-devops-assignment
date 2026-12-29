@@ -1,0 +1,7 @@
+TIMESTAMP UTC: 2026-12-29T13:06:12.2543443+00:00
+COMMAND: GitHub releases/latest API (official prometheus repositories)
+prometheus tag=v3.17.0 published=12/11/2026 9:08:54 AM url=https://github.com/prometheus/prometheus/releases/tag/v3.17.0
+alertmanager tag=v0.35.1 published=11/24/2026 10:47:20 PM url=https://github.com/prometheus/alertmanager/releases/tag/v0.35.1
+COMMAND: Docker Hub Grafana official tag metadata
+13.4.1 updated=12/22/2026 8:56:04 AM
+tag 13.4.2 unavailable

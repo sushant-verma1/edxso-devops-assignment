@@ -1,0 +1,520 @@
+2026-12-29T13:07:19Z	INFO	[vulndb] Need to update DB
+2026-12-29T13:07:19Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-29T13:07:19Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T13:07:38Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T13:07:38Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T13:08:00Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-29T13:08:00Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=29
+2026-12-29T13:08:00Z	INFO	Number of language-specific files	num=16
+2026-12-29T13:08:00Z	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-29T13:08:00Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┐
+│                                      Target                                      │   Type   │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ edxso-grafana:candidate (alpine 3.24.4)                                          │  alpine  │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/bin/grafana                                                    │ gobinary │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_dataso- │ gobinary │        6        │
+│ urce_linux_amd64                                                                 │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/elasticsearch/gpx_grafana_elasticsearch_- │ gobinary │        0        │
+│ datasource_linux_amd64                                                           │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_gra- │ gobinary │        5        │
+│ fana-azure-monitor-datasource_linux_amd64                                        │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafan- │ gobinary │        6        │
+│ a_postgresql_datasource_linux_amd64                                              │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana- │ gobinary │        6        │
+│ -pyroscope-datasource_linux_amd64                                                │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource- │ gobinary │        6        │
+│ _linux_amd64                                                                     │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_lin- │ gobinary │        6        │
+│ ux_amd64                                                                         │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_a- │ gobinary │        6        │
+│ md64                                                                             │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux- │ gobinary │        6        │
+│ _amd64                                                                           │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux- │ gobinary │        6        │
+│ _amd64                                                                           │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource- │ gobinary │        6        │
+│ _linux_amd64                                                                     │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-dataso- │ gobinary │        6        │
+│ urce_linux_amd64                                                                 │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_- │ gobinary │        6        │
+│ datasource_linux_amd64                                                           │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux- │ gobinary │        8        │
+│ _amd64                                                                           │          │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_lin- │ gobinary │        6        │
+│ ux_amd64                                                                         │          │                 │
+└──────────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+usr/share/grafana/data/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64 (gobinary)
+==========================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasource_linux_amd64 (gobinary)
+===================================================================================================================================
+Total: 5 (HIGH: 5, CRITICAL: 0)
+
+┌─────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│ Library │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├─────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ stdlib  │ CVE-2026-97044 │ HIGH     │ fixed  │ v1.27.4           │ 1.26.12, 1.27.5 │ net/http: golang: golang: Denial of Service via unrestricted │
+│         │                │          │        │                   │                 │ DNS label length in...                                       │
+│         │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+│         ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│         │                │          │        │                   │                 │ header could ...                                             │
+│         │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│         ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│         │                │          │        │                   │                 │ file name ...                                                │
+│         │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│         ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│         │                │          │        │                   │                 │ (always se ...                                               │
+│         │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│         ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│         │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│         │                │          │        │                   │                 │ the content ......                                           │
+│         │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└─────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64 (gobinary)
+=============================================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.4           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linux_amd64 (gobinary)
+===========================================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64 (gobinary)
+======================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64 (gobinary)
+==================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64 (gobinary)
+==============================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64 (gobinary)
+================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64 (gobinary)
+================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64 (gobinary)
+======================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64 (gobinary)
+==========================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64 (gobinary)
+================================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64 (gobinary)
+================================================================================================
+Total: 8 (HIGH: 8, CRITICAL: 0)
+
+┌──────────────────────────┬────────────────┬──────────┬────────┬──────────────────────────────────────┬──────────────────────┬──────────────────────────────────────────────────────────────┐
+│         Library          │ Vulnerability  │ Severity │ Status │          Installed Version           │    Fixed Version     │                            Title                             │
+├──────────────────────────┼────────────────┼──────────┼────────┼──────────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ github.com/grafana/tempo │ CVE-2026-21728 │ HIGH     │ fixed  │ v1.5.1-0.20260910130453-bcfe9f230c1d │ 2.8.4, 2.9.2, 2.10.2 │ grafana/tempo: Tempo: Denial of Service via large queries    │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-21728                   │
+│                          ├────────────────┤          │        │                                      ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-28377 │          │        │                                      │ 2.10.3               │ Grafana Tempo: Grafana Tempo: Information disclosure of S3   │
+│                          │                │          │        │                                      │                      │ encryption key via status...                                 │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-28377                   │
+├──────────────────────────┼────────────────┤          │        ├──────────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net         │ CVE-2026-97044 │          │        │ v0.62.0                              │ 0.64.0               │ net/http: golang: golang: Denial of Service via unrestricted │
+│                          │                │          │        │                                      │                      │ DNS label length in...                                       │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────────────┤                │          │        ├──────────────────────────────────────┼──────────────────────┤                                                              │
+│ stdlib                   │                │          │        │ v1.27.3                              │ 1.26.12, 1.27.5      │                                                              │
+│                          │                │          │        │                                      │                      │                                                              │
+│                          │                │          │        │                                      │                      │                                                              │
+│                          ├────────────────┤          │        │                                      │                      ├──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-97048 │          │        │                                      │                      │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                          │                │          │        │                                      │                      │ header could ...                                             │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                          ├────────────────┤          │        │                                      │                      ├──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-97049 │          │        │                                      │                      │ A Content-Disposition header containing a small field and/or │
+│                          │                │          │        │                                      │                      │ file name ...                                                │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                          ├────────────────┤          │        │                                      ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-97050 │          │        │                                      │ 1.27.5               │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                          │                │          │        │                                      │                      │ (always se ...                                               │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                          ├────────────────┤          │        │                                      ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-97053 │          │        │                                      │ 1.26.12, 1.27.5      │ Under certain circumstances, an HTTPS proxy could observe    │
+│                          │                │          │        │                                      │                      │ the content ......                                           │
+│                          │                │          │        │                                      │                      │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────────────┴────────────────┴──────────┴────────┴──────────────────────────────────────┴──────────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/share/grafana/data/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64 (gobinary)
+==================================================================================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.62.0           │ 0.64.0          │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │                 │ DNS label length in...                                       │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+├──────────────────┤                │          │        ├───────────────────┼─────────────────┤                                                              │
+│ stdlib           │                │          │        │ v1.27.3           │ 1.26.12, 1.27.5 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  │                │          │        │                   │                 │                                                              │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97048 │          │        │                   │                 │ A maliciously-crafted Content-Type or Content-Disposition    │
+│                  │                │          │        │                   │                 │ header could ...                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97048                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97049 │          │        │                   │                 │ A Content-Disposition header containing a small field and/or │
+│                  │                │          │        │                   │                 │ file name ...                                                │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97049                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97050 │          │        │                   │ 1.27.5          │ When using the ReportErrorsWithLegacySemantics(true) option  │
+│                  │                │          │        │                   │                 │ (always se ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97050                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97053 │          │        │                   │ 1.26.12, 1.27.5 │ Under certain circumstances, an HTTPS proxy could observe    │
+│                  │                │          │        │                   │                 │ the content ......                                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-97053                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘

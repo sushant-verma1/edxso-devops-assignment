@@ -1,0 +1,11 @@
+TIMESTAMP UTC: 2026-12-29T13:33:27.8020841+00:00
+COMMAND: Grafana official plugin versions API
+
+version commit                                   createdAt              status
+------- ------                                   ---------              ------
+13.3.2  6448787d9fd564f5b8c7b257185d68b5a16bb846 12/2/2026 8:49:59 PM   active
+13.3.1  1885955b479c3842d14848a3d3383a3ad1d13f0f 12/2/2026 10:14:45 AM  active
+13.3.0  1125f1f7c298c4dac2924e1024c44eb7c885187c 11/24/2026 2:16:02 PM  active
+13.2.7  69f620a7ca54c852d3fa8b88084f9e0a12ab4dd0 11/18/2026 11:05:04 PM active
+13.2.6  4911ab97610c140ef26f571eea63da95aa8b2e0c 11/11/2026 1:36:42 PM  active
+

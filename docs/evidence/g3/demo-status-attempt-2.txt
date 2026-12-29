@@ -1,0 +1,16 @@
+TIMESTAMP UTC: 2026-12-29T13:27:22.1137576+00:00
+COMMAND: local monitoring compose ps
+SERVICE          STATUS                    PORTS
+alert-receiver   Up 43 seconds             
+alertmanager     Up 43 seconds             9093/tcp
+api              Up 39 seconds (healthy)   
+db               Up 44 seconds (healthy)   5432/tcp
+edge             Up 28 seconds (healthy)   127.0.0.1:18431->8080/tcp
+grafana          Up 42 seconds             127.0.0.1:18432->3000/tcp
+prometheus       Up 43 seconds             9090/tcp
+redis            Up 44 seconds (healthy)   6379/tcp
+synthetic        Up 22 seconds             
+worker           Up 39 seconds (healthy)   
+COMMAND: inspect legacy and active volume names
+edxso-local_pg_data
+edxso-phase2_pg_data

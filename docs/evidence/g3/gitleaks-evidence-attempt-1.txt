@@ -1,0 +1,2 @@
+1:47PM INF scanned ~1742295 bytes (1.74 MB) in 699ms
+1:47PM WRN leaks found: 2

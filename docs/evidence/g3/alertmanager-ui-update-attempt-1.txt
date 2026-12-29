@@ -1,0 +1,9 @@
+
+added 6 packages, removed 36 packages, changed 8 packages, and audited 155 packages in 5s
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.

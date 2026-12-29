@@ -1,0 +1,326 @@
+TIMESTAMP: 2026-12-29T18:06:26.0437948+05:30
+PROJECT: edxso-test-probe-db-48abf1d778; ORIGIN: http://localhost:18445; GROUP: probe-db; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=2
+COMMAND: git rev-parse HEAD
+04a4f96205222abd8d5833f37142791fb25608b1
+COMMAND: git status --short
+ M apps/api/server.mjs
+ M apps/worker/worker.mjs
+ M checkpoint.md
+ M packages/db/migrate.mjs
+ M tests/integration/run-isolated.ps1
+?? docs/evidence/g3/
+?? packages/db/migrations/007.sql
+?? tests/integration/probe-db.mjs
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-probe-db-48abf1d778 up -d --build
+ Image edxso-test-probe-db-48abf1d778-db Building 
+ Image edxso-test-probe-db-48abf1d778-redis Building 
+ Image edxso-test-probe-db-48abf1d778-migrate Building 
+ Image edxso-test-probe-db-48abf1d778-api Building 
+ Image edxso-test-probe-db-48abf1d778-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.52kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 DONE 0.0s
+
+#3 [redis internal] load build definition from Dockerfile
+#3 transferring dockerfile: 229B done
+#3 DONE 0.0s
+
+#4 [worker internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#4 DONE 0.0s
+
+#5 [db internal] load build definition from Dockerfile
+#5 transferring dockerfile: 539B done
+#5 DONE 0.1s
+
+#6 [worker internal] load .dockerignore
+#6 transferring context: 180B done
+#6 DONE 0.0s
+
+#7 [worker internal] load build context
+#7 DONE 0.0s
+
+#8 [worker build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#8 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#8 DONE 0.1s
+
+#6 [db internal] load .dockerignore
+#6 transferring context: 180B done
+#6 DONE 0.0s
+
+#9 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#9 DONE 0.0s
+
+#10 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#10 DONE 0.0s
+
+#11 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#11 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#11 DONE 0.1s
+
+#12 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#12 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#12 DONE 0.0s
+
+#13 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#13 CACHED
+
+#14 [db] exporting to image
+#14 exporting layers
+#14 ...
+
+#15 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#15 CACHED
+
+#7 [migrate internal] load build context
+#7 transferring context: 22.47kB 0.0s done
+#7 DONE 0.1s
+
+#16 [worker build 3/8] COPY package*.json ./
+#16 CACHED
+
+#17 [worker build 2/8] WORKDIR /srv/app
+#17 CACHED
+
+#18 [worker build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#18 CACHED
+
+#14 [db] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:6865289a5b4041477e0cfe6bfccd95c7c0fd2e6ec362f4d0c1fbfa18bfd82ce1 0.0s done
+#14 exporting config sha256:cd2f2016eb4c023241ee1b115cc4ce72abb39465168a45b5a4a00c6054bf8394 0.0s done
+#14 exporting attestation manifest sha256:bd380c14c1f97d76bb19ea5eced13fa3e1175d576bffd909c56c5b978a1c0422
+#14 ...
+
+#19 [worker build 5/8] COPY apps ./apps
+#19 DONE 0.1s
+
+#14 [db] exporting to image
+#14 exporting attestation manifest sha256:bd380c14c1f97d76bb19ea5eced13fa3e1175d576bffd909c56c5b978a1c0422 0.1s done
+#14 exporting manifest list sha256:c823566b416e6ae2f4dfe37fb8449c046e998679a32f63f8333fbcc76f711545 0.0s done
+#14 naming to docker.io/library/edxso-test-probe-db-48abf1d778-db:latest
+#14 naming to docker.io/library/edxso-test-probe-db-48abf1d778-db:latest 0.0s done
+#14 unpacking to docker.io/library/edxso-test-probe-db-48abf1d778-db:latest 0.0s done
+#14 DONE 0.3s
+
+#20 [worker build 6/8] COPY packages/db ./packages/db
+#20 DONE 0.1s
+
+#21 [redis] exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:f1336f3fd6e8dfa6535b1a51e97964c9b34a3e186a52338ef4f31bcbb91fa49d 0.0s done
+#21 exporting config sha256:312220f882fb56fbe1de35cc74bf71398cd889185044a345a709d46f06d16cc2 0.0s done
+#21 exporting attestation manifest sha256:b4dbe194b9990103e2b33fa471de3ee214d47e6094a69e6b67f0505e02ed6b3f 0.1s done
+#21 exporting manifest list sha256:adeecf46b0586a174169cb5f22e5f3b1bb7186d4671b0cfced764c1c27d52c5f 0.0s done
+#21 naming to docker.io/library/edxso-test-probe-db-48abf1d778-redis:latest done
+#21 unpacking to docker.io/library/edxso-test-probe-db-48abf1d778-redis:latest 0.0s done
+#21 DONE 0.3s
+
+#22 [worker build 7/8] RUN npm run build
+#22 ...
+
+#23 [redis] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [db] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#22 [worker build 7/8] RUN npm run build
+#22 0.491 
+#22 0.491 > edxso-phase-zero@0.0.0 build
+#22 0.491 > vite build --config apps/web/vite.config.mjs
+#22 0.491 
+#22 0.923 vite v8.4.6 building client environment for production...
+#22 0.941 transforming...
+#22 1.068 ✓ 15 modules transformed.
+#22 1.139 rendering chunks...
+#22 1.243 computing gzip size...
+#22 1.248 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#22 1.248 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#22 1.248 dist/web/assets/index-BOawanpP.js   227.18 kB │ gzip: 71.38 kB
+#22 1.248 
+#22 1.250 ✓ built in 325ms
+#22 DONE 1.3s
+
+#25 [worker build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#25 9.318 
+#25 9.318 removed 56 packages in 9s
+#25 DONE 9.4s
+
+#26 [worker stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#26 CACHED
+
+#27 [worker stage-1 3/9] WORKDIR /srv/app
+#27 CACHED
+
+#28 [worker stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#28 CACHED
+
+#29 [worker stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#29 CACHED
+
+#28 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#28 CACHED
+
+#26 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#26 CACHED
+
+#27 [migrate stage-1 3/9] WORKDIR /srv/app
+#27 CACHED
+
+#30 [api stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#30 DONE 0.0s
+
+#31 [api stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#31 DONE 0.0s
+
+#32 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#32 DONE 0.0s
+
+#33 [worker stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#33 DONE 0.0s
+
+#34 [api] exporting to image
+#34 exporting layers 0.1s done
+#34 exporting manifest sha256:da25a503805f7dc7c41b94fcea258a32d51bf7ce89d270892c55cb81fd469cfb 0.0s done
+#34 exporting config sha256:63f8431aa51c5bc3dd6a41d3c2b1656c1739c4886af8f1749a9e2ca8bbfd2f2b 0.0s done
+#34 exporting attestation manifest sha256:3768fb13db68ff1988751c0192ac0ba30340ce2a77b14efbf83cd6aaecf00a1b 0.0s done
+#34 exporting manifest list sha256:0bcf10eba1f491e80d04cdfe89bc9079d4f9213a4df8d9ea76de4c8e535b5ebd
+#34 exporting manifest list sha256:0bcf10eba1f491e80d04cdfe89bc9079d4f9213a4df8d9ea76de4c8e535b5ebd 0.0s done
+#34 naming to docker.io/library/edxso-test-probe-db-48abf1d778-api:latest done
+#34 unpacking to docker.io/library/edxso-test-probe-db-48abf1d778-api:latest 0.1s done
+#34 DONE 0.4s
+
+#35 [worker] exporting to image
+#35 exporting layers 0.1s done
+#35 exporting manifest sha256:1075d7c9b8e7eb13c0de3a492669a267a66fe03bdcc4deacc1ea459e338bd028 0.0s done
+#35 exporting config sha256:ee21b9ff4e0d86a1a12e8c215693f195f3cbc2d0bdc1c71134885e3d7f3431c3 0.0s done
+#35 exporting attestation manifest sha256:d5d0aaf89746429e73adc5f37f5dddac429d7c239270c2bd34999793f54c10d0 0.0s done
+#35 exporting manifest list sha256:9b914cacfcd4743b3e166e6f04de615cef5cc8a60feada294e511e9f2bf7233f 0.0s done
+#35 naming to docker.io/library/edxso-test-probe-db-48abf1d778-worker:latest done
+#35 unpacking to docker.io/library/edxso-test-probe-db-48abf1d778-worker:latest 0.1s done
+#35 DONE 0.4s
+
+#36 [migrate] exporting to image
+#36 exporting layers 0.1s done
+#36 exporting manifest sha256:322f2db23f275218eda5f74e99c7d831825d6482e9da6307f6e1c95a347428ba 0.0s done
+#36 exporting config sha256:fea83b6cba1db5ce2894ea7f9cfe4c0cbce96775e362fd368dfdc14c0a4de75a 0.0s done
+#36 exporting attestation manifest sha256:ca5efb5c92481c5432f2567d368c8bda61dd5db2ebb62e4189350a7f3fd9daf2 0.0s done
+#36 exporting manifest list sha256:eb88ab287862f28cf3c787716ddb3043c8e9a1362aec27ace8852567aecb975a 0.0s done
+#36 naming to docker.io/library/edxso-test-probe-db-48abf1d778-migrate:latest done
+#36 unpacking to docker.io/library/edxso-test-probe-db-48abf1d778-migrate:latest 0.1s done
+#36 DONE 0.4s
+
+#37 [api] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.1s
+
+#39 [worker] resolving provenance for metadata file
+#39 DONE 0.0s
+ Image edxso-test-probe-db-48abf1d778-migrate Built 
+ Image edxso-test-probe-db-48abf1d778-api Built 
+ Image edxso-test-probe-db-48abf1d778-redis Built 
+ Image edxso-test-probe-db-48abf1d778-worker Built 
+ Image edxso-test-probe-db-48abf1d778-db Built 
+ Network edxso-test-probe-db-48abf1d778_frontend Creating 
+ Volume edxso-test-probe-db-48abf1d778_redis_data Creating 
+ Volume edxso-test-probe-db-48abf1d778_redis_data Creating 
+ Volume edxso-test-probe-db-48abf1d778_pg_data Creating 
+ Network edxso-test-probe-db-48abf1d778_frontend Creating 
+ Network edxso-test-probe-db-48abf1d778_origin Creating 
+ Volume edxso-test-probe-db-48abf1d778_pg_data Creating 
+ Network edxso-test-probe-db-48abf1d778_origin Creating 
+ Network edxso-test-probe-db-48abf1d778_private Creating 
+ Network edxso-test-probe-db-48abf1d778_private Creating 
+ Volume edxso-test-probe-db-48abf1d778_redis_data Created 
+ Volume edxso-test-probe-db-48abf1d778_redis_data Created 
+ Volume edxso-test-probe-db-48abf1d778_pg_data Created 
+ Volume edxso-test-probe-db-48abf1d778_pg_data Created 
+ Network edxso-test-probe-db-48abf1d778_frontend Created 
+ Network edxso-test-probe-db-48abf1d778_frontend Created 
+ Network edxso-test-probe-db-48abf1d778_origin Created 
+ Network edxso-test-probe-db-48abf1d778_origin Created 
+ Network edxso-test-probe-db-48abf1d778_private Created 
+ Network edxso-test-probe-db-48abf1d778_private Created 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Creating 
+ Container edxso-test-probe-db-48abf1d778-db-1 Creating 
+ Container edxso-test-probe-db-48abf1d778-db-1 Created 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Creating 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Created 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Created 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Creating 
+ Container edxso-test-probe-db-48abf1d778-api-1 Creating 
+ Container edxso-test-probe-db-48abf1d778-api-1 Created 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Creating 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Created 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Created 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Starting 
+ Container edxso-test-probe-db-48abf1d778-db-1 Starting 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Started 
+ Container edxso-test-probe-db-48abf1d778-db-1 Started 
+ Container edxso-test-probe-db-48abf1d778-db-1 Waiting 
+ Container edxso-test-probe-db-48abf1d778-db-1 Healthy 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Starting 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Started 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Waiting 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Waiting 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Exited 
+ Container edxso-test-probe-db-48abf1d778-api-1 Starting 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Exited 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Starting 
+ Container edxso-test-probe-db-48abf1d778-api-1 Started 
+ Container edxso-test-probe-db-48abf1d778-api-1 Waiting 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Started 
+ Container edxso-test-probe-db-48abf1d778-api-1 Healthy 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Starting 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Started 
+COMMAND: node tests/integration/probe-db.mjs
+{"scenario":"probe_scope_active_job_retention_and_terminal_cleanup","result":"PASS"}
+GROUP probe-db PASS
+COMMAND: docker compose -p edxso-test-probe-db-48abf1d778 down --volumes (only resources created by this run)
+ Container edxso-test-probe-db-48abf1d778-edge-1 Stopping 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Stopping 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Stopping 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Stopped 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Removing 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Stopped 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Removing 
+ Container edxso-test-probe-db-48abf1d778-worker-1 Removed 
+ Container edxso-test-probe-db-48abf1d778-redis-1 Removed 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Stopped 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Removing 
+ Container edxso-test-probe-db-48abf1d778-edge-1 Removed 
+ Container edxso-test-probe-db-48abf1d778-api-1 Stopping 
+ Container edxso-test-probe-db-48abf1d778-api-1 Stopped 
+ Container edxso-test-probe-db-48abf1d778-api-1 Removing 
+ Container edxso-test-probe-db-48abf1d778-api-1 Removed 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Stopping 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Stopped 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Removing 
+ Container edxso-test-probe-db-48abf1d778-migrate-1 Removed 
+ Container edxso-test-probe-db-48abf1d778-db-1 Stopping 
+ Container edxso-test-probe-db-48abf1d778-db-1 Stopped 
+ Container edxso-test-probe-db-48abf1d778-db-1 Removing 
+ Container edxso-test-probe-db-48abf1d778-db-1 Removed 
+ Volume edxso-test-probe-db-48abf1d778_redis_data Removing 
+ Network edxso-test-probe-db-48abf1d778_origin Removing 
+ Volume edxso-test-probe-db-48abf1d778_pg_data Removing 
+ Network edxso-test-probe-db-48abf1d778_private Removing 
+ Network edxso-test-probe-db-48abf1d778_frontend Removing 
+ Volume edxso-test-probe-db-48abf1d778_pg_data Removed 
+ Volume edxso-test-probe-db-48abf1d778_redis_data Removed 
+ Network edxso-test-probe-db-48abf1d778_origin Removed 
+ Network edxso-test-probe-db-48abf1d778_private Removed 
+ Network edxso-test-probe-db-48abf1d778_frontend Removed 
+ENVIRONMENT_RESTORED PASS

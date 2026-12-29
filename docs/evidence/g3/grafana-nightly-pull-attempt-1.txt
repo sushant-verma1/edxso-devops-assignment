@@ -1,0 +1,40 @@
+nightly: Pulling from grafana/grafana
+66819c1d210b: Pulling fs layer
+c4f21370b0a7: Pulling fs layer
+14890f01d343: Pulling fs layer
+e7fbb263b55a: Pulling fs layer
+0e3798249f4d: Pulling fs layer
+db8e283872e6: Pulling fs layer
+0ec77b13e96a: Pulling fs layer
+3a73da052554: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+ccad8fd3f91a: Pulling fs layer
+22bff74bce4f: Pulling fs layer
+40cda0ceb520: Pulling fs layer
+4f4fb700ef54: Already exists
+c4f21370b0a7: Download complete
+40cda0ceb520: Download complete
+66819c1d210b: Download complete
+ccad8fd3f91a: Download complete
+14890f01d343: Download complete
+22bff74bce4f: Download complete
+0e3798249f4d: Download complete
+0ec77b13e96a: Download complete
+0ec77b13e96a: Pull complete
+3a73da052554: Download complete
+3a73da052554: Pull complete
+c4f21370b0a7: Pull complete
+40cda0ceb520: Pull complete
+22bff74bce4f: Pull complete
+e7fbb263b55a: Download complete
+db8e283872e6: Download complete
+db8e283872e6: Pull complete
+ccad8fd3f91a: Pull complete
+14890f01d343: Pull complete
+0e3798249f4d: Pull complete
+e7fbb263b55a: Pull complete
+4f4fb700ef54: Pull complete
+66819c1d210b: Pull complete
+Digest: sha256:0b9be0538da88c62b90b1fec890dba5a4f163ca0f86d0322e8bd4b3855751e0d
+Status: Downloaded newer image for grafana/grafana:nightly
+docker.io/grafana/grafana:nightly

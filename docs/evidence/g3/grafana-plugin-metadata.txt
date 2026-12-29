@@ -1,0 +1,127 @@
+Unable to find image 'golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa' locally
+docker.io/library/golang@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa: Pulling from library/golang
+Digest: sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+Status: Downloaded newer image for golang@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+/data/plugin: go1.27.3
+	path	github.com/grafana/grafana-prometheus-datasource/pkg
+	mod	github.com/grafana/grafana-prometheus-datasource	v0.0.0-20261202203803-6448787d9fd5	
+	dep	github.com/andybalholm/brotli	v1.2.8	[module checksum omitted]
+	dep	github.com/apache/arrow-go/v18	v18.9.0	[module checksum omitted]
+	dep	github.com/beorn7/perks	v1.0.1	[module checksum omitted]
+	dep	github.com/cenkalti/backoff/v5	v5.0.3	[module checksum omitted]
+	dep	github.com/cespare/xxhash/v2	v2.3.0	[module checksum omitted]
+	dep	github.com/cheekybits/genny	v1.0.0	[module checksum omitted]
+	dep	github.com/clipperhouse/displaywidth	v0.11.0	[module checksum omitted]
+	dep	github.com/clipperhouse/uax29/v2	v2.7.0	[module checksum omitted]
+	dep	github.com/dennwc/varint	v1.0.0	[module checksum omitted]
+	dep	github.com/emicklei/go-restful/v3	v3.14.0	[module checksum omitted]
+	dep	github.com/fatih/color	v1.19.0	[module checksum omitted]
+	dep	github.com/fxamacker/cbor/v2	v2.9.6	[module checksum omitted]
+	dep	github.com/go-logr/logr	v1.4.4	[module checksum omitted]
+	dep	github.com/go-logr/stdr	v1.2.2	[module checksum omitted]
+	dep	github.com/go-openapi/jsonpointer	v1.0.2	[module checksum omitted]
+	dep	github.com/go-openapi/jsonreference	v1.0.3	[module checksum omitted]
+	dep	github.com/go-openapi/swag/conv	v0.29.2	[module checksum omitted]
+	dep	github.com/go-openapi/swag/jsonutils	v0.29.2	[module checksum omitted]
+	dep	github.com/go-openapi/swag/pools	v0.29.2	[module checksum omitted]
+	dep	github.com/go-openapi/swag/typeutils	v0.29.2	[module checksum omitted]
+	dep	github.com/goccy/go-json	v0.12.0	[module checksum omitted]
+	dep	github.com/gogo/googleapis	v1.4.1	[module checksum omitted]
+	dep	github.com/gogo/protobuf	v1.3.2	[module checksum omitted]
+	dep	github.com/golang/protobuf	v1.5.4	[module checksum omitted]
+	dep	github.com/google/flatbuffers	v25.12.19+incompatible	[module checksum omitted]
+	dep	github.com/google/gnostic-models	v0.7.1	[module checksum omitted]
+	dep	github.com/google/go-cmp	v0.7.0	[module checksum omitted]
+	dep	github.com/google/uuid	v1.6.0	[module checksum omitted]
+	dep	github.com/grafana/dskit	v0.0.0-20261104230502-5490ebb9aba4	[module checksum omitted]
+	dep	github.com/grafana/grafana-plugin-sdk-go	v0.302.0	[module checksum omitted]
+	dep	github.com/grafana/grafana-prometheus-datasource/pkg/promlib	v0.0.22
+	=>	./pkg/promlib	(devel)	
+	
+	dep	github.com/grafana/grafana/apps/scope	v0.0.0-20261106150213-2ec4c98d1619	[module checksum omitted]
+	dep	github.com/grafana/grafana/pkg/apimachinery	v0.0.0-20260930131954-55e5c6f545c0	[module checksum omitted]
+	dep	github.com/grafana/otel-profiling-go	v0.7.0	[module checksum omitted]
+	dep	github.com/grafana/pyroscope-go/godeltaprof	v0.1.12	[module checksum omitted]
+	dep	github.com/grafana/regexp	v0.0.0-20250905093917-f7b3be9d1853	[module checksum omitted]
+	dep	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus	v1.1.1	[module checksum omitted]
+	dep	github.com/grpc-ecosystem/go-grpc-middleware/v2	v2.3.4	[module checksum omitted]
+	dep	github.com/grpc-ecosystem/grpc-gateway/v2	v2.33.0	[module checksum omitted]
+	dep	github.com/hashicorp/go-hclog	v1.6.3	[module checksum omitted]
+	dep	github.com/hashicorp/go-plugin	v1.8.0	[module checksum omitted]
+	dep	github.com/hashicorp/yamux	v0.1.2	[module checksum omitted]
+	dep	github.com/jaegertracing/jaeger-idl	v0.14.0	[module checksum omitted]
+	dep	github.com/json-iterator/go	v1.1.12	[module checksum omitted]
+	dep	github.com/jszwedko/go-datemath	v0.1.1-0.20260113213115-7f666eef0523	[module checksum omitted]
+	dep	github.com/klauspost/compress	v1.20.3	[module checksum omitted]
+	dep	github.com/klauspost/cpuid/v2	v2.4.2	[module checksum omitted]
+	dep	github.com/mattetti/filebuffer	v1.0.1	[module checksum omitted]
+	dep	github.com/mattn/go-colorable	v0.1.16	[module checksum omitted]
+	dep	github.com/mattn/go-isatty	v0.0.24	[module checksum omitted]
+	dep	github.com/mattn/go-runewidth	v0.0.31	[module checksum omitted]
+	dep	github.com/modern-go/concurrent	v0.0.0-20180306012644-bacd9c7ef1dd	[module checksum omitted]
+	dep	github.com/modern-go/reflect2	v1.0.3-0.20250322232337-35a7c28c31ee	[module checksum omitted]
+	dep	github.com/munnerz/goautoneg	v0.0.0-20191010083416-a7dc8b61c822	[module checksum omitted]
+	dep	github.com/oklog/run	v1.2.0	[module checksum omitted]
+	dep	github.com/olekukonko/cat	v0.0.0-20250911104152-50322a0618f6	[module checksum omitted]
+	dep	github.com/olekukonko/errors	v1.3.0	[module checksum omitted]
+	dep	github.com/olekukonko/ll	v0.1.9	[module checksum omitted]
+	dep	github.com/olekukonko/tablewriter	v1.1.5	[module checksum omitted]
+	dep	github.com/pandatix/go-abnf	v0.5.5	[module checksum omitted]
+	dep	github.com/patrickmn/go-cache	v2.1.0+incompatible	[module checksum omitted]
+	dep	github.com/pierrec/lz4/v4	v4.1.33	[module checksum omitted]
+	dep	github.com/prometheus/client_golang	v1.25.0	[module checksum omitted]
+	dep	github.com/prometheus/client_model	v0.6.3	[module checksum omitted]
+	dep	github.com/prometheus/common	v0.74.0	[module checksum omitted]
+	dep	github.com/prometheus/procfs	v0.23.0	[module checksum omitted]
+	dep	github.com/prometheus/prometheus	v0.315.1	[module checksum omitted]
+	dep	github.com/stretchr/objx	v0.8.0	[module checksum omitted]
+	dep	github.com/stretchr/testify	v1.12.1	[module checksum omitted]
+	dep	github.com/x448/float16	v0.8.4	[module checksum omitted]
+	dep	github.com/zeebo/xxh3	v1.1.0	[module checksum omitted]
+	dep	go.opentelemetry.io/auto/sdk	v1.2.1	[module checksum omitted]
+	dep	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc	v0.72.0	[module checksum omitted]
+	dep	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace	v0.72.0	[module checksum omitted]
+	dep	go.opentelemetry.io/contrib/propagators/jaeger	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/contrib/samplers/jaegerremote	v0.38.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel/exporters/otlp/otlptrace	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel/log	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel/metric	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel/sdk	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/otel/trace	v1.47.0	[module checksum omitted]
+	dep	go.opentelemetry.io/proto/otlp	v1.11.1	[module checksum omitted]
+	dep	go.uber.org/atomic	v1.12.0	[module checksum omitted]
+	dep	go.yaml.in/yaml/v2	v2.4.5	[module checksum omitted]
+	dep	go.yaml.in/yaml/v3	v3.0.5	[module checksum omitted]
+	dep	golang.org/x/exp	v0.0.0-20261014143641-f0251eb4aa3e	[module checksum omitted]
+	dep	golang.org/x/net	v0.63.0	[module checksum omitted]
+	dep	golang.org/x/sync	v0.25.0	[module checksum omitted]
+	dep	golang.org/x/sys	v0.50.0	[module checksum omitted]
+	dep	golang.org/x/text	v0.44.0	[module checksum omitted]
+	dep	google.golang.org/genproto/googleapis/api	v0.0.0-20261026165753-2ffab32bce7e	[module checksum omitted]
+	dep	google.golang.org/genproto/googleapis/rpc	v0.0.0-20261104224025-d1e00e9f33ab	[module checksum omitted]
+	dep	google.golang.org/grpc	v1.85.0	[module checksum omitted]
+	dep	google.golang.org/protobuf	v1.36.12	[module checksum omitted]
+	dep	gopkg.in/inf.v0	v0.9.1	[module checksum omitted]
+	dep	k8s.io/apimachinery	v0.37.2	[module checksum omitted]
+	dep	k8s.io/klog/v2	v2.140.0	[module checksum omitted]
+	dep	k8s.io/kube-openapi	v0.0.0-20260929181212-2cfbdf149b9a	[module checksum omitted]
+	dep	k8s.io/utils	v0.0.0-20261023123148-ca04ba58ecab	[module checksum omitted]
+	dep	sigs.k8s.io/json	v0.0.0-20260909141634-11ed52e25bc5	[module checksum omitted]
+	dep	sigs.k8s.io/randfill	v1.0.0	[module checksum omitted]
+	dep	sigs.k8s.io/structured-merge-diff/v6	v6.4.2	[module checksum omitted]
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-ldflags="-w -s -extldflags \"-static\" -X 'github.com/grafana/grafana-plugin-sdk-go/build/buildinfo.buildInfoJSON={\"time\":1796244242600,\"pluginID\":\"prometheus\",\"version\":\"13.3.2\"}' -X 'main.pluginID=prometheus' -X 'main.version=13.3.2'"
+	build	-tags=arrow_json_stdlib,fips140v1.26
+	build	DefaultGODEBUG=fips140=off
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOFIPS140=v1.26.0
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=6448787d9fd564f5b8c7b257185d68b5a16bb846
+	build	vcs.time=2026-12-02T20:38:03Z
+	build	vcs.modified=false

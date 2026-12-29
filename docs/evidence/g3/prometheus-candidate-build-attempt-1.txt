@@ -1,0 +1,131 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from prometheus-candidate.Dockerfile
+#1 transferring dockerfile: 752B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#3 ...
+
+#4 [auth] library/golang:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#3 DONE 3.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 180B 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/5] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#6 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.0s done
+#6 DONE 1.0s
+
+#7 [stage-1 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#7 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.0s done
+#7 DONE 1.3s
+
+#6 [build 1/5] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#6 sha256:529755a50dabfd72137e4ded7c6cd0cb7e973a80653d457c7b95d19883c2e659 0B / 244.47kB 0.2s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 0B / 71.31MB 0.2s
+#6 sha256:852e6a3346083c22030da3d28792cb920a32718361f00f7a5a353c1012462881 126B / 126B 0.3s done
+#6 sha256:529755a50dabfd72137e4ded7c6cd0cb7e973a80653d457c7b95d19883c2e659 244.47kB / 244.47kB 0.9s done
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 5.24MB / 71.31MB 0.9s
+#6 extracting sha256:529755a50dabfd72137e4ded7c6cd0cb7e973a80653d457c7b95d19883c2e659 0.1s done
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 9.44MB / 71.31MB 1.2s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 13.63MB / 71.31MB 1.5s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 17.83MB / 71.31MB 1.8s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 23.07MB / 71.31MB 2.1s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 27.26MB / 71.31MB 2.4s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 31.46MB / 71.31MB 2.7s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 35.65MB / 71.31MB 3.0s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 40.89MB / 71.31MB 3.5s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 47.19MB / 71.31MB 3.9s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 52.43MB / 71.31MB 4.5s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 56.62MB / 71.31MB 4.8s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 60.82MB / 71.31MB 5.1s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 65.01MB / 71.31MB 5.4s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 69.21MB / 71.31MB 5.7s
+#6 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 71.31MB / 71.31MB 5.8s done
+#6 extracting sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19
+#6 extracting sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 5.2s done
+#6 extracting sha256:852e6a3346083c22030da3d28792cb920a32718361f00f7a5a353c1012462881
+#6 extracting sha256:852e6a3346083c22030da3d28792cb920a32718361f00f7a5a353c1012462881 0.0s done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#6 DONE 12.1s
+
+#8 [build 2/5] RUN apk add --no-cache git
+#8 1.641 ( 1/12) Installing brotli-libs (1.2.1-r0)
+#8 1.703 ( 2/12) Installing c-ares (1.34.9-r0)
+#8 1.726 ( 3/12) Installing libunistring (1.4.2-r0)
+#8 1.825 ( 4/12) Installing libidn2 (2.3.8-r0)
+#8 1.847 ( 5/12) Installing nghttp2-libs (1.71.0-r0)
+#8 1.873 ( 6/12) Installing libpsl (0.21.5-r3)
+#8 1.887 ( 7/12) Installing zstd-libs (1.6.0-r1)
+#8 1.952 ( 8/12) Installing libcurl (8.24.0-r0)
+#8 2.002 ( 9/12) Installing libexpat (2.11.0-r0)
+#8 2.027 (10/12) Installing pcre2 (10.49-r0)
+#8 2.074 (11/12) Installing git (2.56.1-r0)
+#8 2.474 (12/12) Installing git-init-template (2.56.1-r0)
+#8 2.491 Executing busybox-1.38.0-r9.trigger
+#8 2.514 OK: 21.0 MiB in 29 packages
+#8 DONE 2.8s
+
+#9 [build 3/5] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#9 0.419 Cloning into '/src'...
+#9 2.649 warning: refs/tags/v3.17.0 c3595012a690631cef3726ae3fdd013cf934991c is not a commit!
+#9 2.649 Note: switching to '09044a3c117f4690a75518ae0ef591a9c7181939'.
+#9 2.649 
+#9 2.649 You are in 'detached HEAD' state. You can look around, make experimental
+#9 2.649 changes and commit them, and you can discard any commits you make in this
+#9 2.649 state without impacting any branches by switching back to a branch.
+#9 2.649 
+#9 2.649 If you want to create a new branch to retain commits you create, you may
+#9 2.649 do so (now or later) by using -c with the switch command. Example:
+#9 2.649 
+#9 2.649   git switch -c <new-branch-name>
+#9 2.649 
+#9 2.649 Or undo this operation with:
+#9 2.649 
+#9 2.649   git switch -
+#9 2.649 
+#9 2.649 Turn off this advice by setting config variable advice.detachedHead to false
+#9 2.649 
+#9 DONE 3.1s
+
+#10 [build 4/5] WORKDIR /src
+#10 DONE 0.2s
+
+#11 [build 5/5] RUN go get golang.org/x/net@v0.64.0 && CGO_ENABLED=0 go build -mod=mod -o /out/prometheus ./cmd/prometheus && CGO_ENABLED=0 go build -mod=mod -o /out/promtool ./cmd/promtool
+#11 5.830 go: downloading golang.org/x/net v0.64.0
+#11 8.226 go: downloading golang.org/x/crypto v0.60.0
+#11 8.392 go: upgraded golang.org/x/crypto v0.59.0 => v0.60.0
+#11 8.392 go: upgraded golang.org/x/net v0.63.0 => v0.64.0
+#11 8.396 go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to "mod"
+#11 8.396 	Remove the -mod flag to use the default readonly value, 
+#11 8.396 	or set GOWORK=off to disable workspace mode.
+#11 ERROR: process "/bin/sh -c go get golang.org/x/net@v0.64.0 && CGO_ENABLED=0 go build -mod=mod -o /out/prometheus ./cmd/prometheus && CGO_ENABLED=0 go build -mod=mod -o /out/promtool ./cmd/promtool" did not complete successfully: exit code: 1
+------
+ > [build 5/5] RUN go get golang.org/x/net@v0.64.0 && CGO_ENABLED=0 go build -mod=mod -o /out/prometheus ./cmd/prometheus && CGO_ENABLED=0 go build -mod=mod -o /out/promtool ./cmd/promtool:
+5.830 go: downloading golang.org/x/net v0.64.0
+8.226 go: downloading golang.org/x/crypto v0.60.0
+8.392 go: upgraded golang.org/x/crypto v0.59.0 => v0.60.0
+8.392 go: upgraded golang.org/x/net v0.63.0 => v0.64.0
+8.396 go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to "mod"
+8.396 	Remove the -mod flag to use the default readonly value, 
+8.396 	or set GOWORK=off to disable workspace mode.
+------
+prometheus-candidate.Dockerfile:5
+--------------------
+   3 |     RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+   4 |     WORKDIR /src
+   5 | >>> RUN go get golang.org/x/net@v0.64.0 && CGO_ENABLED=0 go build -mod=mod -o /out/prometheus ./cmd/prometheus && CGO_ENABLED=0 go build -mod=mod -o /out/promtool ./cmd/promtool
+   6 |     FROM prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+   7 |     COPY --from=build /out/prometheus /bin/prometheus
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c go get golang.org/x/net@v0.64.0 && CGO_ENABLED=0 go build -mod=mod -o /out/prometheus ./cmd/prometheus && CGO_ENABLED=0 go build -mod=mod -o /out/promtool ./cmd/promtool" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/sqj5lnmrvzgd73ppyfdjvvnke

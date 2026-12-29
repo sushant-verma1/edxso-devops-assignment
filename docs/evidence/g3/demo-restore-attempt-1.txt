@@ -1,0 +1,301 @@
+ Image edxso-phase2-api Building 
+ Image edxso-phase2-migrate Building 
+ Image edxso-phase2-redis Building 
+ Image edxso-phase2-synthetic Building 
+ Image edxso-phase2-worker Building 
+ Image edxso-phase2-db Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.88kB done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B done
+#2 DONE 0.0s
+
+#3 [synthetic internal] load build definition from Dockerfile
+#3 transferring dockerfile: 343B done
+#3 DONE 0.0s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.10kB 0.0s done
+#4 DONE 0.0s
+
+#5 [redis internal] load build definition from Dockerfile
+#5 transferring dockerfile: 229B done
+#5 DONE 0.0s
+
+#6 [migrate internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 DONE 0.0s
+
+#7 [migrate internal] load .dockerignore
+#7 transferring context: 180B done
+#7 DONE 0.0s
+
+#8 [api internal] load build context
+#8 DONE 0.0s
+
+#9 [api build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#9 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#9 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#9 DONE 0.0s
+
+#7 [synthetic internal] load .dockerignore
+#7 transferring context: 180B done
+#7 DONE 0.0s
+
+#10 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#10 DONE 0.1s
+
+#11 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#11 DONE 0.1s
+
+#8 [migrate internal] load build context
+#8 transferring context: 1.16kB done
+#8 DONE 0.0s
+
+#12 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#12 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#12 DONE 0.0s
+
+#13 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#13 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#13 DONE 0.0s
+
+#14 [synthetic internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#14 DONE 0.2s
+
+#15 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#15 CACHED
+
+#16 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#16 CACHED
+
+#17 [migrate build 5/8] COPY apps ./apps
+#17 CACHED
+
+#18 [migrate build 2/8] WORKDIR /srv/app
+#18 CACHED
+
+#19 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#19 CACHED
+
+#20 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#20 CACHED
+
+#21 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#21 CACHED
+
+#22 [migrate build 6/8] COPY packages/db ./packages/db
+#22 CACHED
+
+#23 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#23 CACHED
+
+#24 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#24 CACHED
+
+#25 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#25 CACHED
+
+#26 [migrate stage-1 3/9] WORKDIR /srv/app
+#26 CACHED
+
+#27 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#27 CACHED
+
+#28 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#28 CACHED
+
+#29 [migrate build 7/8] RUN npm run build
+#29 CACHED
+
+#30 [migrate build 3/8] COPY package*.json ./
+#30 CACHED
+
+#31 [migrate stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#31 CACHED
+
+#32 [redis] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:8bd0997dfb55135e018894243317b8f1c1abc08110dd5ff3bbfd62897f44244d done
+#32 exporting config sha256:1b2d21dabeac3e9070af7ecd6e1f6673dcd8a41325338b3ff4641fceed6fabac done
+#32 exporting attestation manifest sha256:3291d715f78abbe721ed60f457a1c0bb22dbf5009fd95b95b15fa0f890a1dd31 0.0s done
+#32 exporting manifest list sha256:4f98a0a309fa0fef67f4d923f218a4ec3a4c449aa4ffa05f55950aab5c8422e1
+#32 ...
+
+#33 [synthetic internal] load build context
+#33 transferring context: 187B 0.0s done
+#33 DONE 0.1s
+
+#34 [synthetic 1/5] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#34 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.1s done
+#34 DONE 0.1s
+
+#32 [redis] exporting to image
+#32 exporting manifest list sha256:4f98a0a309fa0fef67f4d923f218a4ec3a4c449aa4ffa05f55950aab5c8422e1 0.0s done
+#32 naming to docker.io/library/edxso-phase2-redis:latest 0.0s done
+#32 unpacking to docker.io/library/edxso-phase2-redis:latest 0.1s done
+#32 DONE 0.2s
+
+#35 [db] exporting to image
+#35 exporting layers 0.0s done
+#35 exporting manifest sha256:214d3d162fb283d9d3e00d3cd1c0b537bcc9dcdb2b4b8f9c4a6652dd519ad6e1 0.0s done
+#35 exporting config sha256:36d4bd2633f177444c26419fcde9b05b970b4f68c156a1c49c7135455822050f 0.0s done
+#35 exporting attestation manifest sha256:aae4e7840136386daf37dee8ad5b9491381fdc1b9f5e9b9cc639c8831181b46a 0.0s done
+#35 exporting manifest list sha256:75d8b92077ca3f1faa012784111fe7ae71171794999d0b34b33911eada6f73a9 0.0s done
+#35 naming to docker.io/library/edxso-phase2-db:latest 0.0s done
+#35 unpacking to docker.io/library/edxso-phase2-db:latest 0.0s done
+#35 DONE 0.3s
+
+#36 [worker] exporting to image
+#36 exporting layers 0.0s done
+#36 exporting manifest sha256:b56f3cdb4738895eb8af0773d01a678cbd081a0703e56f3cfc1f11bf47632efe done
+#36 exporting config sha256:dcf2c2c37ea595e2167e296c5c3c5a29fa11ae7536a72c4591816937580c61b7 0.0s done
+#36 exporting attestation manifest sha256:76bff0160df9180e0f2f5089da28af5d33b732b5b811123b32f99c014c916313 0.1s done
+#36 exporting manifest list sha256:f21a1141004422bd179341ea9c450e195f4e75a36ed1c695332c5eb939d34079 0.0s done
+#36 naming to docker.io/library/edxso-phase2-worker:latest 0.0s done
+#36 unpacking to docker.io/library/edxso-phase2-worker:latest 0.0s done
+#36 DONE 0.4s
+
+#37 [api] exporting to image
+#37 exporting layers done
+#37 exporting manifest sha256:a5939c24c4dc388cea83ade4b83b8efc4296f0273a4af1cf7ec93b10d56fc576 done
+#37 exporting config sha256:b408cec67e0569ddb122047132d37ac9cba9d19c15038bbe490ee8be34a2a025 0.0s done
+#37 exporting attestation manifest sha256:6ee5b68a2f582366fdbb1c2ce58545c5e5e16389f96053e8c7c63c6a60502da1 0.0s done
+#37 exporting manifest list sha256:6518c7b352112ca55149e35538b12a2615d7edd7653b181da1c2b93e26f72be6 0.0s done
+#37 naming to docker.io/library/edxso-phase2-api:latest 0.0s done
+#37 unpacking to docker.io/library/edxso-phase2-api:latest 0.0s done
+#37 DONE 0.3s
+
+#38 [migrate] exporting to image
+#38 exporting layers 0.0s done
+#38 exporting manifest sha256:926cdf5492345712999702ba6e6356881e575f6fd6f0f0ab632b9dbe27e23a0f 0.0s done
+#38 exporting config sha256:4d80252b01959ad423fcdd71e0199a3ab66fe52c0a0069343a1d108f5dcd1820 0.0s done
+#38 exporting attestation manifest sha256:3c4583194adecab5f996f7c8a72d7e316906ff65587974a7638a512f335fe978 0.0s done
+#38 exporting manifest list sha256:8498fcc2eebaa06cfab32aad5fbef7b92de9009522689d2ddb8353c87389bd1c 0.1s done
+#38 naming to docker.io/library/edxso-phase2-migrate:latest 0.0s done
+#38 unpacking to docker.io/library/edxso-phase2-migrate:latest 0.0s done
+#38 DONE 0.4s
+
+#39 [synthetic 3/5] COPY apps/probe/package*.json ./
+#39 CACHED
+
+#40 [synthetic 4/5] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#40 CACHED
+
+#41 [synthetic 2/5] WORKDIR /probe
+#41 CACHED
+
+#42 [synthetic 5/5] COPY apps/probe/probe.mjs ./probe.mjs
+#42 CACHED
+
+#43 [synthetic] exporting to image
+#43 exporting layers 0.0s done
+#43 exporting manifest sha256:01eaa79508380e0b321d74f9b245f85045b4b616c59969c6295e07e21be057e6 done
+#43 exporting config sha256:e884dc8e42d14c40ccd4cb33d39049ec2a76a69bc794479d4779a4b6c5cdf93c done
+#43 exporting attestation manifest sha256:7b03ae3424f8eb791ec8c80b6941c1832cc098df081d5ef05e3e66412ba702e9 0.0s done
+#43 exporting manifest list sha256:7784d8f8ff8d0d568a0a4196959afc72b60b90f665cf2336ccae3be440399ce4
+#43 exporting manifest list sha256:7784d8f8ff8d0d568a0a4196959afc72b60b90f665cf2336ccae3be440399ce4 0.0s done
+#43 naming to docker.io/library/edxso-phase2-synthetic:latest done
+#43 unpacking to docker.io/library/edxso-phase2-synthetic:latest 0.0s done
+#43 DONE 0.2s
+
+#44 [redis] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#45 [db] resolving provenance for metadata file
+#45 DONE 0.0s
+
+#46 [migrate] resolving provenance for metadata file
+#46 DONE 0.1s
+
+#47 [worker] resolving provenance for metadata file
+#47 DONE 0.1s
+
+#48 [api] resolving provenance for metadata file
+#48 DONE 0.1s
+
+#49 [synthetic] resolving provenance for metadata file
+#49 DONE 0.0s
+ Image edxso-phase2-worker Built 
+ Image edxso-phase2-db Built 
+ Image edxso-phase2-migrate Built 
+ Image edxso-phase2-api Built 
+ Image edxso-phase2-synthetic Built 
+ Image edxso-phase2-redis Built 
+ Network edxso-phase2_origin Creating 
+ Network edxso-phase2_private Creating 
+ Network edxso-phase2_origin Creating 
+ Network edxso-phase2_monitor Creating 
+ Network edxso-phase2_ops Creating 
+ Network edxso-phase2_ops Creating 
+ Network edxso-phase2_frontend Creating 
+ Network edxso-phase2_frontend Creating 
+ Network edxso-phase2_monitor Creating 
+ Network edxso-phase2_private Creating 
+ Network edxso-phase2_origin Created 
+ Network edxso-phase2_origin Created 
+ Network edxso-phase2_private Created 
+ Network edxso-phase2_private Created 
+ Container edxso-phase2-db-1 Creating 
+ Container edxso-phase2-redis-1 Creating 
+ Network edxso-phase2_frontend Created 
+ Network edxso-phase2_frontend Created 
+ Network edxso-phase2_monitor Created 
+ Network edxso-phase2_monitor Created 
+ Container edxso-phase2-alertmanager-1 Creating 
+ Container edxso-phase2-prometheus-1 Creating 
+ Container edxso-phase2-alert-receiver-1 Creating 
+ Container edxso-phase2-redis-1 Created 
+ Container edxso-phase2-db-1 Created 
+ Container edxso-phase2-migrate-1 Creating 
+ Network edxso-phase2_ops Created 
+ Network edxso-phase2_ops Created 
+ Container edxso-phase2-grafana-1 Creating 
+ Container edxso-phase2-alert-receiver-1 Created 
+ Container edxso-phase2-alertmanager-1 Created 
+ Container edxso-phase2-prometheus-1 Created 
+ Container edxso-phase2-migrate-1 Created 
+ Container edxso-phase2-worker-1 Creating 
+ Container edxso-phase2-api-1 Creating 
+ Container edxso-phase2-grafana-1 Created 
+ Container edxso-phase2-api-1 Created 
+ Container edxso-phase2-edge-1 Creating 
+ Container edxso-phase2-worker-1 Created 
+ Container edxso-phase2-edge-1 Created 
+ Container edxso-phase2-synthetic-1 Creating 
+ Container edxso-phase2-synthetic-1 Created 
+ Container edxso-phase2-alert-receiver-1 Starting 
+ Container edxso-phase2-prometheus-1 Starting 
+ Container edxso-phase2-redis-1 Starting 
+ Container edxso-phase2-db-1 Starting 
+ Container edxso-phase2-alertmanager-1 Starting 
+ Container edxso-phase2-grafana-1 Starting 
+ Container edxso-phase2-alert-receiver-1 Started 
+ Container edxso-phase2-prometheus-1 Started 
+ Container edxso-phase2-redis-1 Started 
+ Container edxso-phase2-db-1 Started 
+ Container edxso-phase2-db-1 Waiting 
+ Container edxso-phase2-alertmanager-1 Started 
+ Container edxso-phase2-grafana-1 Started 
+ Container edxso-phase2-db-1 Healthy 
+ Container edxso-phase2-migrate-1 Starting 
+ Container edxso-phase2-migrate-1 Started 
+ Container edxso-phase2-migrate-1 Waiting 
+ Container edxso-phase2-migrate-1 Waiting 
+ Container edxso-phase2-migrate-1 Exited 
+ Container edxso-phase2-api-1 Starting 
+ Container edxso-phase2-migrate-1 Exited 
+ Container edxso-phase2-worker-1 Starting 
+ Container edxso-phase2-api-1 Started 
+ Container edxso-phase2-api-1 Waiting 
+ Container edxso-phase2-worker-1 Started 
+ Container edxso-phase2-api-1 Healthy 
+ Container edxso-phase2-edge-1 Starting 
+ Container edxso-phase2-edge-1 Started 
+ Container edxso-phase2-edge-1 Waiting 
+ Container edxso-phase2-migrate-1 Waiting 
+ Container edxso-phase2-migrate-1 Exited 
+ Container edxso-phase2-edge-1 Healthy 
+ Container edxso-phase2-synthetic-1 Starting 
+ Container edxso-phase2-synthetic-1 Started 

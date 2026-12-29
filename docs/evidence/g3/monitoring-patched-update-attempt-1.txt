@@ -1,0 +1,10 @@
+TIMESTAMP: 2026-12-29T13:44:10.2142189+00:00
+ Container edxso-phase2-alertmanager-1 Recreate 
+ Container edxso-phase2-prometheus-1 Recreate 
+ Container edxso-phase2-alertmanager-1 Recreated 
+ Container edxso-phase2-prometheus-1 Recreated 
+ Container edxso-phase2-prometheus-1 Starting 
+ Container edxso-phase2-alertmanager-1 Starting 
+ Container edxso-phase2-prometheus-1 Started 
+ Container edxso-phase2-alertmanager-1 Started 
+UPDATED MONITORING SERVICES; DATA VOLUMES RETAINED

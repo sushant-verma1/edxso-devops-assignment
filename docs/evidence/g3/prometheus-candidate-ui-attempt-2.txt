@@ -1,0 +1,1 @@
+PROM_CANDIDATE ready=true query_status=success graph_http=200 graph_bytes=1752

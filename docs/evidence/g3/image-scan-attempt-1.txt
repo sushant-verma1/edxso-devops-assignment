@@ -1,0 +1,239 @@
+TIMESTAMP: 2026-12-29T12:55:43.4165306+00:00
+COMMAND: git rev-parse HEAD
+04a4f96205222abd8d5833f37142791fb25608b1
+COMMAND: docker build probe
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 343B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 187B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#5 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.0s done
+#5 DONE 0.0s
+
+#6 [3/5] COPY apps/probe/package*.json ./
+#6 CACHED
+
+#7 [2/5] WORKDIR /probe
+#7 CACHED
+
+#8 [4/5] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#8 CACHED
+
+#9 [5/5] COPY apps/probe/probe.mjs ./probe.mjs
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.1s done
+#10 exporting manifest sha256:55108ea8781a49e4287610eef9242e1e80aea3d35dbf6cc4b050fa1fef5ed2ef 0.0s done
+#10 exporting config sha256:19b9fdc8287da500110ed1496a44322f96cdeb8c74b281811b82295d391ff85b 0.0s done
+#10 exporting attestation manifest sha256:4cc27f49bf62be05660c810ef79b80baa4dc57eaaf8e623a189e1ae05e9140dc 0.0s done
+#10 exporting manifest list sha256:1c847a521ff3c85f755cfa217b728dd38964e954ca34779ec2b30facfe19dd90 0.0s done
+#10 naming to docker.io/library/edxso-monitoring-probe:scan done
+#10 unpacking to docker.io/library/edxso-monitoring-probe:scan 0.0s done
+#10 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jabbh7bunqt1pkm278cnmstqq
+TARGET: probe; IMAGE: edxso-monitoring-probe:scan; IMAGE_ID: sha256:1c847a521ff3c85f755cfa217b728dd38964e954ca34779ec2b30facfe19dd90
+RESULT: exit=1; high_critical=53
+FINDING: CVE-2026-109518 apt HIGH fixed
+FINDING: CVE-2026-143951 dbus HIGH fixed
+FINDING: CVE-2026-143951 dbus-bin HIGH fixed
+FINDING: CVE-2026-143951 dbus-daemon HIGH fixed
+FINDING: CVE-2026-143951 dbus-session-bus-common HIGH fixed
+FINDING: CVE-2026-143951 dbus-system-bus-common HIGH fixed
+FINDING: CVE-2026-143951 dbus-user-session HIGH fixed
+FINDING: CVE-2025-3887 gstreamer1.0-plugins-bad HIGH affected
+FINDING: CVE-2026-109518 libapt-pkg6.0t64 HIGH fixed
+FINDING: CVE-2026-111497 libbrotli1 HIGH fixed
+FINDING: CVE-2026-136270 libc-bin HIGH fixed
+FINDING: CVE-2026-136270 libc6 HIGH fixed
+FINDING: CVE-2026-143951 libdbus-1-3 HIGH fixed
+FINDING: CVE-2025-3887 libgstreamer-plugins-bad1.0-0 HIGH affected
+FINDING: CVE-2026-84782 libssl3t64 HIGH fixed
+FINDING: CVE-2026-150246 login HIGH fixed
+FINDING: CVE-2026-84782 openssl HIGH fixed
+FINDING: CVE-2026-150246 passwd HIGH fixed
+FINDING: CVE-2026-102276 brace-expansion HIGH fixed
+FINDING: CVE-2026-102278 brace-expansion HIGH fixed
+FINDING: CVE-2026-13149 brace-expansion HIGH fixed
+FINDING: CVE-2026-14257 brace-expansion HIGH fixed
+FINDING: CVE-2026-69152 brace-expansion HIGH fixed
+FINDING: CVE-2026-93750 http-cache-semantics HIGH fixed
+FINDING: CVE-2026-69192 ip-address HIGH fixed
+FINDING: CVE-2026-9496 pacote HIGH fixed
+FINDING: CVE-2026-127109 promzard HIGH affected
+FINDING: CVE-2026-59873 tar CRITICAL fixed
+FINDING: CVE-2026-140118 tar HIGH fixed
+FINDING: CVE-2026-140119 tar HIGH fixed
+FINDING: CVE-2026-140229 tar HIGH fixed
+FINDING: CVE-2026-140230 tar HIGH fixed
+FINDING: CVE-2026-140231 tar HIGH fixed
+FINDING: CVE-2026-140234 tar HIGH fixed
+FINDING: CVE-2026-140235 tar HIGH fixed
+FINDING: CVE-2026-140236 tar HIGH fixed
+FINDING: CVE-2026-140238 tar HIGH fixed
+FINDING: CVE-2026-140239 tar HIGH fixed
+FINDING: CVE-2026-140240 tar HIGH fixed
+FINDING: CVE-2026-140242 tar HIGH fixed
+FINDING: CVE-2026-140244 tar HIGH fixed
+FINDING: CVE-2026-140245 tar HIGH fixed
+FINDING: CVE-2026-140246 tar HIGH fixed
+FINDING: CVE-2026-140247 tar HIGH fixed
+FINDING: CVE-2026-140249 tar HIGH fixed
+FINDING: CVE-2026-140250 tar HIGH fixed
+FINDING: CVE-2026-59874 tar HIGH fixed
+FINDING: CVE-2026-73566 tar HIGH fixed
+FINDING: CVE-2026-109383 undici HIGH fixed
+FINDING: CVE-2026-109869 undici HIGH fixed
+FINDING: CVE-2026-12151 undici HIGH fixed
+FINDING: CVE-2026-19534 undici HIGH fixed
+FINDING: CVE-2026-87018 undici HIGH fixed
+TARGET: prometheus; IMAGE: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c; IMAGE_ID: sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+RESULT: exit=1; high_critical=12
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+TARGET: grafana; IMAGE: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7; IMAGE_ID: sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+RESULT: exit=1; high_critical=98
+FINDING: CVE-2026-124747 busybox HIGH fixed
+FINDING: CVE-2026-140044 busybox HIGH fixed
+FINDING: CVE-2026-38754 busybox HIGH fixed
+FINDING: CVE-2026-124747 busybox-binsh HIGH fixed
+FINDING: CVE-2026-140044 busybox-binsh HIGH fixed
+FINDING: CVE-2026-38754 busybox-binsh HIGH fixed
+FINDING: CVE-2026-107494 libcrypto3 HIGH fixed
+FINDING: CVE-2026-124709 libcrypto3 HIGH fixed
+FINDING: CVE-2026-107494 libssl3 HIGH fixed
+FINDING: CVE-2026-124709 libssl3 HIGH fixed
+FINDING: CVE-2026-124747 ssl_client HIGH fixed
+FINDING: CVE-2026-140044 ssl_client HIGH fixed
+FINDING: CVE-2026-38754 ssl_client HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-21728 github.com/grafana/tempo HIGH fixed
+FINDING: CVE-2026-28377 github.com/grafana/tempo HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+TARGET: alertmanager; IMAGE: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36; IMAGE_ID: sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+RESULT: exit=1; high_critical=14
+FINDING: CVE-2026-78661 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+FINDING: CVE-2026-78661 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 golang.org/x/net HIGH fixed
+FINDING: CVE-2026-97044 stdlib HIGH fixed
+FINDING: CVE-2026-97048 stdlib HIGH fixed
+FINDING: CVE-2026-97049 stdlib HIGH fixed
+FINDING: CVE-2026-97050 stdlib HIGH fixed
+FINDING: CVE-2026-97053 stdlib HIGH fixed
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-29 07:14:17.871466528 +0000 UTC
+  NextUpdate: 2026-12-30 07:14:17.871465711 +0000 UTC
+  DownloadedAt: 2026-12-29 12:56:07.749331491 +0000 UTC

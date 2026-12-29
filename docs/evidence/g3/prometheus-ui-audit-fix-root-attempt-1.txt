@@ -1,0 +1,89 @@
+? Verifying lockfile against supply-chain policies (720 entries)...
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 47, reused 5, downloaded 26, added 0
+Progress: resolved 57, reused 7, downloaded 45, added 0
+Progress: resolved 62, reused 7, downloaded 52, added 0
+Progress: resolved 65, reused 7, downloaded 54, added 0
+Progress: resolved 68, reused 9, downloaded 55, added 0
+Progress: resolved 68, reused 9, downloaded 57, added 0
+✓ Lockfile passes supply-chain policies (720 entries in 7.5s)
+Progress: resolved 69, reused 10, downloaded 58, added 0
+Progress: resolved 75, reused 10, downloaded 59, added 0
+Progress: resolved 211, reused 53, downloaded 104, added 0
+Progress: resolved 278, reused 67, downloaded 162, added 0
+Progress: resolved 283, reused 67, downloaded 168, added 0
+Progress: resolved 444, reused 135, downloaded 208, added 0
+Progress: resolved 549, reused 142, downloaded 254, added 0
+Progress: resolved 667, reused 209, downloaded 354, added 0
+Progress: resolved 728, reused 245, downloaded 377, added 0
+[WARN] 2 deprecated subdependencies found: glob@10.5.0, glob@13.0.6
+Already up to date
+Progress: resolved 735, reused 245, downloaded 387, added 0
+Progress: resolved 735, reused 245, downloaded 389, added 65
+Progress: resolved 735, reused 245, downloaded 389, added 231
+Progress: resolved 735, reused 245, downloaded 389, added 411
+Progress: resolved 735, reused 245, downloaded 389, added 430
+Progress: resolved 735, reused 245, downloaded 389, added 461
+Progress: resolved 735, reused 245, downloaded 389, added 465
+Progress: resolved 735, reused 245, downloaded 389, added 620
+Progress: resolved 735, reused 245, downloaded 389, added 621
+Progress: resolved 735, reused 245, downloaded 389, added 621, done
+.../node_modules/unrs-resolver postinstall$ node postinstall.js
+.../node_modules/unrs-resolver postinstall: Done
+[WARN] Failed to create bin at C:\Users\user\AppData\Local\Temp\edxso-prom-audit-2486322de240478ea0308cc36add86d7\source\web\ui\mantine-ui\node_modules\.bin\browserslist. ENOENT: no such file or directory, stat 'C:\Users\user\AppData\Local\Temp\edxso-prom-audit-2486322de240478ea0308cc36add86d7\source\web\ui\node_modules\.pnpm\browserslist@4.30.0\node_modules\browserslist\cli.js.EXE'
+
+dependencies:
++ typescript <- @typescript/typescript6 6.0.2
+
+devDependencies:
++ @types/jest 30.0.0
++ @typescript-eslint/eslint-plugin 8.71.2 (8.79.0 is available)
++ @typescript-eslint/parser 8.71.2 (8.79.0 is available)
++ @typescript/native <- typescript 7.0.2 (7.1.2 is available)
++ eslint-config-prettier 10.1.8 (10.2.0 is available)
++ prettier 3.9.10 (3.10.3 is available)
++ ts-jest 29.4.15 (29.4.16 is available)
++ vite 8.4.6
+
+10 vulnerabilities were fixed, 16 vulnerabilities remain.
+
+The fixed vulnerabilities are:
+- (critical) "Vite: Network-exposed development server permits remote code execution" vite
+- (high) "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups" brace-expansion
+- (high) "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash" brace-expansion
+- (high) "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation" brace-expansion
+- (high) "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion" brace-expansion
+- (high) "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion" brace-expansion
+- (high) "Zod can exhaust memory while validating oversized constrained collections" zod
+- (high) "parse5: denial of service through incorrect low-surrogate pairing" parse5
+- (high) "domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()" domutils
+- (high) "domutils: Nested feed items multiply media objects in getFeed()" domutils
+
+The remaining vulnerabilities are:
+- (critical) "cross-spawn: Command injection on Windows when spawning batch files" cross-spawn
+- (high) "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups" brace-expansion
+- (high) "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash" brace-expansion
+- (high) "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation" brace-expansion
+- (high) "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion" brace-expansion
+- (high) "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion" brace-expansion
+- (high) "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion" brace-expansion
+- (high) "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion" brace-expansion
+- (high) "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported" js-yaml
+- (high) "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources" js-yaml
+- (high) "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM" browserslist
+- (high) "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)" browserslist
+- (high) "cross-spawn: Argument injection on Windows via backslashes before a double quote" cross-spawn
+- (high) "cross-spawn: Command injection on Windows when the command is not a plain program name or path" cross-spawn
+- (high) "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering" react-router
+- (high) "React Router: Prototype Pollution via Vendored turbo-stream Deserializer" react-router
+
+9 entries were added to minimumReleaseAgeExclude to allow installing the patched versions:
+brace-expansion@1.1.16 || 1.1.17 || 1.1.18 || 1.1.19 || 1.1.20 || 2.1.2 || 2.1.3 || 2.1.4 || 2.1.5 || 2.1.6 || 5.0.10 || 5.0.11
+js-yaml@3.15.1 || 3.15.2
+browserslist@4.28.7
+zod@4.6.6
+cross-spawn@7.1.0 || 7.1.1
+react-router@7.18.5
+vite@8.3.7
+parse5@8.1.1
+domutils@4.0.3

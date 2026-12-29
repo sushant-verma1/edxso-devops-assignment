@@ -1,0 +1,195 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from alertmanager-candidate.Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from alertmanager-candidate.Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.22kB 0.2s done
+#1 DONE 2.2s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#2 DONE 1.2s
+
+#3 [internal] load metadata for docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [stage-2 1/3] FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#5 resolve docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 0.0s done
+#5 DONE 0.0s
+
+#6 [source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#6 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 927.62kB 0.1s done
+#7 DONE 0.1s
+
+#8 [source 2/3] RUN apk add --no-cache git
+#8 CACHED
+
+#9 [source 3/3] RUN git clone --depth 1 --branch v0.35.1 https://github.com/prometheus/alertmanager.git /src && test "$(git -C /src rev-parse HEAD)" = cc2a702d3833dcdb115465827b2820cdef8a0a38
+#9 CACHED
+
+#10 [build 1/3] WORKDIR /src
+#10 CACHED
+
+#11 [build 2/3] COPY infra/alertmanager/ui-dist /src/ui/app/dist
+#11 DONE 0.2s
+
+#12 [build 3/3] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/alertmanager ./cmd/alertmanager &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/amtool ./cmd/amtool
+#12 2.156 go: downloading golang.org/x/net v0.64.0
+#12 2.835 go: downloading golang.org/x/text v0.44.0
+#12 2.835 go: downloading golang.org/x/sync v0.25.0
+#12 2.835 go: downloading golang.org/x/crypto v0.60.0
+#12 2.835 go: downloading golang.org/x/sys v0.50.0
+#12 3.708 go: upgraded golang.org/x/crypto v0.58.0 => v0.60.0
+#12 3.708 go: upgraded golang.org/x/net v0.61.0 => v0.64.0
+#12 3.708 go: upgraded golang.org/x/sync v0.24.0 => v0.25.0
+#12 3.708 go: upgraded golang.org/x/sys v0.49.0 => v0.50.0
+#12 3.708 go: upgraded golang.org/x/text v0.43.0 => v0.44.0
+#12 3.715 go: downloading github.com/prometheus/common v0.72.1
+#12 3.717 go: downloading github.com/prometheus/client_golang v1.25.0
+#12 3.717 go: downloading github.com/alecthomas/kingpin/v2 v2.4.0
+#12 3.717 go: downloading github.com/KimMachineGun/automemlimit v0.7.5
+#12 3.719 go: downloading github.com/prometheus/exporter-toolkit v0.20.0
+#12 3.731 go: downloading connectrpc.com/cors v0.1.0
+#12 3.810 go: downloading github.com/rs/cors v1.11.1
+#12 3.812 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
+#12 3.866 go: downloading github.com/hashicorp/go-sockaddr v1.0.7
+#12 3.868 go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+#12 3.870 go: downloading github.com/hashicorp/memberlist v0.5.4
+#12 3.876 go: downloading github.com/oklog/ulid/v2 v2.1.2
+#12 3.883 go: downloading go.yaml.in/yaml/v2 v2.4.4
+#12 3.893 go: downloading google.golang.org/protobuf v1.36.12
+#12 3.903 go: downloading github.com/hashicorp/golang-lru v1.0.2
+#12 3.937 go: downloading github.com/coreos/go-systemd/v22 v22.7.0
+#12 3.944 go: downloading github.com/mdlayher/vsock v1.3.0
+#12 3.978 go: downloading github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b
+#12 3.979 go: downloading github.com/xhit/go-str2duration/v2 v2.1.0
+#12 3.984 go: downloading connectrpc.com/connect v1.21.1
+#12 3.987 go: downloading connectrpc.com/grpchealth v1.5.0
+#12 3.989 go: downloading connectrpc.com/grpcreflect v1.3.1
+#12 4.031 go: downloading github.com/go-openapi/analysis v1.0.1
+#12 4.041 go: downloading github.com/go-openapi/loads v0.25.3
+#12 4.073 go: downloading github.com/go-openapi/runtime v0.33.3
+#12 4.086 go: downloading github.com/go-openapi/runtime/server-middleware v0.33.3
+#12 4.097 go: downloading github.com/go-openapi/strfmt v0.27.3
+#12 4.108 go: downloading go.opentelemetry.io/otel v1.47.0
+#12 4.141 go: downloading github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
+#12 4.155 go: downloading github.com/google/uuid v1.6.0
+#12 4.165 go: downloading go.opentelemetry.io/otel/trace v1.47.0
+#12 4.268 go: downloading github.com/julienschmidt/httprouter v1.3.0
+#12 4.271 go: downloading github.com/prometheus/client_model v0.6.3
+#12 4.384 go: downloading github.com/felixge/httpsnoop v1.1.0
+#12 4.385 go: downloading go.opentelemetry.io/otel/metric v1.47.0
+#12 4.568 go: downloading github.com/golang-jwt/jwt/v5 v5.3.1
+#12 4.569 go: downloading github.com/mwitkow/go-conntrack v0.0.0-20190716064945-2f068394615f
+#12 4.570 go: downloading golang.org/x/oauth2 v0.37.0
+#12 4.598 go: downloading golang.org/x/time v0.15.0
+#12 4.627 go: downloading github.com/beorn7/perks v1.0.1
+#12 4.628 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#12 4.635 go: downloading github.com/prometheus/procfs v0.22.0
+#12 4.656 go: downloading github.com/oklog/run v1.2.0
+#12 4.669 go: downloading github.com/google/btree v1.1.3
+#12 4.705 go: downloading github.com/hashicorp/go-metrics v0.5.4
+#12 4.706 go: downloading github.com/hashicorp/go-msgpack/v2 v2.1.5
+#12 4.708 go: downloading github.com/hashicorp/go-multierror v1.1.1
+#12 4.733 go: downloading github.com/miekg/dns v1.1.73
+#12 4.742 go: downloading github.com/sean-/seed v0.0.0-20170313163322-e2103e2c3529
+#12 4.768 go: downloading github.com/fsnotify/fsnotify v1.10.1
+#12 4.773 go: downloading github.com/twmb/franz-go v1.22.2
+#12 4.782 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0
+#12 4.790 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0
+#12 4.813 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
+#12 4.825 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
+#12 4.900 go: downloading go.opentelemetry.io/otel/sdk v1.47.0
+#12 4.933 go: downloading google.golang.org/grpc v1.84.0
+#12 4.933 go: downloading github.com/cenkalti/backoff/v5 v5.0.3
+#12 4.945 go: downloading github.com/mdlayher/socket v0.6.0
+#12 4.947 go: downloading github.com/go-openapi/errors v0.22.9
+#12 4.948 go: downloading github.com/go-openapi/swag v0.29.2
+#12 4.952 go: downloading github.com/go-openapi/validate v1.0.0
+#12 4.953 go: downloading github.com/jessevdk/go-flags v1.6.1
+#12 4.956 go: downloading github.com/go-openapi/spec v1.0.1
+#12 5.048 go: downloading github.com/aws/aws-sdk-go-v2 v1.47.3
+#12 5.183 go: downloading github.com/aws/aws-sdk-go-v2/config v1.33.9
+#12 5.183 go: downloading github.com/aws/aws-sdk-go-v2/credentials v1.20.9
+#12 5.200 go: downloading github.com/aws/aws-sdk-go-v2/service/sns v1.47.5
+#12 5.318 go: downloading github.com/aws/aws-sdk-go-v2/service/sts v1.51.4
+#12 5.375 go: downloading github.com/aws/smithy-go v1.28.5
+#12 5.484 go: downloading github.com/prometheus/sigv4 v0.5.0
+#12 5.496 go: downloading gopkg.in/telebot.v3 v3.3.8
+#12 5.497 go: downloading github.com/go-openapi/swag/jsonutils v0.29.2
+#12 5.497 go: downloading github.com/go-openapi/swag/loading v0.29.2
+#12 5.498 go: downloading github.com/go-openapi/swag/yamlutils v0.29.2
+#12 5.498 go: downloading github.com/go-openapi/jsonpointer v1.0.2
+#12 5.544 go: downloading github.com/go-openapi/swag/mangling v0.29.2
+#12 5.560 go: downloading github.com/go-viper/mapstructure/v2 v2.5.0
+#12 5.560 go: downloading github.com/go-openapi/swag/conv v0.29.2
+#12 5.567 go: downloading github.com/go-openapi/swag/stringutils v0.29.2
+#12 5.629 go: downloading github.com/go-openapi/swag/typeutils v0.29.2
+#12 5.662 go: downloading github.com/jpillora/backoff v1.0.0
+#12 5.664 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#12 5.665 go: downloading github.com/armon/go-metrics v0.4.1
+#12 5.665 go: downloading github.com/hashicorp/errwrap v1.1.0
+#12 5.665 go: downloading github.com/twmb/franz-go/plugin/kslog v1.0.0
+#12 5.668 go: downloading github.com/klauspost/compress v1.20.3
+#12 5.672 go: downloading github.com/pierrec/lz4/v4 v4.1.33
+#12 5.674 go: downloading github.com/twmb/franz-go/pkg/kmsg v1.15.0
+#12 5.682 go: downloading github.com/go-logr/logr v1.4.4
+#12 5.682 go: downloading go.opentelemetry.io/otel/log v1.47.0
+#12 5.684 go: downloading go.opentelemetry.io/proto/otlp v1.11.0
+#12 5.701 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc
+#12 5.731 go: downloading github.com/go-openapi/swag/fileutils v0.29.2
+#12 5.735 go: downloading github.com/docker/go-units v0.5.0
+#12 5.737 go: downloading github.com/go-openapi/swag/cmdutils v0.29.2
+#12 5.758 go: downloading github.com/go-openapi/swag/netutils v0.29.2
+#12 5.760 go: downloading github.com/go-openapi/jsonreference v1.0.2
+#12 5.760 go: downloading github.com/go-openapi/swag/pools v0.29.2
+#12 5.768 go: downloading github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.3
+#12 5.768 go: downloading github.com/aws/aws-sdk-go-v2/service/signin v1.10.4
+#12 5.768 go: downloading github.com/aws/aws-sdk-go-v2/service/sso v1.38.4
+#12 5.770 go: downloading github.com/aws/aws-sdk-go-v2/service/ssooidc v1.43.4
+#12 5.771 go: downloading github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.6
+#12 5.775 go: downloading github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.6
+#12 5.789 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.21
+#12 5.791 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.6
+#12 5.812 go: downloading go.yaml.in/yaml/v3 v3.0.5
+#12 5.824 go: downloading github.com/go-logr/stdr v1.2.2
+#12 5.825 go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+#12 5.829 go: downloading github.com/hashicorp/go-immutable-radix v1.3.1
+#12 5.832 go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0
+#12 5.836 go: downloading github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.6
+#12 6.241 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc
+#12 37.76 go: downloading github.com/xlab/treeprint v1.2.0
+#12 37.76 go: downloading golang.org/x/mod v0.42.0
+#12 DONE 39.2s
+
+#5 [stage-2 1/3] FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#5 CACHED
+
+#13 [stage-2 2/3] COPY --from=build /out/alertmanager /bin/alertmanager
+#13 DONE 0.1s
+
+#14 [stage-2 3/3] COPY --from=build /out/amtool /bin/amtool
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.8s done
+#15 exporting manifest sha256:6545ea62f0704d904c158ec106fc5f9c70e15ea97a741f4d573cddf0b47215ee done
+#15 exporting config sha256:24872131c268272cfbdedee7c3f099fe97de6c3e0787022a5f3a48d5de7436a7 done
+#15 exporting attestation manifest sha256:e5dffa4db7c7406f3c7135084ebcc030cc43de516629ab6f537c79cf20153a6c 0.0s done
+#15 exporting manifest list sha256:dc8cd5f6f6284bf2feeb438ddbc36fcd17c3164d06648ee59c5eedb4c8a9b4f6 done
+#15 naming to docker.io/library/edxso-alertmanager:patched-candidate done
+#15 unpacking to docker.io/library/edxso-alertmanager:patched-candidate
+#15 unpacking to docker.io/library/edxso-alertmanager:patched-candidate 0.4s done
+#15 DONE 2.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wte93orzx1ax8gx140m7wtki0

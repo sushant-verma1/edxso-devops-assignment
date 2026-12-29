@@ -1,0 +1,48 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from grafana-candidate.Dockerfile
+#1 transferring dockerfile: 203B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+#4 resolve docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7 0.0s done
+#4 DONE 0.3s
+
+#5 [2/2] RUN apk upgrade --no-cache
+#5 1.164 Preupgrading:
+#5 1.164 (1/2) Upgrading libapk (3.0.9-r0 -> 3.0.15-r0)
+#5 1.184 (2/2) Upgrading apk-tools (3.0.9-r0 -> 3.0.15-r0)
+#5 1.197 Executing busybox-1.37.0-r31.trigger
+#5 1.261 Continuing with the main upgrade transaction:
+#5 1.918 (1/6) Upgrading busybox (1.37.0-r31 -> 1.37.0-r35)
+#5 1.970   Executing busybox-1.37.0-r35.post-upgrade
+#5 2.009 (2/6) Upgrading busybox-binsh (1.37.0-r31 -> 1.37.0-r35)
+#5 2.017 (3/6) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.10-r0)
+#5 2.231 (4/6) Upgrading libssl3 (3.5.9-r0 -> 3.5.10-r0)
+#5 2.271 (5/6) Upgrading ssl_client (1.37.0-r31 -> 1.37.0-r35)
+#5 2.284 (6/6) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#5 2.301 Executing busybox-1.37.0-r35.trigger
+#5 2.306 Executing ca-certificates-20261020-r0.trigger
+#5 2.338 OK: 13.8 MiB in 29 packages
+#5 DONE 2.4s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 0.4s done
+#6 exporting manifest sha256:8a75f809dc10cf7a56ed99885c8f07824cee99cc90c2e902cc45941459b1af85 0.0s done
+#6 exporting config sha256:c1bda54105b92e58708a3f7f4362585e014e0992fb7afc433ef0c52b928f380a 0.0s done
+#6 exporting attestation manifest sha256:6befa2b6a44393855de005d9c73db658ff08292b54361ac980d8d695c1b78a13 0.0s done
+#6 exporting manifest list sha256:29b20c2c09e1c0f27f81c17114c6e4f51ef534980875a5dfc1fb7382c9616c42 0.0s done
+#6 naming to docker.io/library/edxso-grafana:candidate
+#6 naming to docker.io/library/edxso-grafana:candidate done
+#6 unpacking to docker.io/library/edxso-grafana:candidate 0.1s done
+#6 DONE 0.7s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/i6y989yyvr4twgjfgoy2qy7gh

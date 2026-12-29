@@ -1,0 +1,1 @@
+{"scenario":"monitoring_bundle_attribution_fixture","result":"PASS"}
