@@ -1,0 +1,1 @@
+{"scenario":"unprotected_local_origin_rate_baseline","count":60,"elapsed_ms":114,"statuses":{"200":60}}

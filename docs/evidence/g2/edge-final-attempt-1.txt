@@ -1,0 +1,266 @@
+TIMESTAMP: 2026-12-29T16:53:30.0355868+05:30
+PROJECT: edxso-test-edge-63f51adda8; ORIGIN: http://localhost:18440; GROUP: edge; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+2af4ca72675020a9730c595071ba50aacc882ec3
+COMMAND: git status --short
+?? docs/evidence/g2/edge-final.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-edge-63f51adda8 up -d --build
+ Image edxso-test-edge-63f51adda8-api Building 
+ Image edxso-test-edge-63f51adda8-worker Building 
+ Image edxso-test-edge-63f51adda8-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.51kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#3 DONE 0.1s
+
+#4 [worker internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [migrate build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#5 DONE 0.0s
+
+#6 [migrate internal] load build context
+#6 transferring context: 906B done
+#6 DONE 0.0s
+
+#7 [worker stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#7 CACHED
+
+#8 [worker build 6/8] COPY packages/db ./packages/db
+#8 CACHED
+
+#9 [worker build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [worker build 5/8] COPY apps ./apps
+#10 CACHED
+
+#11 [worker build 7/8] RUN npm run build
+#11 CACHED
+
+#12 [worker stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#12 CACHED
+
+#13 [worker stage-1 3/9] WORKDIR /srv/app
+#13 CACHED
+
+#14 [worker stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#14 CACHED
+
+#15 [worker stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#15 CACHED
+
+#16 [worker stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#16 CACHED
+
+#17 [worker build 3/8] COPY package*.json ./
+#17 CACHED
+
+#18 [worker stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#18 CACHED
+
+#19 [worker build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#19 CACHED
+
+#20 [worker build 2/8] WORKDIR /srv/app
+#20 CACHED
+
+#21 [worker stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#21 CACHED
+
+#20 [migrate build 2/8] WORKDIR /srv/app
+#20 CACHED
+
+#17 [migrate build 3/8] COPY package*.json ./
+#17 CACHED
+
+#18 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#18 CACHED
+
+#7 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#7 CACHED
+
+#13 [migrate stage-1 3/9] WORKDIR /srv/app
+#13 CACHED
+
+#9 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#14 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#14 CACHED
+
+#8 [migrate build 6/8] COPY packages/db ./packages/db
+#8 CACHED
+
+#11 [migrate build 7/8] RUN npm run build
+#11 CACHED
+
+#12 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#12 CACHED
+
+#19 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#19 CACHED
+
+#10 [migrate build 5/8] COPY apps ./apps
+#10 CACHED
+
+#15 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#15 CACHED
+
+#16 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#16 CACHED
+
+#22 [migrate] exporting to image
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:2cc39ad310322e92d0fae9aabdc3279af55de999b0624fc0a78ddcebbe7929d7 0.1s done
+#22 exporting config sha256:b7ae9eb0f88994c674109a694e8353aa265a28f37018dcd05972145140ec2cb7 0.0s done
+#22 exporting attestation manifest sha256:bc79cceab9980ca46570ac1d9b85c6c6e4b0e7a49caf362c5d54ddeae0a9c978 0.1s done
+#22 exporting manifest list sha256:dfca55d80aab0533b8a8d82b6a01d6b5c4a4d1c218a710cf0b8dc23a5bb9d74d
+#22 exporting manifest list sha256:dfca55d80aab0533b8a8d82b6a01d6b5c4a4d1c218a710cf0b8dc23a5bb9d74d 0.1s done
+#22 naming to docker.io/library/edxso-test-edge-63f51adda8-migrate:latest 0.0s done
+#22 unpacking to docker.io/library/edxso-test-edge-63f51adda8-migrate:latest 0.0s done
+#22 DONE 0.4s
+
+#23 [worker] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:645ae953a30f9cb9d69531a750d78fb67c8c82c36f752f7264695fa93037805d 0.0s done
+#23 exporting config sha256:531d2706366057a0c052aa304fb41f3b7468f7fc15d8882d12114b5ea5a61e3d 0.0s done
+#23 exporting attestation manifest sha256:82a2c438036d0f893925d8dee232c9d7e57ff61bc22c48c25f0055c79c71b21b 0.1s done
+#23 exporting manifest list sha256:2a6f28f4d34cc716011a8ad7c897659fe4739965ed9bad3debb4ef2bcec91b19 0.1s done
+#23 naming to docker.io/library/edxso-test-edge-63f51adda8-worker:latest 0.0s done
+#23 unpacking to docker.io/library/edxso-test-edge-63f51adda8-worker:latest 0.0s done
+#23 DONE 0.5s
+
+#24 [api] exporting to image
+#24 exporting layers 0.0s done
+#24 exporting manifest sha256:e3cd58e7ecf4b77877216c894e006add1967dacdc28ba0397977a03952ac9049 0.0s done
+#24 exporting config sha256:4cc158d2ec34312ab33520405370eb4b8dd641ae111f769f76044f90a28a783e 0.0s done
+#24 exporting attestation manifest sha256:c40f7f9d46e7a8e16f20f3132de0a3c5840443e897a326b0c369b2153da2dd69 0.1s done
+#24 exporting manifest list sha256:c649975b6b4b433433c20b0281e115ac838650700f90f12aa705ada076df346b 0.1s done
+#24 naming to docker.io/library/edxso-test-edge-63f51adda8-api:latest done
+#24 unpacking to docker.io/library/edxso-test-edge-63f51adda8-api:latest 0.0s done
+#24 DONE 0.5s
+
+#25 [migrate] resolving provenance for metadata file
+#25 DONE 0.4s
+
+#26 [api] resolving provenance for metadata file
+#26 DONE 0.4s
+
+#27 [worker] resolving provenance for metadata file
+#27 DONE 0.1s
+ Image edxso-test-edge-63f51adda8-migrate Built 
+ Image edxso-test-edge-63f51adda8-api Built 
+ Image edxso-test-edge-63f51adda8-worker Built 
+ Network edxso-test-edge-63f51adda8_private Creating 
+ Network edxso-test-edge-63f51adda8_frontend Creating 
+ Volume edxso-test-edge-63f51adda8_pg_data Creating 
+ Volume edxso-test-edge-63f51adda8_pg_data Creating 
+ Volume edxso-test-edge-63f51adda8_redis_data Creating 
+ Volume edxso-test-edge-63f51adda8_redis_data Creating 
+ Network edxso-test-edge-63f51adda8_private Creating 
+ Network edxso-test-edge-63f51adda8_frontend Creating 
+ Network edxso-test-edge-63f51adda8_origin Creating 
+ Network edxso-test-edge-63f51adda8_origin Creating 
+ Volume edxso-test-edge-63f51adda8_pg_data Created 
+ Volume edxso-test-edge-63f51adda8_pg_data Created 
+ Volume edxso-test-edge-63f51adda8_redis_data Created 
+ Volume edxso-test-edge-63f51adda8_redis_data Created 
+ Network edxso-test-edge-63f51adda8_origin Created 
+ Network edxso-test-edge-63f51adda8_origin Created 
+ Network edxso-test-edge-63f51adda8_private Created 
+ Network edxso-test-edge-63f51adda8_private Created 
+ Container edxso-test-edge-63f51adda8-db-1 Creating 
+ Container edxso-test-edge-63f51adda8-redis-1 Creating 
+ Network edxso-test-edge-63f51adda8_frontend Created 
+ Network edxso-test-edge-63f51adda8_frontend Created 
+ Container edxso-test-edge-63f51adda8-redis-1 Created 
+ Container edxso-test-edge-63f51adda8-db-1 Created 
+ Container edxso-test-edge-63f51adda8-migrate-1 Creating 
+ Container edxso-test-edge-63f51adda8-migrate-1 Created 
+ Container edxso-test-edge-63f51adda8-worker-1 Creating 
+ Container edxso-test-edge-63f51adda8-api-1 Creating 
+ Container edxso-test-edge-63f51adda8-worker-1 Created 
+ Container edxso-test-edge-63f51adda8-api-1 Created 
+ Container edxso-test-edge-63f51adda8-edge-1 Creating 
+ Container edxso-test-edge-63f51adda8-edge-1 Created 
+ Container edxso-test-edge-63f51adda8-db-1 Starting 
+ Container edxso-test-edge-63f51adda8-redis-1 Starting 
+ Container edxso-test-edge-63f51adda8-db-1 Started 
+ Container edxso-test-edge-63f51adda8-db-1 Waiting 
+ Container edxso-test-edge-63f51adda8-redis-1 Started 
+ Container edxso-test-edge-63f51adda8-db-1 Healthy 
+ Container edxso-test-edge-63f51adda8-migrate-1 Starting 
+ Container edxso-test-edge-63f51adda8-migrate-1 Started 
+ Container edxso-test-edge-63f51adda8-migrate-1 Waiting 
+ Container edxso-test-edge-63f51adda8-migrate-1 Waiting 
+ Container edxso-test-edge-63f51adda8-migrate-1 Exited 
+ Container edxso-test-edge-63f51adda8-migrate-1 Exited 
+ Container edxso-test-edge-63f51adda8-worker-1 Starting 
+ Container edxso-test-edge-63f51adda8-api-1 Starting 
+ Container edxso-test-edge-63f51adda8-worker-1 Started 
+ Container edxso-test-edge-63f51adda8-api-1 Started 
+ Container edxso-test-edge-63f51adda8-api-1 Waiting 
+ Container edxso-test-edge-63f51adda8-api-1 Healthy 
+ Container edxso-test-edge-63f51adda8-edge-1 Starting 
+ Container edxso-test-edge-63f51adda8-edge-1 Started 
+COMMAND: node tests/integration/edge.mjs
+{"scenario":"unprotected_fictional_fixture_scraping_baseline","requests":30,"items":90,"elapsed_ms":61,"result":"PASS"}
+{"scenario":"challenge_required_invalid_rejected_valid_work_accepted","result":"PASS","work_attempts":87460}
+{"scenario":"controlled_fictional_catalog_scraping","requests":30,"items":12,"elapsed_ms":59,"statuses":{"200":4,"429":26},"result":"PASS"}
+{"scenario":"local_origin_general_rate_retest","requests":30,"statuses":{"200":21,"429":9},"result":"PASS"}
+{"scenario":"spoofed_forwarded_addresses_do_not_bypass_rate_limit","result":"PASS"}
+{"scenario":"owasp_crs_sql_injection_probe_blocked","status":403,"result":"PASS"}
+{"scenario":"body_limit_private_metrics_and_no_published_origin","result":"PASS"}
+GROUP edge PASS
+COMMAND: docker compose -p edxso-test-edge-63f51adda8 down --volumes (only resources created by this run)
+ Container edxso-test-edge-63f51adda8-worker-1 Stopping 
+ Container edxso-test-edge-63f51adda8-redis-1 Stopping 
+ Container edxso-test-edge-63f51adda8-edge-1 Stopping 
+ Container edxso-test-edge-63f51adda8-worker-1 Stopped 
+ Container edxso-test-edge-63f51adda8-worker-1 Removing 
+ Container edxso-test-edge-63f51adda8-worker-1 Removed 
+ Container edxso-test-edge-63f51adda8-redis-1 Stopped 
+ Container edxso-test-edge-63f51adda8-redis-1 Removing 
+ Container edxso-test-edge-63f51adda8-redis-1 Removed 
+ Container edxso-test-edge-63f51adda8-edge-1 Stopped 
+ Container edxso-test-edge-63f51adda8-edge-1 Removing 
+ Container edxso-test-edge-63f51adda8-edge-1 Removed 
+ Container edxso-test-edge-63f51adda8-api-1 Stopping 
+ Container edxso-test-edge-63f51adda8-api-1 Stopped 
+ Container edxso-test-edge-63f51adda8-api-1 Removing 
+ Container edxso-test-edge-63f51adda8-api-1 Removed 
+ Container edxso-test-edge-63f51adda8-migrate-1 Stopping 
+ Container edxso-test-edge-63f51adda8-migrate-1 Stopped 
+ Container edxso-test-edge-63f51adda8-migrate-1 Removing 
+ Container edxso-test-edge-63f51adda8-migrate-1 Removed 
+ Container edxso-test-edge-63f51adda8-db-1 Stopping 
+ Container edxso-test-edge-63f51adda8-db-1 Stopped 
+ Container edxso-test-edge-63f51adda8-db-1 Removing 
+ Container edxso-test-edge-63f51adda8-db-1 Removed 
+ Volume edxso-test-edge-63f51adda8_pg_data Removing 
+ Network edxso-test-edge-63f51adda8_private Removing 
+ Network edxso-test-edge-63f51adda8_frontend Removing 
+ Network edxso-test-edge-63f51adda8_origin Removing 
+ Volume edxso-test-edge-63f51adda8_redis_data Removing 
+ Volume edxso-test-edge-63f51adda8_pg_data Removed 
+ Volume edxso-test-edge-63f51adda8_redis_data Removed 
+ Network edxso-test-edge-63f51adda8_private Removed 
+ Network edxso-test-edge-63f51adda8_frontend Removed 
+ Network edxso-test-edge-63f51adda8_origin Removed 
+ENVIRONMENT_RESTORED PASS
