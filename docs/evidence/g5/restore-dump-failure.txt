@@ -1,0 +1,6 @@
+Injected negative fixture used a separate PostgreSQL cluster in disposable project edxso-test-restore-ad340dc65f.
+The fixture replaces the source schema dump with a deliberate failure; it exited 1 after emitting INJECTED_SOURCE_DUMP_FAILURE, and did not report a matching schema.
+DUMP_FAILURE_REJECTED=PASS
+sh: line 0: locale: not found
+2026-12-29 18:54:08.692 UTC [108] WARNING:  no usable system locales were found
+INJECTED_SOURCE_DUMP_FAILURE
