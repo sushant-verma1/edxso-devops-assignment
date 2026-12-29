@@ -33,4 +33,4 @@ try{
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(90);do{try{$v=Invoke-RestMethod "$env:TEST_ORIGIN/health/ready";if($v.ok){break}}catch{};Start-Sleep 2}while([DateTimeOffset]::UtcNow -lt $deadline);if(!$v.ok){throw 'restored app not ready'}
  node tests/integration/g1.mjs;if($LASTEXITCODE -ne 0){throw 'post-restore app fixture failed'}
  'RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED'
-}finally{if($created){docker compose -p $project down --volumes};'DISPOSABLE_FIXTURE_CLEANUP_COMPLETE'}
+}finally{if($created){docker compose -p $project down --volumes;if($LASTEXITCODE -ne 0){throw 'disposable fixture cleanup failed'}};'DISPOSABLE_FIXTURE_CLEANUP_COMPLETE'}
