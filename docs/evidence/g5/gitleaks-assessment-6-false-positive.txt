@@ -1,0 +1,1 @@
+One exact generic-api-key finding in independent-assessment-6.md line 7 was inspected individually at commit 3955bfb. The line is prose describing untested role passwords, ownership/grants and service startup; it contains no credential. Its exact fingerprint is recorded in .gitleaksignore; no rule, path or commit was broadly ignored.
