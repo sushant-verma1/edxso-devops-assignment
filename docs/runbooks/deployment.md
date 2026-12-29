@@ -1,0 +1,9 @@
+# Local deployment and rollback
+
+The only authorized deployment is this local fictional demo. Requirements and setup are in README.md. Run `./scripts/setup-local.ps1` and `./scripts/setup-monitoring.ps1` once; both preserve existing files. Keep `.env` and `.env.monitoring` private and retain the original DB passwords for existing volumes.
+
+Start with `docker compose --env-file .env --env-file .env.monitoring -f compose.yaml -f compose.monitoring.yaml up -d --build`. Inspect `docker compose --env-file .env --env-file .env.monitoring -f compose.yaml -f compose.monitoring.yaml ps`; check `http://localhost:18431/health/ready` and authenticate to the loopback dashboard at `http://localhost:18432`. Confirm an actual fictional user journey and metrics, not just container startup. The old `edxso-local_pg_data` volume is preserved and must not be attached to the newer PostgreSQL image without a separately planned backup/migration.
+
+For rollback, stop the faulty rollout, record the known-good source commit and image IDs, and verify the schema migrations since that release are backward-compatible with the prior application. Migrations here are forward-only; an older application image is not automatically safe with a newer schema. If incompatible, use a separately tested forward fix or a tested restore to an isolated database from a verified backup, accounting for data written since backup. Never delete volumes as a routine rollback. Rebuild/redeploy the approved compatible revision locally, check health, generate a fictional job, verify credit settlement and alert recovery. The historical vulnerable Grafana image is not a safe automatic rollback target. No external deployment or public publication is authorized.
+
+This procedure is documented; a complete rollback and database restore rehearsal is still pending and must not be represented as tested.
