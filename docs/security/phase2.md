@@ -1,6 +1,6 @@
 # Phase 2 security: scope, controls and evidence
 
-All observations are on a local Docker stack with fictional data. G2 is in progress until a fresh independent assessment passes. The application is not approved for public deployment.
+All observations are on a local Docker stack with fictional data. A fresh independent assessment passed G2's technical criteria; candidate independent verification remains pending. The application is not approved for public deployment.
 
 - The API authenticates server-side, checks object ownership and admin role, and uses transaction-local PostgreSQL identity and forced RLS. Runtime roles are not table owners, superusers or BYPASSRLS. Results are stored as database records with owner checks, not public files or a bucket. Local browser, direct-role, pool-reset and cross-user tests are in `docs/evidence/g1/` and `docs/evidence/g2/`.
 - The API origin, worker, PostgreSQL and Redis have no published host ports; only the WAF edge binds to loopback. This is Docker network isolation, not a production network perimeter. Root/host administrators and containers admitted to the origin network are trusted. Local HTTP cookies are not Secure; use HTTPS and `COOKIE_SECURE=true` for any separately approved deployment.

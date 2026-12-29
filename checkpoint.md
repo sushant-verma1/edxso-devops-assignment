@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 2 — IN PROGRESS; candidate approved G1 and authorized Phase 2
+**Current phase:** Phase 2 — technical G2 PASS; candidate approved G1 and authorized Phase 2
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Implement and verify application, database, edge and CI security and durable ambiguous-submission recovery, then obtain a fresh independent GPT-6.3 Astra High G2 review. Candidate independent verification remains pending; Phase 3 requires separate approval.
+**Next action:** Candidate independent verification remains pending. Obtain candidate approval before starting Phase 3.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -41,7 +41,7 @@ Never check off a gate because files merely exist, static code appears plausible
 |---|---|---|---|---|
 | G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approved Phase 1 |
 | G1 | 8–24h | PASS (technical) | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | GPT-6.3 Astra High PASS on `e93424262742ef54253f479fe11064773068ddfe`; human verification pending |
-| G2 | 24–38h | IN PROGRESS | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Candidate authorized Phase 2; implementation and evidence pending |
+| G2 | 24–38h | PASS (technical) | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Independent GPT-6.3 Astra High PASS on `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb`; human verification pending |
 | G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
 | G4 | 48–64h | NOT STARTED | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
 | G5 | 64–72h | NOT STARTED | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
@@ -281,3 +281,9 @@ Candidate approved G0 and explicitly authorized Phase 1. Independent candidate v
 - On source revision `d439fc7b373fca801fa88f53170f56db5ba4382e`, `review2-health-final.txt` records three healthy edge observations and successful host readiness checks over more than 22 seconds, as well as the new database mount and preserved stopped legacy stack and volume. `review2-gates-final.txt` records timestamp, revision, environment and a reproducible fixture in which an earlier bad commit followed by a clean commit is detected; `review2-tree-final.txt` records the complete source-tree fallback passing. Raw evidence remains excluded and Markdown hard breaks are intentionally allowed.
 - `review2-ci-final.txt` records timestamp, revision, tools and the exact versioned local integration command; all real-service, authorization, edge and synthetic-marker log checks passed. `review2-gitleaks-final.txt` records a scan of 20 commits through that source revision with no leaks. Image contents did not change from the separately recorded four-image scan at `8344e5b`; only Compose health configuration, CI checks and evidence scripts changed. Hosted CI, branch protection and candidate independent verification remain unverified.
 - G2 remains **IN PROGRESS** pending a fresh independent GPT-6.3 Astra High assessment. Phase 3 remains unauthorized.
+
+### Fresh independent G2 technical assessment — 2026-12-29 IST
+
+- GPT-6.3 Astra with High reasoning independently reviewed `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb` and returned **PASS for G2 technical criteria**, with no unresolved Critical, High, Medium or Low G2 findings. The reviewer assessed the official weighted criteria, inspected the implementation and evidence, checked live service health and restricted PostgreSQL metadata, and did not modify files or run disruptive tests. The edge health, CI full-tree fallback and evidence-provenance findings from `52e0eb7` were resolved.
+- Limits remain: hosted GitHub Actions and branch protection were not verified; CRS rule IDs are intentionally not retained in the privacy-preserving edge log; the computational challenge is reusable until expiry; legacy data remains preserved but has not been migrated or integrity-tested under the new PostgreSQL image. Trivy results are point-in-time and must be rerun before release. Full dashboards, alerts, incident drills, load testing, final visuals and submission remain later-phase work.
+- Candidate independent verification is **PENDING**. Phase 3, external deployment and final submission require separate candidate approval.

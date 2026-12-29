@@ -1,6 +1,6 @@
 # EDXSO assignment: simulated generation service
 
-This repository contains a fictional, simulated video-generation service. G1 passed its independent technical review and Phase 2 is in progress. Review [traceability](docs/requirements-traceability.md), [architecture](docs/architecture/system.md), [security boundaries](docs/architecture/security.md), [design](docs/decisions/0001-design.md), [verification plan](docs/verification.md), and [checkpoint](checkpoint.md). Source planning documents are copied from the candidate's supplied files. The assignment PDF is authoritative.
+This repository contains a fictional, simulated video-generation service. G1 and G2 passed independent technical review; candidate independent verification remains pending. Review [traceability](docs/requirements-traceability.md), [architecture](docs/architecture/system.md), [security boundaries](docs/architecture/security.md), [design](docs/decisions/0001-design.md), [verification plan](docs/verification.md), and [checkpoint](checkpoint.md). Source planning documents are copied from the candidate's supplied files. The assignment PDF is authoritative.
 
 Receipt time and deadline are TBD. Never use real customer data or paid services. This is a loopback-only development configuration, not a public deployment; full monitoring and alerts are later phases.
 
