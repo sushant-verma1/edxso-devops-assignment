@@ -3,6 +3,8 @@ $project='edxso-test-restore-'+[guid]::NewGuid().ToString('N').Substring(0,10);$
 $env:EDXSO_TEST_PROJECT=$project;$env:APP_PORT='18452';$env:PUBLIC_ORIGIN='http://localhost:18452';$env:TEST_ORIGIN=$env:PUBLIC_ORIGIN;$env:SIMULATION_SECONDS='30';$env:WORKER_CONCURRENCY='10'
 try{
  "UTC=$([DateTimeOffset]::UtcNow.ToString('o')) PROJECT=$project";git rev-parse HEAD
+ "CALLER_SHA256=$((Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/evidence/g5/app-restore-v4-caller.ps1').Hash)"
+ "COMPARISON_SHA256=$((Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/evidence/g5/independent-cluster-compare-v4.sh').Hash)"
  $created=$true;docker compose -p $project up -d --build;if($LASTEXITCODE -ne 0){throw 'startup failed'}
  $edge=docker compose -p $project ps -q edge;$deadline=[DateTimeOffset]::UtcNow.AddSeconds(90);do{$health=docker inspect --format '{{.State.Health.Status}}' $edge;if($health -eq 'healthy'){break};Start-Sleep 2}while([DateTimeOffset]::UtcNow -lt $deadline);if($health -ne 'healthy'){throw 'edge not ready'}
  node tests/integration/g1.mjs;if($LASTEXITCODE -ne 0){throw 'pre-backup app fixture failed'}
@@ -32,5 +34,3 @@ try{
  node tests/integration/g1.mjs;if($LASTEXITCODE -ne 0){throw 'post-restore app fixture failed'}
  'RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED'
 }finally{if($created){docker compose -p $project down --volumes};'DISPOSABLE_FIXTURE_CLEANUP_COMPLETE'}
-
-

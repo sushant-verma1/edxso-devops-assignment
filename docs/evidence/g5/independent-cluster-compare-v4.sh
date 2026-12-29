@@ -8,8 +8,10 @@ psql -X -q -v ON_ERROR_STOP=1 -U postgres -p 5544 -d postgres -f /tmp/edxso-test
 createdb -U postgres -p 5544 -O migration_owner restored
 pg_dump -U migration_owner -Fc -f /tmp/edxso-independent.dump edxso
 pg_restore --exit-on-error -U postgres -p 5544 -d restored /tmp/edxso-independent.dump
-pg_dump -U migration_owner --schema-only --no-owner --no-privileges edxso | sed '/^\\restrict /d; /^\\unrestrict /d' > /tmp/source-schema.sql
-pg_dump -U postgres -p 5544 --schema-only --no-owner --no-privileges restored | sed '/^\\restrict /d; /^\\unrestrict /d' > /tmp/restored-schema.sql
+pg_dump -U migration_owner --schema-only --no-owner --no-privileges edxso > /tmp/source-schema-raw.sql
+sed '/^\\restrict /d; /^\\unrestrict /d' /tmp/source-schema-raw.sql > /tmp/source-schema.sql
+pg_dump -U postgres -p 5544 --schema-only --no-owner --no-privileges restored > /tmp/restored-schema-raw.sql
+sed '/^\\restrict /d; /^\\unrestrict /d' /tmp/restored-schema-raw.sql > /tmp/restored-schema.sql
 test -s /tmp/source-schema.sql; cmp /tmp/source-schema.sql /tmp/restored-schema.sql; echo 'INDEPENDENT_SCHEMA_DEFINITIONS_MATCH=PASS (ownership and grants excluded)'
 roles=$(psql -XAt -v ON_ERROR_STOP=1 -U migration_owner -d edxso -c "SELECT rolname FROM pg_roles WHERE rolname = 'migration_owner' OR rolname LIKE 'edxso_%' ORDER BY rolname") || { echo 'role enumeration failed' >&2; exit 1; }
 expected_roles=$(printf '%s\n' edxso_api edxso_auth_owner edxso_credit_owner edxso_function_owner edxso_probe edxso_probe_owner edxso_schema_owner edxso_worker edxso_worker_owner migration_owner)

@@ -1,6 +1,6 @@
 # Local trust boundaries
 
-API, worker, database, local edge, challenge and monitoring controls have local tests; the CI workflow has not been observed on GitHub. Consult the checkpoint for tested scope, outstanding monitoring image findings and limitations.
+API, worker, database, local edge, challenge and monitoring controls have local tests; the CI workflow has not been observed on GitHub. Consult the checkpoint for tested scope, pending dependency verification and limitations.
 
 ```mermaid
 flowchart LR

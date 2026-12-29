@@ -1,6 +1,6 @@
 # Local system architecture
 
-The frontend static-file server and API share one container; the local loopback edge, worker, PostgreSQL and Redis run separately. The monitoring overlay adds a browser probe, Prometheus, an authenticated local dashboard and alert routing. Consult the checkpoint for tested scope, outstanding image findings and the separate-approval boundary.
+The frontend static-file server and API share one container; the local loopback edge, worker, PostgreSQL and Redis run separately. The monitoring overlay adds a browser probe, Prometheus, an authenticated local dashboard and alert routing. Consult the checkpoint for tested scope, pending dependency verification and the separate-approval boundary.
 
 ```mermaid
 flowchart LR
