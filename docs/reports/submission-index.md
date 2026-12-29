@@ -21,3 +21,5 @@ Current remediation supersedes earlier historical gate statements: 151 individua
 [Previous-image rollback rehearsal](../evidence/g5/rollback-rehearsal-attempt-1.txt) passed against retained earlier images with unchanged application and migration sources; cross-migration rollback remains untested.
 
 The first release-commit scan found 151 further matches in the exception register: each is a verified commit ID and is mapped individually in [the register recheck](../evidence/g5/gitleaks-register-findings.json). The release scan must be rerun after these exact additional exceptions.
+
+The full-history scan passed at a28ee49 with 302 individually scoped exceptions; a generated token was detected. Rescan any later release HEAD. See [scan evidence](../evidence/g5/gitleaks-history-a28ee49.txt).
