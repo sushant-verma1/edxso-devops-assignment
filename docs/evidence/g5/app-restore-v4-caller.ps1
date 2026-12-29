@@ -1,5 +1,7 @@
 $ErrorActionPreference='Stop'
 $project='edxso-test-restore-'+[guid]::NewGuid().ToString('N').Substring(0,10);$created=$false
+$names=@('EDXSO_TEST_PROJECT','APP_PORT','PUBLIC_ORIGIN','TEST_ORIGIN','SIMULATION_SECONDS','WORKER_CONCURRENCY')
+$prior=@{};foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}
 $env:EDXSO_TEST_PROJECT=$project;$env:APP_PORT='18452';$env:PUBLIC_ORIGIN='http://localhost:18452';$env:TEST_ORIGIN=$env:PUBLIC_ORIGIN;$env:SIMULATION_SECONDS='30';$env:WORKER_CONCURRENCY='10'
 try{
  "UTC=$([DateTimeOffset]::UtcNow.ToString('o')) PROJECT=$project";git rev-parse HEAD
@@ -33,4 +35,7 @@ try{
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(90);do{try{$v=Invoke-RestMethod "$env:TEST_ORIGIN/health/ready";if($v.ok){break}}catch{};Start-Sleep 2}while([DateTimeOffset]::UtcNow -lt $deadline);if(!$v.ok){throw 'restored app not ready'}
  node tests/integration/g1.mjs;if($LASTEXITCODE -ne 0){throw 'post-restore app fixture failed'}
  'RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED'
-}finally{if($created){docker compose -p $project down --volumes;if($LASTEXITCODE -ne 0){throw 'disposable fixture cleanup failed'}};'DISPOSABLE_FIXTURE_CLEANUP_COMPLETE'}
+}finally{
+ try{if($created){docker compose -p $project down --volumes;if($LASTEXITCODE -ne 0){throw 'disposable fixture cleanup failed'}};'DISPOSABLE_FIXTURE_CLEANUP_COMPLETE'}
+ finally{foreach($name in $names){[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')};'ENVIRONMENT_RESTORED'}
+}
