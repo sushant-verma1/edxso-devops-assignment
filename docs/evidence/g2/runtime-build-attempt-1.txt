@@ -1,0 +1,88 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 869B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 906B done
+#6 DONE 0.0s
+
+#7 [build 3/8] COPY package*.json ./
+#7 CACHED
+
+#8 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#8 CACHED
+
+#9 [build 2/8] WORKDIR /srv/app
+#9 CACHED
+
+#10 [build 5/8] COPY apps ./apps
+#10 CACHED
+
+#11 [build 6/8] COPY packages/db ./packages/db
+#11 CACHED
+
+#12 [build 7/8] RUN npm run build
+#12 CACHED
+
+#13 [stage-1 1/8] FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
+#13 resolve gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe 0.0s done
+#13 DONE 0.5s
+
+#14 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#14 ...
+
+#15 [stage-1 2/8] WORKDIR /srv/app
+#15 DONE 0.0s
+
+#14 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#14 10.34 
+#14 10.34 removed 56 packages in 10s
+#14 DONE 10.4s
+
+#16 [stage-1 3/8] COPY --from=build /srv/app/package.json ./package.json
+#16 DONE 0.0s
+
+#17 [stage-1 4/8] COPY --from=build /srv/app/node_modules ./node_modules
+#17 DONE 0.3s
+
+#18 [stage-1 5/8] COPY --from=build /srv/app/apps/api ./apps/api
+#18 DONE 0.0s
+
+#19 [stage-1 6/8] COPY --from=build /srv/app/apps/worker ./apps/worker
+#19 DONE 0.0s
+
+#20 [stage-1 7/8] COPY --from=build /srv/app/packages/db ./packages/db
+#20 DONE 0.1s
+
+#21 [stage-1 8/8] COPY --from=build /srv/app/dist ./dist
+#21 DONE 0.0s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 1.2s done
+#22 exporting manifest sha256:8f26abb31cbdb7a78c81fa601f09862eaa867c94fcff9a6f0cc55b92d1781ca8 0.0s done
+#22 exporting config sha256:48f54952e2e2d0f0883fd777e849c41ce33fee47779b3740459908eedac487d4 done
+#22 exporting attestation manifest sha256:ae1194bde972bc4386e71d55f63907c47bd2104bfe5b1fffe417924c86407f01 0.0s done
+#22 exporting manifest list sha256:1cb4b789c047ecd064ae4cb5458895cdd6a6d774a743fbe4063309105510015e 0.0s done
+#22 naming to docker.io/library/edxso-security-scan:local done
+#22 unpacking to docker.io/library/edxso-security-scan:local
+#22 unpacking to docker.io/library/edxso-security-scan:local 0.4s done
+#22 DONE 1.7s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/chkngbo227oopsryf575zjs8q

@@ -1,0 +1,29 @@
+limit_req_zone $binary_remote_addr zone=general:10m rate=10r/s;
+limit_req_zone $binary_remote_addr zone=auth:10m rate=5r/s;
+limit_req_zone $binary_remote_addr zone=catalog:10m rate=2r/s;
+limit_req_status 429;
+server_tokens off;
+
+server {
+    listen 8080 default_server;
+    client_max_body_size 8k;
+    location = /metrics { return 404; }
+    location ^~ /api/auth/ {
+        limit_req zone=auth burst=10 nodelay;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_pass http://api:8080;
+    }
+    location = /api/demo-content {
+        limit_req zone=catalog burst=3 nodelay;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_pass http://api:8080;
+    }
+    location / {
+        limit_req zone=general burst=20 nodelay;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_pass http://api:8080;
+    }
+}

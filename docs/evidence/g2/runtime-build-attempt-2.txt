@@ -1,0 +1,106 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 976B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B done
+#3 DONE 0.0s
+
+#4 [build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#4 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#4 CACHED
+
+#5 [build 2/8] WORKDIR /srv/app
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 13.99kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build 3/8] COPY package*.json ./
+#7 DONE 0.0s
+
+#8 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#8 ...
+
+#9 [stage-1 2/9] RUN rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#9 DONE 0.7s
+
+#10 [stage-1 3/9] WORKDIR /srv/app
+#10 DONE 0.0s
+
+#8 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#8 2.431 npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+#8 5.986 
+#8 5.986 added 157 packages in 6s
+#8 5.989 npm notice
+#8 5.989 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#8 5.989 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 5.989 npm notice To update run: npm install -g npm@12.2.3
+#8 5.989 npm notice
+#8 DONE 6.2s
+
+#11 [build 5/8] COPY apps ./apps
+#11 DONE 0.1s
+
+#12 [build 6/8] COPY packages/db ./packages/db
+#12 DONE 0.0s
+
+#13 [build 7/8] RUN npm run build
+#13 0.305 
+#13 0.305 > edxso-phase-zero@0.0.0 build
+#13 0.305 > vite build --config apps/web/vite.config.mjs
+#13 0.305 
+#13 0.581 vite v8.4.6 building client environment for production...
+#13 0.593 transforming...
+#13 0.653 ✓ 15 modules transformed.
+#13 0.695 rendering chunks...
+#13 0.735 computing gzip size...
+#13 0.738 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#13 0.738 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#13 0.738 dist/web/assets/index-C68trQhq.js   226.43 kB │ gzip: 71.13 kB
+#13 0.738 
+#13 0.739 ✓ built in 156ms
+#13 DONE 0.8s
+
+#14 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#14 8.371 
+#14 8.371 removed 56 packages in 8s
+#14 DONE 8.4s
+
+#15 [stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#15 DONE 0.0s
+
+#16 [stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#16 DONE 0.4s
+
+#17 [stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#17 DONE 0.0s
+
+#18 [stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#18 DONE 0.0s
+
+#19 [stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#19 DONE 0.0s
+
+#20 [stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 0.9s done
+#21 exporting manifest sha256:4f746503a2c3a0798b476caa18febaa7c02878d0220108ebf7692ea9d9240afe done
+#21 exporting config sha256:612980450b865bbd9db820ceb0873c310bead2e1198dea359aa9e4a7ac3e6fc4 done
+#21 exporting attestation manifest sha256:48af6d3b148b48b9b3036182a559f8e27922bce0306419a28ff0cfdf03da26ac 0.0s done
+#21 exporting manifest list sha256:bb110697f7e0c8afde89bdf8eaf055d86d0a044f20275556ac778503de9dc0ad done
+#21 naming to docker.io/library/edxso-security-scan:alpine done
+#21 unpacking to docker.io/library/edxso-security-scan:alpine
+#21 unpacking to docker.io/library/edxso-security-scan:alpine 0.4s done
+#21 DONE 1.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jzajv34kmh7mdn8tjr9oanrbv

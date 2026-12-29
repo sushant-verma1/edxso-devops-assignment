@@ -1,0 +1,50 @@
+name: Security and release gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - name: Install, syntax and build
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          git diff --check
+          find apps packages tests -name '*.mjs' -exec node --check {} \;
+          npm run build
+      - name: Dependency vulnerability gate
+        run: npm audit --audit-level=high
+      - name: Secret gate, full history
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro" -w /repo
+          -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --redact --no-banner --exit-code 1
+      - name: Real PostgreSQL, Redis, WAF and worker integration
+        env:
+          EDXSO_TEST_PROJECT: edxso-test-ci-${{ github.run_id }}-${{ github.run_attempt }}
+        run: bash scripts/security/ci-integration.sh
+      - name: Build runtime image
+        run: docker build -t edxso-release-candidate:ci .
+      - name: Container vulnerability gate
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+          aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 edxso-release-candidate:ci
+  release-gate:
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - run: echo 'Security and integration checks passed; deployment requires separate approval.'

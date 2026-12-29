@@ -1,6 +1,6 @@
 # Requirements traceability — implementation and planned evidence
 
-Source: EDXSO Assignment 1, pages 1–5. Phase 1 code and real-service test evidence exist in `apps/`, `packages/db/`, `compose.yaml`, `tests/integration/` and `docs/evidence/g1/`; G1 remains under independent review. The table also includes later-phase artifacts and validation that remain planned. Consult checkpoint.md for observed results and limitations.
+Source: EDXSO Assignment 1, pages 1–5. G1 has an independent technical PASS; Phase 2 implementation and verification are in progress. Code and real-service evidence are in `apps/`, `packages/db/`, `compose.yaml`, `tests/integration/`, and `docs/evidence/`. The table also includes later-phase artifacts and validation that remain planned. Consult checkpoint.md for observed results and limitations.
 
 | Requirement | Planned artifact | Concrete verification |
 |---|---|---|

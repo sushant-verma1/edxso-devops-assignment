@@ -1,0 +1,1 @@
+synthetic secret fixture: scanner exit=1; finding_indicated=True; result=PASS

@@ -27,7 +27,7 @@ services:
       retries: 20
   migrate:
     build: .
-    command: ["node", "packages/db/migrate.mjs"]
+    command: ["packages/db/migrate.mjs"]
     environment:
       DB_HOST: db
       DB_NAME: edxso
@@ -40,7 +40,7 @@ services:
     restart: "no"
   api:
     build: .
-    command: ["node", "apps/api/server.mjs"]
+    command: ["apps/api/server.mjs"]
     environment:
       DB_HOST: db
       DB_NAME: edxso
@@ -48,19 +48,31 @@ services:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:18431}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       NODE_ENV: production
-    ports: ["127.0.0.1:${APP_PORT:-18431}:8080"]
     depends_on:
       migrate: {condition: service_completed_successfully}
-    networks: [private, frontend]
+    networks: [private, origin]
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 5s
       retries: 3
+  edge:
+    image: owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts@sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f
+    environment:
+      BACKEND: http://api:8080
+      MODSEC_RULE_ENGINE: "On"
+      ACCESSLOG: /dev/null
+    volumes:
+      - ./infra/edge/default.conf.template:/etc/nginx/templates/conf.d/default.conf.template:ro
+    ports: ["127.0.0.1:${APP_PORT:-18431}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [origin, frontend]
+    restart: unless-stopped
   worker:
     build: .
-    command: ["node", "apps/worker/worker.mjs"]
+    command: ["apps/worker/worker.mjs"]
     environment:
       DB_HOST: db
       DB_NAME: edxso
@@ -79,6 +91,8 @@ services:
       retries: 3
 networks:
   private:
+    internal: true
+  origin:
     internal: true
   frontend: {}
 volumes:

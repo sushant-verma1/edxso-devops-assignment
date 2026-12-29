@@ -1,0 +1,214 @@
+TIMESTAMP: 2026-12-29T16:34:49.2946434+05:30
+PROJECT: edxso-test-durable-abd159d0e2; ORIGIN: http://localhost:18439; GROUP: durable; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+1e806e4aeda3795ec4387437cf02ad6bdeb10fcb
+COMMAND: git status --short
+ M apps/web/src/main.jsx
+ M checkpoint.md
+ M tests/integration/run-isolated.ps1
+?? docs/evidence/g2/
+?? tests/integration/durable-submission.mjs
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-durable-abd159d0e2 up -d --build
+ Image edxso-test-durable-abd159d0e2-migrate Building 
+ Image edxso-test-durable-abd159d0e2-api Building 
+ Image edxso-test-durable-abd159d0e2-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 DONE 0.0s
+
+#6 [worker 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 DONE 0.0s
+
+#5 [migrate internal] load build context
+#5 transferring context: 11.69kB 0.0s done
+#5 DONE 0.0s
+
+#7 [worker 2/7] WORKDIR /srv/app
+#7 CACHED
+
+#8 [worker 3/7] COPY package*.json ./
+#8 CACHED
+
+#9 [migrate 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [migrate 5/7] COPY apps ./apps
+#10 DONE 0.0s
+
+#11 [migrate 6/7] COPY packages/db ./packages/db
+#11 DONE 0.0s
+
+#11 [worker 6/7] COPY packages/db ./packages/db
+#11 DONE 0.0s
+
+#12 [api 7/7] RUN npm run build
+#12 0.570 
+#12 0.570 > edxso-phase-zero@0.0.0 build
+#12 0.570 > vite build --config apps/web/vite.config.mjs
+#12 0.570 
+#12 0.849 vite v8.4.6 building client environment for production...
+#12 0.864 transforming...
+#12 0.956 ✓ 15 modules transformed.
+#12 1.008 rendering chunks...
+#12 1.051 computing gzip size...
+#12 1.055 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#12 1.055 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#12 1.055 dist/web/assets/index-C68trQhq.js   226.43 kB │ gzip: 71.13 kB
+#12 1.055 
+#12 1.056 ✓ built in 205ms
+#12 DONE 1.1s
+
+#13 [api] exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:485a10d843d34a94bb4cb60ee12eeddc7195c248f6a7aa9477fbf1a161b9c49b 0.0s done
+#13 exporting config sha256:7e68baf4a48592a072568ccfc4fa5b83b71d04e3bb392094ee675a7fa9f38f7d 0.0s done
+#13 exporting attestation manifest sha256:2183216d6c1b8e641c63838f4567b95102da162c33afa35c9a3955e16c653030
+#13 exporting attestation manifest sha256:2183216d6c1b8e641c63838f4567b95102da162c33afa35c9a3955e16c653030 0.0s done
+#13 exporting manifest list sha256:b391090c865e59a0746e6ec90c7606e324145bb7327f513bbdd55c01e8589398 0.0s done
+#13 naming to docker.io/library/edxso-test-durable-abd159d0e2-api:latest 0.0s done
+#13 unpacking to docker.io/library/edxso-test-durable-abd159d0e2-api:latest
+#13 unpacking to docker.io/library/edxso-test-durable-abd159d0e2-api:latest 0.1s done
+#13 DONE 0.5s
+
+#14 [migrate] exporting to image
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:5b5ff1030f6c1582b2d441b84e8ce12c0057cb711ace59ec6e59d9c8bd7600f5 0.0s done
+#14 exporting config sha256:01e7b226f3e5bfa7611bfccd2b7d0db5bf23a8760ab9f546bef6bad1ac21ee1d 0.0s done
+#14 exporting attestation manifest sha256:c02ceae9afffef6b47039acb52710eaafa0da971c3238d5ee78c5fdc9bec5e10 0.0s done
+#14 exporting manifest list sha256:f5733c85b15bcb4c1a030bf817a974571423288614c4b0d82990028e95bb6cc1 0.0s done
+#14 naming to docker.io/library/edxso-test-durable-abd159d0e2-migrate:latest done
+#14 unpacking to docker.io/library/edxso-test-durable-abd159d0e2-migrate:latest 0.1s done
+#14 DONE 0.5s
+
+#15 [worker] exporting to image
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:c70b9d6e7fb56924e1b3f3e06917a530e61958a7072724ef121181cecd4b25d3 0.0s done
+#15 exporting config sha256:8ad294218785d5a91e25b102d30bc2712abdcc8e1185741c11840723d1d3fc9e 0.0s done
+#15 exporting attestation manifest sha256:cc203c7a997d49c22729ddb00616ebcfc352733737d1f37dc1f8f7f582af26a5 0.0s done
+#15 exporting manifest list sha256:db1f01a1db6769b6da1619d688fdc08e4d715c467a136fa65e40a3f572ed7bf5 0.0s done
+#15 naming to docker.io/library/edxso-test-durable-abd159d0e2-worker:latest done
+#15 unpacking to docker.io/library/edxso-test-durable-abd159d0e2-worker:latest 0.1s done
+#15 DONE 0.5s
+
+#16 [migrate] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [api] resolving provenance for metadata file
+#17 DONE 0.1s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image edxso-test-durable-abd159d0e2-migrate Built 
+ Image edxso-test-durable-abd159d0e2-worker Built 
+ Image edxso-test-durable-abd159d0e2-api Built 
+ Network edxso-test-durable-abd159d0e2_frontend Creating 
+ Network edxso-test-durable-abd159d0e2_private Creating 
+ Volume edxso-test-durable-abd159d0e2_pg_data Creating 
+ Network edxso-test-durable-abd159d0e2_frontend Creating 
+ Network edxso-test-durable-abd159d0e2_private Creating 
+ Volume edxso-test-durable-abd159d0e2_redis_data Creating 
+ Volume edxso-test-durable-abd159d0e2_redis_data Creating 
+ Volume edxso-test-durable-abd159d0e2_pg_data Creating 
+ Volume edxso-test-durable-abd159d0e2_pg_data Created 
+ Volume edxso-test-durable-abd159d0e2_pg_data Created 
+ Volume edxso-test-durable-abd159d0e2_redis_data Created 
+ Volume edxso-test-durable-abd159d0e2_redis_data Created 
+ Network edxso-test-durable-abd159d0e2_frontend Created 
+ Network edxso-test-durable-abd159d0e2_frontend Created 
+ Network edxso-test-durable-abd159d0e2_private Created 
+ Network edxso-test-durable-abd159d0e2_private Created 
+ Container edxso-test-durable-abd159d0e2-db-1 Creating 
+ Container edxso-test-durable-abd159d0e2-redis-1 Creating 
+ Container edxso-test-durable-abd159d0e2-redis-1 Created 
+ Container edxso-test-durable-abd159d0e2-db-1 Created 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Creating 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Created 
+ Container edxso-test-durable-abd159d0e2-worker-1 Creating 
+ Container edxso-test-durable-abd159d0e2-api-1 Creating 
+ Container edxso-test-durable-abd159d0e2-worker-1 Created 
+ Container edxso-test-durable-abd159d0e2-api-1 Created 
+ Container edxso-test-durable-abd159d0e2-db-1 Starting 
+ Container edxso-test-durable-abd159d0e2-redis-1 Starting 
+ Container edxso-test-durable-abd159d0e2-db-1 Started 
+ Container edxso-test-durable-abd159d0e2-db-1 Waiting 
+ Container edxso-test-durable-abd159d0e2-redis-1 Started 
+ Container edxso-test-durable-abd159d0e2-db-1 Healthy 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Starting 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Started 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Waiting 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Waiting 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Exited 
+ Container edxso-test-durable-abd159d0e2-api-1 Starting 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Exited 
+ Container edxso-test-durable-abd159d0e2-worker-1 Starting 
+ Container edxso-test-durable-abd159d0e2-api-1 Started 
+ Container edxso-test-durable-abd159d0e2-worker-1 Started 
+COMMAND: node tests/integration/durable-submission.mjs
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Password (12+ characters)')
+
+    at signInIfNeeded (C:\Users\user\Downloads\assesment\tests\integration\durable-submission.mjs:13:320)
+    at async file:///C:/Users/user/Downloads/assesment/tests/integration/durable-submission.mjs:19:42 {
+  log: [ "  - waiting for getByLabel('Password (12+ characters)')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.14.0
+COMMAND: docker compose -p edxso-test-durable-abd159d0e2 down --volumes (only resources created by this run)
+ Container edxso-test-durable-abd159d0e2-api-1 Stopping 
+ Container edxso-test-durable-abd159d0e2-redis-1 Stopping 
+ Container edxso-test-durable-abd159d0e2-worker-1 Stopping 
+ Container edxso-test-durable-abd159d0e2-worker-1 Stopped 
+ Container edxso-test-durable-abd159d0e2-worker-1 Removing 
+ Container edxso-test-durable-abd159d0e2-redis-1 Stopped 
+ Container edxso-test-durable-abd159d0e2-redis-1 Removing 
+ Container edxso-test-durable-abd159d0e2-worker-1 Removed 
+ Container edxso-test-durable-abd159d0e2-redis-1 Removed 
+ Container edxso-test-durable-abd159d0e2-api-1 Stopped 
+ Container edxso-test-durable-abd159d0e2-api-1 Removing 
+ Container edxso-test-durable-abd159d0e2-api-1 Removed 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Stopping 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Stopped 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Removing 
+ Container edxso-test-durable-abd159d0e2-migrate-1 Removed 
+ Container edxso-test-durable-abd159d0e2-db-1 Stopping 
+ Container edxso-test-durable-abd159d0e2-db-1 Stopped 
+ Container edxso-test-durable-abd159d0e2-db-1 Removing 
+ Container edxso-test-durable-abd159d0e2-db-1 Removed 
+ Network edxso-test-durable-abd159d0e2_frontend Removing 
+ Volume edxso-test-durable-abd159d0e2_redis_data Removing 
+ Volume edxso-test-durable-abd159d0e2_pg_data Removing 
+ Network edxso-test-durable-abd159d0e2_private Removing 
+ Volume edxso-test-durable-abd159d0e2_pg_data Removed 
+ Volume edxso-test-durable-abd159d0e2_redis_data Removed 
+ Network edxso-test-durable-abd159d0e2_private Removed 
+ Network edxso-test-durable-abd159d0e2_frontend Removed 
+ENVIRONMENT_RESTORED PASS

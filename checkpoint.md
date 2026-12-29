@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 1 — technical G1 PASS; candidate approved G0 and authorized Phase 1  
+**Current phase:** Phase 2 — IN PROGRESS; candidate approved G1 and authorized Phase 2
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Candidate independent verification remains pending. Obtain candidate approval before starting Phase 2.
+**Next action:** Implement and verify application, database, edge and CI security and durable ambiguous-submission recovery, then obtain a fresh independent GPT-6.3 Astra High G2 review. Candidate independent verification remains pending; Phase 3 requires separate approval.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -41,7 +41,7 @@ Never check off a gate because files merely exist, static code appears plausible
 |---|---|---|---|---|
 | G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approved Phase 1 |
 | G1 | 8–24h | PASS (technical) | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | GPT-6.3 Astra High PASS on `e93424262742ef54253f479fe11064773068ddfe`; human verification pending |
-| G2 | 24–38h | NOT STARTED | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Pending |
+| G2 | 24–38h | IN PROGRESS | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Candidate authorized Phase 2; implementation and evidence pending |
 | G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
 | G4 | 48–64h | NOT STARTED | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
 | G5 | 64–72h | NOT STARTED | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
@@ -247,3 +247,11 @@ Candidate approved G0 and explicitly authorized Phase 1. Independent candidate v
 - GPT-6.3 Astra with High reasoning independently reviewed `e93424262742ef54253f479fe11064773068ddfe` and returned **PASS for G1 technical criteria**, with no unresolved Critical, High, Medium or Low G1 findings. The reviewer inspected the official assignment, implementation and supporting evidence without modifying files or rerunning disruptive tests. The A/B/A idempotency finding was considered resolved.
 - Evidence limits: browser checks observe reused keys and one reservation before final settlement for each interleaved case; a separate duplicate-delivery test verifies one result, one settlement and the corresponding 90/0 balance. Pending frontend keys live in page memory and are cleared on session changes; they do not survive a reload. Deliberately aged fixtures were used in long-outage checks.
 - Candidate independent verification is **PENDING**. Phase 2, final submission, and external deployment require the candidate's separate approval. Bot protection, CI security scans, full monitoring and alerts, load testing, and later deliverables are not claimed complete.
+
+### G2 implementation and exploratory verification — 2026-12-29 IST
+
+- Candidate approved G1 and authorized Phase 2. G2 is IN PROGRESS. No Phase 3 work or external deployment is authorized.
+- Added browser-persistent, account-scoped unresolved idempotency keys. `docs/evidence/g2/durable-attempt-3.txt` records a full browser restart after a deliberately lost generation response and a reload after a deliberately lost retry response; each replay returned the original job and reached exactly one settlement. The earlier failed harness timing attempts are retained. This run used uncommitted source, as its status output records; a fresh run against a recorded commit is required.
+- Added local ModSecurity/OWASP CRS edge with separate connection-IP limits, API-origin isolation, bounded body, a computational catalog challenge, login account limit, and security counters. `edge-attempt-1.txt`, `surface-attempt-1.txt` and `ci-local-attempt-1.txt` record actual local tests. The CI script run compared a disposable fictional-content baseline (30 requests, 90 items) against the protected catalog (30 requests, 12 items, 26 HTTP 429) and tested spoofed forwarding headers. This is a small local experiment, not a distributed attack or proof of bot prevention.
+- Added response security headers and reduced runtime image contents. Baseline evidence includes missing security headers and 30 unrestricted local health responses. Initial Trivy scans failed; `trivy-attempt-4.txt` reports zero HIGH/CRITICAL findings in the tested application image, while recording an Alpine support-metadata warning. Full and production npm audits reported zero vulnerabilities; `gitleaks-fixture.txt` demonstrates a synthetic finding blocks; the initial Git-history scan found no leaks. Evidence reflects exploratory working-tree builds, not a GitHub-hosted workflow run.
+- See `docs/security/phase2.md` and findings register for scope and limitations. Before a G2 verdict: rerun regressions and scans on a recorded revision, finish evidence and AI disclosure, and obtain a fresh independent GPT-6.3 Astra High review. Candidate verification remains PENDING.

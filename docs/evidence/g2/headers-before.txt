@@ -1,0 +1,1 @@
+{"scenario":"existing_frontend_security_headers","status":200,"csp":false,"nosniff":null,"frame":null}

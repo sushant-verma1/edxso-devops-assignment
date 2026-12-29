@@ -1,11 +1,11 @@
-param([ValidateSet('core','recovery','queue','browser','security')][string]$Group='core',[ValidateRange(1,10)][int]$Concurrency=2)
+param([ValidateSet('core','recovery','queue','browser','security','durable','edge','surface')][string]$Group='core',[ValidateRange(1,10)][int]$Concurrency=2)
 $ErrorActionPreference='Stop'
 $names=@('EDXSO_TEST_PROJECT','APP_PORT','PUBLIC_ORIGIN','TEST_ORIGIN','SIMULATION_SECONDS','WORKER_CONCURRENCY','PLAYWRIGHT_MODULE','BROWSER_EXE')
 $prior=@{};foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}
 $project="edxso-test-$Group-$([Guid]::NewGuid().ToString('N').Substring(0,10))"
 $created=$false
 try {
- $port=@{core=18434;recovery=18435;queue=18436;browser=18437;security=18438}[$Group]
+ $port=@{core=18434;recovery=18435;queue=18436;browser=18437;security=18438;durable=18439;edge=18440;surface=18441}[$Group]
  $env:EDXSO_TEST_PROJECT=$project;$env:APP_PORT="$port";$env:PUBLIC_ORIGIN="http://localhost:$port";$env:TEST_ORIGIN=$env:PUBLIC_ORIGIN
  $env:SIMULATION_SECONDS='30';$env:WORKER_CONCURRENCY="$Concurrency"
  if(-not $env:PLAYWRIGHT_MODULE){$env:PLAYWRIGHT_MODULE=Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'}
@@ -14,7 +14,7 @@ try {
  $containers=docker ps -aq --filter "label=com.docker.compose.project=$project"
  $volumes=docker volume ls -q --filter "label=com.docker.compose.project=$project"
  if($containers -or $volumes){throw 'Test project already exists; refusing to touch it.'}
- $scripts=@{core=@('g1.mjs','security.mjs','browser-review.mjs');recovery=@('review-regressions.mjs','exhaustion.mjs');queue=@('outbox.mjs','dispatcher-crash.mjs','duplicate.mjs','fairness.mjs');browser=@('browser-review.mjs');security=@('security.mjs')}[$Group]
+ $scripts=@{core=@('g1.mjs','security.mjs','browser-review.mjs');recovery=@('review-regressions.mjs','exhaustion.mjs');queue=@('outbox.mjs','dispatcher-crash.mjs','duplicate.mjs','fairness.mjs');browser=@('browser-review.mjs');security=@('security.mjs');durable=@('durable-submission.mjs');edge=@('edge.mjs');surface=@('surface.mjs')}[$Group]
  Write-Output "TIMESTAMP: $(Get-Date -Format o)"
  Write-Output "PROJECT: $project; ORIGIN: $env:TEST_ORIGIN; GROUP: $Group; SIMULATION_SECONDS=$env:SIMULATION_SECONDS; WORKER_CONCURRENCY=$env:WORKER_CONCURRENCY"
  Write-Output 'COMMAND: git rev-parse HEAD';git rev-parse HEAD
