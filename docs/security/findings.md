@@ -25,6 +25,6 @@ For additional findings record severity, affected asset, business impact, recomm
 
 ## Phase 5 open verification findings
 
-- **G5-01 High, release gate:** Unmodified full-history secret scan fails on150 historical Trivy report entries; exact matches classified116 public SHA-1 digests and34 public commit URLs. No exception or history rewrite approved. See `docs/evidence/g5/history-secrets-failed.txt` and `history-classification-complete.txt`.
-- **G5-02 High, dependency verification:** Final Prometheus UI audit could not reach GitHub in two attempts; actual post-expiry check and fresh G3 review remain pending.
-- **G5-03 Medium, recovery:** A disposable PostgreSQL dump/restore fixture passed aggregate checks, but full application rollback and previous-image migration compatibility remain unverified.
+- **G5-01 High, release gate:** Unmodified full-history secret scan fails on150 historical Trivy report entries; exact matches classified116 public SHA-1 digests and34 public commit URLs. Owner: release/security lead. No exception or history rewrite approved. See `docs/evidence/g5/history-secrets-failed.txt` and `history-classification-complete.txt`; rerun the unmodified history gate at the intended release revision after an approved resolution.
+- **G5-02 High, dependency verification:** Final Prometheus UI audit could not reach GitHub in two attempts; owner: dependency/release engineer. Rerun both pinned audits when GitHub is reachable; actual post-expiry check and fresh G3 review remain pending.
+- **G5-03 Medium, recovery:** Owner: database/release engineer. A disposable PostgreSQL dump/restore fixture passed exact two-row and aggregate checks (`docs/evidence/g5/backup-attempt-3.txt`); full application rollback and previous-image migration compatibility remain unverified. Rehearse application-schema, roles/RLS, ledger invariants and compatible prior-image recovery using disposable data before claiming full recovery readiness.

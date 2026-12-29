@@ -17,10 +17,10 @@ Source: EDXSO Assignment 1, pages 1–5. G1 and G2 have independent technical PA
 | Safety and disclosure | docs/ai-disclosure.md, evidence index, checkpoint | Candidate records independent verification; only authorized local fictional targets; no secrets, invented results or paid resources |
 
 ## Ambiguities and gaps
-- PDF permits equivalent edge controls; local WAF plus challenge needs feasibility proof and is not equivalent to a globally distributed Cloudflare service. WAF/challenge were exercised locally; accessibility and distributed deployment remain unverified.
+- PDF permits equivalent edge controls; local WAF and challenge have been exercised, but they are not equivalent to a globally distributed managed edge. WAF/challenge were exercised locally; accessibility and distributed deployment remain unverified.
 - PDF says report what broke first; if no failure occurs within the declared workload, report observed limiting factor and no failure honestly, rather than manufacture one.
 - Incident reports 312 failed generations, not unique customers or refund amount. Identify actual affected users from ledger data in the fictional response plan.
 - PDF permits editable diagram sources; PNG/PDF exports are optional in the PDF, although the planning documents propose exports. Receipt timestamp and submission deadline are unknown.
 - A simulated metadata artifact is proposed as the result; assignment requires a simulated job, not a real video. Free credits/cost are implementation choices.
 
-Current actual evidence: [submission index](reports/submission-index.md), [AI disclosure](ai-disclosure.md), [security methodology/findings](security/findings.md), [G5 final scan and clone evidence](evidence/g5/). Formal gates and candidate verification remain pending as recorded in checkpoint.md.
+Current actual evidence: [submission index](reports/submission-index.md), [AI disclosure](ai-disclosure.md), [security methodology](security/attack-surface.md) and [findings](security/findings.md), [G5 final scan and clone evidence](evidence/g5/). Formal gates and candidate verification remain pending as recorded in checkpoint.md.
