@@ -1,0 +1,760 @@
+{
+  "findings": [
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 6,
+      "original_register_entry": 1
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 15,
+      "original_register_entry": 2
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 24,
+      "original_register_entry": 3
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 33,
+      "original_register_entry": 4
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 42,
+      "original_register_entry": 5
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 51,
+      "original_register_entry": 6
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 60,
+      "original_register_entry": 7
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 69,
+      "original_register_entry": 8
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 78,
+      "original_register_entry": 9
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 87,
+      "original_register_entry": 10
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 96,
+      "original_register_entry": 11
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 105,
+      "original_register_entry": 12
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 114,
+      "original_register_entry": 13
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 123,
+      "original_register_entry": 14
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 132,
+      "original_register_entry": 15
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 141,
+      "original_register_entry": 16
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 150,
+      "original_register_entry": 17
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 159,
+      "original_register_entry": 18
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 168,
+      "original_register_entry": 19
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 177,
+      "original_register_entry": 20
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 186,
+      "original_register_entry": 21
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 195,
+      "original_register_entry": 22
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 204,
+      "original_register_entry": 23
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 213,
+      "original_register_entry": 24
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 222,
+      "original_register_entry": 25
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 231,
+      "original_register_entry": 26
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 240,
+      "original_register_entry": 27
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 249,
+      "original_register_entry": 28
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 258,
+      "original_register_entry": 29
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 267,
+      "original_register_entry": 30
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 276,
+      "original_register_entry": 31
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 285,
+      "original_register_entry": 32
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 294,
+      "original_register_entry": 33
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 303,
+      "original_register_entry": 34
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 312,
+      "original_register_entry": 35
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 321,
+      "original_register_entry": 36
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 330,
+      "original_register_entry": 37
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 339,
+      "original_register_entry": 38
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 348,
+      "original_register_entry": 39
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 357,
+      "original_register_entry": 40
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 366,
+      "original_register_entry": 41
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 375,
+      "original_register_entry": 42
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 384,
+      "original_register_entry": 43
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 393,
+      "original_register_entry": 44
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 402,
+      "original_register_entry": 45
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 411,
+      "original_register_entry": 46
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 420,
+      "original_register_entry": 47
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 429,
+      "original_register_entry": 48
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 438,
+      "original_register_entry": 49
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 447,
+      "original_register_entry": 50
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 456,
+      "original_register_entry": 51
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 465,
+      "original_register_entry": 52
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 474,
+      "original_register_entry": 53
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 483,
+      "original_register_entry": 54
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 492,
+      "original_register_entry": 55
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 501,
+      "original_register_entry": 56
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 510,
+      "original_register_entry": 57
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 519,
+      "original_register_entry": 58
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 528,
+      "original_register_entry": 59
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 537,
+      "original_register_entry": 60
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 546,
+      "original_register_entry": 61
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 555,
+      "original_register_entry": 62
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 564,
+      "original_register_entry": 63
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 573,
+      "original_register_entry": 64
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 582,
+      "original_register_entry": 65
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 591,
+      "original_register_entry": 66
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 600,
+      "original_register_entry": 67
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 609,
+      "original_register_entry": 68
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 618,
+      "original_register_entry": 69
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 627,
+      "original_register_entry": 70
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 636,
+      "original_register_entry": 71
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 645,
+      "original_register_entry": 72
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 654,
+      "original_register_entry": 73
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 663,
+      "original_register_entry": 74
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 672,
+      "original_register_entry": 75
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 681,
+      "original_register_entry": 76
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 690,
+      "original_register_entry": 77
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 699,
+      "original_register_entry": 78
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 708,
+      "original_register_entry": 79
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 717,
+      "original_register_entry": 80
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 726,
+      "original_register_entry": 81
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 735,
+      "original_register_entry": 82
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 744,
+      "original_register_entry": 83
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 753,
+      "original_register_entry": 84
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 762,
+      "original_register_entry": 85
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 771,
+      "original_register_entry": 86
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 780,
+      "original_register_entry": 87
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 789,
+      "original_register_entry": 88
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 798,
+      "original_register_entry": 89
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 807,
+      "original_register_entry": 90
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 816,
+      "original_register_entry": 91
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 825,
+      "original_register_entry": 92
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 834,
+      "original_register_entry": 93
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 843,
+      "original_register_entry": 94
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 852,
+      "original_register_entry": 95
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 861,
+      "original_register_entry": 96
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 870,
+      "original_register_entry": 97
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 879,
+      "original_register_entry": 98
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 888,
+      "original_register_entry": 99
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 897,
+      "original_register_entry": 100
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 906,
+      "original_register_entry": 101
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 915,
+      "original_register_entry": 102
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 924,
+      "original_register_entry": 103
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 933,
+      "original_register_entry": 104
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 942,
+      "original_register_entry": 105
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 951,
+      "original_register_entry": 106
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 960,
+      "original_register_entry": 107
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 969,
+      "original_register_entry": 108
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 978,
+      "original_register_entry": 109
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 987,
+      "original_register_entry": 110
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 996,
+      "original_register_entry": 111
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1005,
+      "original_register_entry": 112
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1014,
+      "original_register_entry": 113
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1023,
+      "original_register_entry": 114
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1032,
+      "original_register_entry": 115
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1041,
+      "original_register_entry": 116
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1050,
+      "original_register_entry": 117
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1059,
+      "original_register_entry": 118
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1068,
+      "original_register_entry": 119
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1077,
+      "original_register_entry": 120
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1086,
+      "original_register_entry": 121
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1095,
+      "original_register_entry": 122
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1104,
+      "original_register_entry": 123
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1113,
+      "original_register_entry": 124
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1122,
+      "original_register_entry": 125
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1131,
+      "original_register_entry": 126
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1140,
+      "original_register_entry": 127
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1149,
+      "original_register_entry": 128
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1158,
+      "original_register_entry": 129
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1167,
+      "original_register_entry": 130
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1176,
+      "original_register_entry": 131
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1185,
+      "original_register_entry": 132
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1194,
+      "original_register_entry": 133
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1203,
+      "original_register_entry": 134
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1212,
+      "original_register_entry": 135
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1221,
+      "original_register_entry": 136
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1230,
+      "original_register_entry": 137
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1239,
+      "original_register_entry": 138
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1248,
+      "original_register_entry": 139
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1257,
+      "original_register_entry": 140
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1266,
+      "original_register_entry": 141
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1275,
+      "original_register_entry": 142
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1284,
+      "original_register_entry": 143
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1293,
+      "original_register_entry": 144
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1302,
+      "original_register_entry": 145
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1311,
+      "original_register_entry": 146
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1320,
+      "original_register_entry": 147
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1329,
+      "original_register_entry": 148
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1338,
+      "original_register_entry": 149
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1347,
+      "original_register_entry": 150
+    },
+    {
+      "classification": "public_git_commit_reference",
+      "source_line": 1356,
+      "original_register_entry": 151
+    }
+  ],
+  "scope": "Each match in committed exception register is a previously validated public Git commit identifier; full exact fingerprints are in .gitleaksignore"
+}
