@@ -1,0 +1,26 @@
+# TYPE worker_heartbeat_timestamp_seconds gauge
+worker_heartbeat_timestamp_seconds 1798561533.72
+# TYPE worker_jobs_completed_total counter
+worker_jobs_completed_total 50
+# TYPE worker_deliveries_failed_total counter
+worker_deliveries_failed_total 0
+# TYPE worker_attempts_total counter
+worker_attempts_total 50
+# TYPE worker_retry_attempts_total counter
+worker_retry_attempts_total 0
+# TYPE worker_reconciliations_total counter
+worker_reconciliations_total 0
+# TYPE reservations_active gauge
+reservations_active 0
+# TYPE reservations_aged gauge
+reservations_aged 0
+# TYPE queue_jobs gauge
+queue_jobs 0
+# TYPE worker_running_jobs gauge
+worker_running_jobs 0
+# TYPE queue_oldest_seconds gauge
+queue_oldest_seconds 0
+# TYPE jobs_terminal gauge
+jobs_terminal{state="succeeded"} 50
+jobs_terminal{state="failed"} 0
+

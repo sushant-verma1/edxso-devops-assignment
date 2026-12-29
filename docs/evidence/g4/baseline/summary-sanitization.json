@@ -1,0 +1,1 @@
+{"removed_top_level_fields": ["options", "root_group", "setup_data"], "retained_fields": ["metrics", "state"], "private_setup_data_removed": true, "result": "SANITIZED"}

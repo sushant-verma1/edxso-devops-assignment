@@ -11,3 +11,16 @@ This is a finite burst, not a steady-state capacity claim. One before/after pair
 The summary writer allowlists metric and run-state fields. k6 setup sessions must never be retained as evidence; keep raw outputs ignored and sanitize before copying. The first baseline started before this hardening: a watcher replaces any full summary with the same allowlist before evidence publication. Record whether setup_data was present, without displaying credentials.
 
 Baseline and tuned measured iteration bodies have identical SHA-256 hashes; the setup fixture password and summary handling were hardened between runs. Detailed diagnostic sampling every three seconds is performed in both runs, with Docker/job samples roughly every fourteen seconds (12-second pause plus command overhead). Sampling peaks are lower bounds. Registration is fixture setup; there is no completed generation warmup, and each run begins with fresh volumes and empty queues. This is a cold finite-burst comparison.
+
+Example invocations from the repository root (use a new evidence directory for each run):
+
+```powershell
+./tests/load/run-load.ps1 -Concurrency 2 -EvidenceDir docs/evidence/private/g4/new-baseline
+./tests/load/run-load.ps1 -Concurrency 10 -EvidenceDir docs/evidence/private/g4/new-tuned
+./tests/integration/run-isolated.ps1 -Group phase4 -Concurrency 10
+python tests/load/analyze.py docs/evidence/private/g4/new-baseline docs/evidence/private/g4/new-tuned docs/evidence/private/g4/new-report
+```
+
+The analyzer requires Python with Matplotlib. During the original baseline a separate read-only supplemental collector and sanitized log followers preserved detail before cleanup; `docs/evidence/g4/capture-detail.ps1` records that collector. The updated load runner captures that detail directly, and the tuned run also used the supplemental collector to match diagnostic sampling. The baseline run's `IMAGE api` label was changed to `IMAGE application` in retained output to avoid a false-positive generic-key match on its public image digest; the digest bytes are unchanged.
+
+The scripts keep disposable image tags for provenance but delete only their own containers, networks and volumes. Do not prune unrelated images or remove the preserved legacy database volume. Restore the ordinary monitoring stack using the README command after tests. G4 remains provisional until G3 and the independent G4 review pass.

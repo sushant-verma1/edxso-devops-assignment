@@ -1,0 +1,336 @@
+UTC=2026-12-29T16:26:05.0540116+00:00 PROJECT=edxso-test-load-acc93cb06f CONCURRENCY=10 SIMULATION_SECONDS=30 PROFILE=50-VU-one-job-plus-idempotent-replay PRIVATE_API=true
+c89b005aaad28dda94d758195c1845c4e6a1e2e7
+CPUS=12 MEMORY=8154394624 OS=Docker Desktop
+29.7.2 amd64
+Docker Compose version v5.5.1
+{"Caption":"Microsoft Windows 11 Home Single Language","TotalVisibleMemorySize":16437400,"FreePhysicalMemory":1098756}
+ Image edxso-test-load-acc93cb06f-migrate Building 
+ Image edxso-test-load-acc93cb06f-api Building 
+ Image edxso-test-load-acc93cb06f-worker Building 
+ Image edxso-test-load-acc93cb06f-db Building 
+ Image edxso-test-load-acc93cb06f-redis Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.55kB done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.10kB 0.0s done
+#3 DONE 0.1s
+
+#4 [redis internal] load build definition from Dockerfile
+#4 transferring dockerfile: 229B done
+#4 DONE 0.1s
+
+#5 [migrate internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 ...
+
+#6 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#6 DONE 0.2s
+
+#7 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#7 DONE 0.2s
+
+#5 [worker internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 DONE 0.2s
+
+#8 [db internal] load .dockerignore
+#8 transferring context: 180B done
+#8 DONE 0.0s
+
+#9 [worker internal] load build context
+#9 DONE 0.0s
+
+#10 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#10 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#10 DONE 0.0s
+
+#11 [worker build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#11 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#11 DONE 0.0s
+
+#12 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#12 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#12 DONE 0.0s
+
+#13 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#13 CACHED
+
+#14 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#14 CACHED
+
+#9 [migrate internal] load build context
+#9 transferring context: 1.26kB 0.0s done
+#9 DONE 0.0s
+
+#15 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#15 CACHED
+
+#16 [migrate stage-1 3/9] WORKDIR /srv/app
+#16 CACHED
+
+#17 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#17 CACHED
+
+#18 [migrate build 7/8] RUN npm run build
+#18 CACHED
+
+#19 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#19 CACHED
+
+#20 [migrate build 2/8] WORKDIR /srv/app
+#20 CACHED
+
+#21 [migrate build 6/8] COPY packages/db ./packages/db
+#21 CACHED
+
+#22 [migrate build 3/8] COPY package*.json ./
+#22 CACHED
+
+#23 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#23 CACHED
+
+#24 [migrate build 5/8] COPY apps ./apps
+#24 CACHED
+
+#25 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#25 CACHED
+
+#26 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#26 CACHED
+
+#27 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#27 CACHED
+
+#28 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#28 CACHED
+
+#29 [api stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#29 CACHED
+
+#30 [api] exporting to image
+#30 exporting layers
+#30 exporting layers 0.0s done
+#30 exporting manifest sha256:5e39a0093df41dc672d23a448a86c099c16ce41cda042b9c58ea3fa4dd116c13 0.0s done
+#30 exporting config sha256:511115b6ad3e4a888dbdacc3416fee3351164ca26e84944ce5b06c45bda49058 0.0s done
+#30 exporting attestation manifest sha256:2571982bff59b16b160fc75b90ac2e78cff83ecbd771be9c79b38dc050072a1a 0.0s done
+#30 exporting manifest list sha256:ab83d41959794df5bf716c9a2c4f2cd5f0400fce39933a28cdb507ceca59d0af
+#30 ...
+
+#31 [redis] exporting to image
+#31 exporting layers 0.0s done
+#31 exporting manifest sha256:565bb2451ac9e91ca4c98c23f6fef158c8d1f970f37776d4d50ef95c3763c1ff 0.0s done
+#31 exporting config sha256:4f235102620ce2041cac42cfe64b85a6b26240f1dde9fc1792f203e3fb603bb4 0.0s done
+#31 exporting attestation manifest sha256:fd19151c4a944133c2db58c6937507bb2790864f95aa20072fcae46d3040c35c 0.1s done
+#31 exporting manifest list sha256:81ead0957c110fd3c9f403ab2c07981cced0ce0883e2b3b805fed988097fe65c 0.0s done
+#31 naming to docker.io/library/edxso-test-load-acc93cb06f-redis:latest 0.0s done
+#31 unpacking to docker.io/library/edxso-test-load-acc93cb06f-redis:latest 0.0s done
+#31 DONE 0.3s
+
+#32 [db] exporting to image
+#32 exporting layers 0.0s done
+#32 exporting manifest sha256:85ddf2dfa82459013eea6ffe864b8a5b47da620bdcb4ecdf267e74775b5578c3 0.0s done
+#32 exporting config sha256:4ec5e1cf74584cd3a4835e1a284600e5f8e5e0d80c5db5451c97b8f6e2b133df 0.0s done
+#32 exporting attestation manifest sha256:bda0d21254e74d508e802cc038a7bc4de65907a3b8792d5c593c0361696f2654 0.1s done
+#32 exporting manifest list sha256:500c7bb86f2be858927942a2b16e388a44f045eb6157c9b33ec2261d6ea034bd 0.0s done
+#32 naming to docker.io/library/edxso-test-load-acc93cb06f-db:latest 0.0s done
+#32 unpacking to docker.io/library/edxso-test-load-acc93cb06f-db:latest 0.0s done
+#32 DONE 0.4s
+
+#33 [worker] exporting to image
+#33 exporting layers 0.0s done
+#33 exporting manifest sha256:5826e39b4ec82d08507f414e55f3a98da76b46614416769f74f33bb58b8ecc1a 0.0s done
+#33 exporting config sha256:2a2f6795511f2b11fc98b341a22b47df3d24b63b7a55a1221cd945ef233ea3c3 0.0s done
+#33 exporting attestation manifest sha256:91f4049070f435c9b44c1a2f742f8d31b4068d577c1179fe6edf0ae48da4bb30 0.0s done
+#33 exporting manifest list sha256:3af63389fe3a327bc23b8a3d8d0de689bbf5edf2e51e7630fc719664c3f15461 0.0s done
+#33 naming to docker.io/library/edxso-test-load-acc93cb06f-worker:latest done
+#33 unpacking to docker.io/library/edxso-test-load-acc93cb06f-worker:latest 0.0s done
+#33 DONE 0.3s
+
+#30 [api] exporting to image
+#30 exporting manifest list sha256:ab83d41959794df5bf716c9a2c4f2cd5f0400fce39933a28cdb507ceca59d0af 0.0s done
+#30 naming to docker.io/library/edxso-test-load-acc93cb06f-api:latest done
+#30 unpacking to docker.io/library/edxso-test-load-acc93cb06f-api:latest 0.0s done
+#30 DONE 0.4s
+
+#34 [migrate] exporting to image
+#34 exporting layers 0.0s done
+#34 exporting manifest sha256:0709d8d3378392c30591b493cd166567a35acad096215d56d272d8231077e455 0.0s done
+#34 exporting config sha256:ea4c3268eccc7dcc64340c679e480e6f76e439de7c183bf1fdf67a372c5698ad 0.0s done
+#34 exporting attestation manifest sha256:3f15c5eece0629f8c25e1b179aaf420d8b530a53f6d8cf48304e6a30134b2c6e 0.0s done
+#34 exporting manifest list sha256:1da936b75e422b4dfb76a7eb114f3749da80e068a666ff027fbfacfc3cd85867 0.0s done
+#34 naming to docker.io/library/edxso-test-load-acc93cb06f-migrate:latest 0.0s done
+#34 unpacking to docker.io/library/edxso-test-load-acc93cb06f-migrate:latest 0.0s done
+#34 DONE 0.3s
+
+#35 [redis] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [db] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [worker] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#39 [api] resolving provenance for metadata file
+#39 DONE 0.1s
+ Image edxso-test-load-acc93cb06f-db Built 
+ Image edxso-test-load-acc93cb06f-migrate Built 
+ Image edxso-test-load-acc93cb06f-api Built 
+ Image edxso-test-load-acc93cb06f-redis Built 
+ Image edxso-test-load-acc93cb06f-worker Built 
+ Network edxso-test-load-acc93cb06f_origin Creating 
+ Volume edxso-test-load-acc93cb06f_redis_data Creating 
+ Network edxso-test-load-acc93cb06f_private Creating 
+ Volume edxso-test-load-acc93cb06f_pg_data Creating 
+ Network edxso-test-load-acc93cb06f_frontend Creating 
+ Volume edxso-test-load-acc93cb06f_pg_data Creating 
+ Volume edxso-test-load-acc93cb06f_redis_data Creating 
+ Network edxso-test-load-acc93cb06f_origin Creating 
+ Network edxso-test-load-acc93cb06f_private Creating 
+ Network edxso-test-load-acc93cb06f_frontend Creating 
+ Volume edxso-test-load-acc93cb06f_pg_data Created 
+ Volume edxso-test-load-acc93cb06f_pg_data Created 
+ Volume edxso-test-load-acc93cb06f_redis_data Created 
+ Volume edxso-test-load-acc93cb06f_redis_data Created 
+ Network edxso-test-load-acc93cb06f_private Created 
+ Network edxso-test-load-acc93cb06f_private Created 
+ Container edxso-test-load-acc93cb06f-db-1 Creating 
+ Container edxso-test-load-acc93cb06f-redis-1 Creating 
+ Network edxso-test-load-acc93cb06f_origin Created 
+ Network edxso-test-load-acc93cb06f_origin Created 
+ Network edxso-test-load-acc93cb06f_frontend Created 
+ Network edxso-test-load-acc93cb06f_frontend Created 
+ Container edxso-test-load-acc93cb06f-redis-1 Created 
+ Container edxso-test-load-acc93cb06f-db-1 Created 
+ Container edxso-test-load-acc93cb06f-migrate-1 Creating 
+ Container edxso-test-load-acc93cb06f-migrate-1 Created 
+ Container edxso-test-load-acc93cb06f-worker-1 Creating 
+ Container edxso-test-load-acc93cb06f-api-1 Creating 
+ Container edxso-test-load-acc93cb06f-api-1 Created 
+ Container edxso-test-load-acc93cb06f-edge-1 Creating 
+ Container edxso-test-load-acc93cb06f-worker-1 Created 
+ Container edxso-test-load-acc93cb06f-edge-1 Created 
+ Container edxso-test-load-acc93cb06f-redis-1 Starting 
+ Container edxso-test-load-acc93cb06f-db-1 Starting 
+ Container edxso-test-load-acc93cb06f-redis-1 Started 
+ Container edxso-test-load-acc93cb06f-db-1 Started 
+ Container edxso-test-load-acc93cb06f-db-1 Waiting 
+ Container edxso-test-load-acc93cb06f-db-1 Healthy 
+ Container edxso-test-load-acc93cb06f-migrate-1 Starting 
+ Container edxso-test-load-acc93cb06f-migrate-1 Started 
+ Container edxso-test-load-acc93cb06f-migrate-1 Waiting 
+ Container edxso-test-load-acc93cb06f-migrate-1 Waiting 
+ Container edxso-test-load-acc93cb06f-migrate-1 Exited 
+ Container edxso-test-load-acc93cb06f-migrate-1 Exited 
+ Container edxso-test-load-acc93cb06f-api-1 Starting 
+ Container edxso-test-load-acc93cb06f-worker-1 Starting 
+ Container edxso-test-load-acc93cb06f-api-1 Started 
+ Container edxso-test-load-acc93cb06f-api-1 Waiting 
+ Container edxso-test-load-acc93cb06f-worker-1 Started 
+ Container edxso-test-load-acc93cb06f-api-1 Healthy 
+ Container edxso-test-load-acc93cb06f-edge-1 Starting 
+ Container edxso-test-load-acc93cb06f-edge-1 Started 
+IMAGE application sha256:ab83d41959794df5bf716c9a2c4f2cd5f0400fce39933a28cdb507ceca59d0af
+IMAGE worker sha256:3af63389fe3a327bc23b8a3d8d0de689bbf5edf2e51e7630fc719664c3f15461
+IMAGE db sha256:500c7bb86f2be858927942a2b16e388a44f045eb6157c9b33ec2261d6ea034bd
+IMAGE redis sha256:81ead0957c110fd3c9f403ab2c07981cced0ce0883e2b3b805fed988097fe65c
+IMAGE edge sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+LOAD_SOURCE_SHA256=081927A1885ABCA4EA84EDED17CB702290A9BD8AC8A6378DBAFC0442E66E43F1
+c32ece0cda7eaa036701ca681bdd08b4e658247fbbec2b1b4ee0601e908374f4
+SAMPLE 2026-12-29T16:26:36.5750922+00:00 {"queued" : 0, "running" : 0, "succeeded" : 0, "failed" : 0, "oldest_queued_seconds" : 0}
+edxso-test-load-acc93cb06f-api-1 CPU=107.97% MEM=26.47MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=22.87% MEM=29.35MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=3.64% MEM=41.47MiB / 7.594GiB
+SAMPLE 2026-12-29T16:26:50.4659351+00:00 {"queued" : 40, "running" : 10, "succeeded" : 0, "failed" : 0, "oldest_queued_seconds" : 11.510462}
+edxso-test-load-acc93cb06f-api-1 CPU=0.00% MEM=29.46MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.08% MEM=31.3MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=3.07% MEM=65.78MiB / 7.594GiB
+SAMPLE 2026-12-29T16:27:04.8797061+00:00 {"queued" : 40, "running" : 10, "succeeded" : 0, "failed" : 0, "oldest_queued_seconds" : 25.941568}
+edxso-test-load-acc93cb06f-api-1 CPU=0.00% MEM=30.6MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.00% MEM=31.66MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=4.57% MEM=61.78MiB / 7.594GiB
+SAMPLE 2026-12-29T16:27:19.3840927+00:00 {"queued" : 30, "running" : 10, "succeeded" : 10, "failed" : 0, "oldest_queued_seconds" : 40.386223}
+edxso-test-load-acc93cb06f-api-1 CPU=0.41% MEM=30.64MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.01% MEM=31.89MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=0.04% MEM=65.19MiB / 7.594GiB
+SAMPLE 2026-12-29T16:27:33.2007531+00:00 {"queued" : 30, "running" : 10, "succeeded" : 10, "failed" : 0, "oldest_queued_seconds" : 54.203410}
+edxso-test-load-acc93cb06f-api-1 CPU=0.02% MEM=31.66MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.29% MEM=32.8MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=11.38% MEM=65.5MiB / 7.594GiB
+SAMPLE 2026-12-29T16:27:47.6056841+00:00 {"queued" : 20, "running" : 10, "succeeded" : 20, "failed" : 0, "oldest_queued_seconds" : 68.576193}
+edxso-test-load-acc93cb06f-api-1 CPU=14.68% MEM=31.75MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=15.80% MEM=32.65MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=0.08% MEM=68.96MiB / 7.594GiB
+SAMPLE 2026-12-29T16:28:01.2626843+00:00 {"queued" : 20, "running" : 10, "succeeded" : 20, "failed" : 0, "oldest_queued_seconds" : 82.233152}
+edxso-test-load-acc93cb06f-api-1 CPU=0.12% MEM=31.62MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.06% MEM=32.1MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=6.78% MEM=57.35MiB / 7.594GiB
+SAMPLE 2026-12-29T16:28:15.6564664+00:00 {"queued" : 10, "running" : 10, "succeeded" : 30, "failed" : 0, "oldest_queued_seconds" : 96.571670}
+edxso-test-load-acc93cb06f-api-1 CPU=0.05% MEM=31MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.90% MEM=32.6MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=3.44% MEM=77.26MiB / 7.594GiB
+SAMPLE 2026-12-29T16:28:30.0121601+00:00 {"queued" : 10, "running" : 10, "succeeded" : 30, "failed" : 0, "oldest_queued_seconds" : 110.928253}
+edxso-test-load-acc93cb06f-api-1 CPU=0.01% MEM=31.97MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=13.46% MEM=33.73MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=0.15% MEM=50.62MiB / 7.594GiB
+SAMPLE 2026-12-29T16:28:44.3952833+00:00 {"queued" : 0, "running" : 10, "succeeded" : 40, "failed" : 0, "oldest_queued_seconds" : 0}
+edxso-test-load-acc93cb06f-api-1 CPU=0.02% MEM=31.88MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.01% MEM=33.55MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=0.04% MEM=66.28MiB / 7.594GiB
+SAMPLE 2026-12-29T16:28:58.7655378+00:00 {"queued" : 0, "running" : 10, "succeeded" : 40, "failed" : 0, "oldest_queued_seconds" : 0}
+edxso-test-load-acc93cb06f-api-1 CPU=13.30% MEM=32.17MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=13.36% MEM=33.18MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=4.31% MEM=53.44MiB / 7.594GiB
+SAMPLE 2026-12-29T16:29:12.1749180+00:00 {"queued" : 0, "running" : 0, "succeeded" : 50, "failed" : 0, "oldest_queued_seconds" : 0}
+edxso-test-load-acc93cb06f-api-1 CPU=0.04% MEM=31.97MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.04% MEM=33.66MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=3.16% MEM=58.96MiB / 7.594GiB
+SAMPLE 2026-12-29T16:29:31.3582975+00:00 {"queued" : 0, "running" : 0, "succeeded" : 50, "failed" : 0, "oldest_queued_seconds" : 0}
+edxso-test-load-acc93cb06f-api-1 CPU=0.00% MEM=31.87MiB / 7.594GiB
+edxso-test-load-acc93cb06f-worker-1 CPU=0.18% MEM=34.36MiB / 7.594GiB
+edxso-test-load-acc93cb06f-db-1 CPU=0.49% MEM=47.12MiB / 7.594GiB
+K6_EXIT=0
+FINAL_INVARIANTS {"jobs" : 50, "succeeded" : 50, "active" : 0, "settlements" : 50, "releases" : 0, "credit_errors" : 0}
+LOAD_RUN PASS
+ Container edxso-test-load-acc93cb06f-redis-1 Stopping 
+ Container edxso-test-load-acc93cb06f-worker-1 Stopping 
+ Container edxso-test-load-acc93cb06f-edge-1 Stopping 
+ Container edxso-test-load-acc93cb06f-redis-1 Stopped 
+ Container edxso-test-load-acc93cb06f-redis-1 Removing 
+ Container edxso-test-load-acc93cb06f-worker-1 Stopped 
+ Container edxso-test-load-acc93cb06f-worker-1 Removing 
+ Container edxso-test-load-acc93cb06f-redis-1 Removed 
+ Container edxso-test-load-acc93cb06f-worker-1 Removed 
+ Container edxso-test-load-acc93cb06f-edge-1 Stopped 
+ Container edxso-test-load-acc93cb06f-edge-1 Removing 
+ Container edxso-test-load-acc93cb06f-edge-1 Removed 
+ Container edxso-test-load-acc93cb06f-api-1 Stopping 
+ Container edxso-test-load-acc93cb06f-api-1 Stopped 
+ Container edxso-test-load-acc93cb06f-api-1 Removing 
+ Container edxso-test-load-acc93cb06f-api-1 Removed 
+ Container edxso-test-load-acc93cb06f-migrate-1 Stopping 
+ Container edxso-test-load-acc93cb06f-migrate-1 Stopped 
+ Container edxso-test-load-acc93cb06f-migrate-1 Removing 
+ Container edxso-test-load-acc93cb06f-migrate-1 Removed 
+ Container edxso-test-load-acc93cb06f-db-1 Stopping 
+ Container edxso-test-load-acc93cb06f-db-1 Stopped 
+ Container edxso-test-load-acc93cb06f-db-1 Removing 
+ Container edxso-test-load-acc93cb06f-db-1 Removed 
+ Network edxso-test-load-acc93cb06f_origin Removing 
+ Network edxso-test-load-acc93cb06f_frontend Removing 
+ Network edxso-test-load-acc93cb06f_private Removing 
+ Volume edxso-test-load-acc93cb06f_pg_data Removing 
+ Volume edxso-test-load-acc93cb06f_redis_data Removing 
+ Volume edxso-test-load-acc93cb06f_pg_data Removed 
+ Volume edxso-test-load-acc93cb06f_redis_data Removed 
+ Network edxso-test-load-acc93cb06f_origin Removed 
+ Network edxso-test-load-acc93cb06f_private Removed 
+ Network edxso-test-load-acc93cb06f_frontend Removed 
+CLEANUP_COMPLETE LEGACY_PRESERVED=True

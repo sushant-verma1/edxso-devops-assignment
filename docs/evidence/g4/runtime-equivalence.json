@@ -1,0 +1,38 @@
+[
+  {
+    "service": "api",
+    "baseline_id": "sha256:c1398d2e5725fd3d4a43ef7abf50cf97eaf910b6493100f1feb7e02e205d0930",
+    "tuned_id": "sha256:ab83d41959794df5bf716c9a2c4f2cd5f0400fce39933a28cdb507ceca59d0af",
+    "filesystem_layers_equal": true,
+    "different_config_fields": [
+      "Labels"
+    ]
+  },
+  {
+    "service": "worker",
+    "baseline_id": "sha256:b5080f3a0114e46cc1ef489d99021c4357d20e554b041d0c553ec927f672bf0d",
+    "tuned_id": "sha256:3af63389fe3a327bc23b8a3d8d0de689bbf5edf2e51e7630fc719664c3f15461",
+    "filesystem_layers_equal": true,
+    "different_config_fields": [
+      "Labels"
+    ]
+  },
+  {
+    "service": "db",
+    "baseline_id": "sha256:b53c4603e706ecef95f6048ac2f146755fb0f26cfea0d1c8f8b3e44e27d2b14c",
+    "tuned_id": "sha256:500c7bb86f2be858927942a2b16e388a44f045eb6157c9b33ec2261d6ea034bd",
+    "filesystem_layers_equal": true,
+    "different_config_fields": [
+      "Labels"
+    ]
+  },
+  {
+    "service": "redis",
+    "baseline_id": "sha256:24e077fbb3bc014c872520c3925ab254126f925d44f8547ee55efeff01557595",
+    "tuned_id": "sha256:81ead0957c110fd3c9f403ab2c07981cced0ce0883e2b3b805fed988097fe65c",
+    "filesystem_layers_equal": true,
+    "different_config_fields": [
+      "Labels"
+    ]
+  }
+]

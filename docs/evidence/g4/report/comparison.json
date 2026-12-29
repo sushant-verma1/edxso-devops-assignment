@@ -1,0 +1,708 @@
+{
+  "baseline": {
+    "metrics": {
+      "submission_ms": {
+        "p(99)": 180.2975469,
+        "max": 180.393092,
+        "avg": 119.41134782000003,
+        "min": 22.455541,
+        "med": 115.828594,
+        "p(95)": 177.7344238
+      },
+      "completion_ms": {
+        "med": 395495.5,
+        "p(95)": 720738.9,
+        "p(99)": 750791.1,
+        "max": 750796,
+        "avg": 393978.8,
+        "min": 35134
+      },
+      "accepted_jobs": {
+        "count": 50,
+        "rate": 0.06635268025466545
+      },
+      "completed_jobs": {
+        "count": 50,
+        "rate": 0.06635268025466545
+      },
+      "http_req_failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 4235
+      },
+      "http_reqs": {
+        "count": 4235,
+        "rate": 5.6200720175701635
+      },
+      "checks": {
+        "rate": 1,
+        "passes": 4135,
+        "fails": 0
+      }
+    },
+    "db": {
+      "jobs": 50,
+      "succeeded": 50,
+      "first_created": "2026-12-29T16:13:01.035345+00:00",
+      "last_created": "2026-12-29T16:13:01.202758+00:00",
+      "last_updated": "2026-12-29T16:25:31.736617+00:00",
+      "submit_span_seconds": 0.167413,
+      "db_drain_seconds": 750.701272,
+      "total_attempts": 50,
+      "max_generation": 1,
+      "results": 50,
+      "bad_job_ledger": 0
+    },
+    "sampled_queue_peak": 48,
+    "sampled_running_peak": 2,
+    "distinct_accepted_jobs": 50,
+    "acceptance_events": 100,
+    "generate_status_counts": {
+      "202": 100
+    },
+    "initial_request_window_seconds": 0.18200016021728516,
+    "estimated_initial_request_overlap": 29,
+    "acceptance_to_worker_start_max_seconds": 720.526,
+    "samples": [
+      {
+        "time": "2026-12-29T16:12:58.5496750+00:00",
+        "queued": 0,
+        "running": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:13:12.8837125+00:00",
+        "queued": 48,
+        "running": 2,
+        "succeeded": 0,
+        "failed": 0,
+        "oldest_queued_seconds": 11.79097
+      },
+      {
+        "time": "2026-12-29T16:13:27.1978952+00:00",
+        "queued": 48,
+        "running": 2,
+        "succeeded": 0,
+        "failed": 0,
+        "oldest_queued_seconds": 26.095003
+      },
+      {
+        "time": "2026-12-29T16:13:41.4937886+00:00",
+        "queued": 46,
+        "running": 2,
+        "succeeded": 2,
+        "failed": 0,
+        "oldest_queued_seconds": 40.404538
+      },
+      {
+        "time": "2026-12-29T16:13:55.2009289+00:00",
+        "queued": 46,
+        "running": 2,
+        "succeeded": 2,
+        "failed": 0,
+        "oldest_queued_seconds": 54.110028
+      },
+      {
+        "time": "2026-12-29T16:14:09.4820607+00:00",
+        "queued": 44,
+        "running": 2,
+        "succeeded": 4,
+        "failed": 0,
+        "oldest_queued_seconds": 68.39074
+      },
+      {
+        "time": "2026-12-29T16:14:23.2814297+00:00",
+        "queued": 44,
+        "running": 2,
+        "succeeded": 4,
+        "failed": 0,
+        "oldest_queued_seconds": 82.18572
+      },
+      {
+        "time": "2026-12-29T16:14:37.5922120+00:00",
+        "queued": 42,
+        "running": 2,
+        "succeeded": 6,
+        "failed": 0,
+        "oldest_queued_seconds": 96.48855
+      },
+      {
+        "time": "2026-12-29T16:14:51.9436274+00:00",
+        "queued": 42,
+        "running": 2,
+        "succeeded": 6,
+        "failed": 0,
+        "oldest_queued_seconds": 110.84575
+      },
+      {
+        "time": "2026-12-29T16:15:05.3475610+00:00",
+        "queued": 40,
+        "running": 2,
+        "succeeded": 8,
+        "failed": 0,
+        "oldest_queued_seconds": 124.25
+      },
+      {
+        "time": "2026-12-29T16:15:19.6832499+00:00",
+        "queued": 40,
+        "running": 2,
+        "succeeded": 8,
+        "failed": 0,
+        "oldest_queued_seconds": 138.58369
+      },
+      {
+        "time": "2026-12-29T16:15:33.3645254+00:00",
+        "queued": 38,
+        "running": 2,
+        "succeeded": 10,
+        "failed": 0,
+        "oldest_queued_seconds": 152.260399
+      },
+      {
+        "time": "2026-12-29T16:15:47.6659287+00:00",
+        "queued": 38,
+        "running": 2,
+        "succeeded": 10,
+        "failed": 0,
+        "oldest_queued_seconds": 166.564144
+      },
+      {
+        "time": "2026-12-29T16:16:02.0507528+00:00",
+        "queued": 36,
+        "running": 2,
+        "succeeded": 12,
+        "failed": 0,
+        "oldest_queued_seconds": 180.909223
+      },
+      {
+        "time": "2026-12-29T16:16:16.3646839+00:00",
+        "queued": 36,
+        "running": 2,
+        "succeeded": 12,
+        "failed": 0,
+        "oldest_queued_seconds": 195.22657
+      },
+      {
+        "time": "2026-12-29T16:16:30.6507375+00:00",
+        "queued": 36,
+        "running": 2,
+        "succeeded": 12,
+        "failed": 0,
+        "oldest_queued_seconds": 209.51384
+      },
+      {
+        "time": "2026-12-29T16:16:44.3184145+00:00",
+        "queued": 34,
+        "running": 2,
+        "succeeded": 14,
+        "failed": 0,
+        "oldest_queued_seconds": 223.180503
+      },
+      {
+        "time": "2026-12-29T16:16:58.6643535+00:00",
+        "queued": 34,
+        "running": 2,
+        "succeeded": 14,
+        "failed": 0,
+        "oldest_queued_seconds": 237.521696
+      },
+      {
+        "time": "2026-12-29T16:17:12.9574980+00:00",
+        "queued": 32,
+        "running": 2,
+        "succeeded": 16,
+        "failed": 0,
+        "oldest_queued_seconds": 251.81712
+      },
+      {
+        "time": "2026-12-29T16:17:27.2462623+00:00",
+        "queued": 32,
+        "running": 2,
+        "succeeded": 16,
+        "failed": 0,
+        "oldest_queued_seconds": 266.104447
+      },
+      {
+        "time": "2026-12-29T16:17:41.5831626+00:00",
+        "queued": 30,
+        "running": 2,
+        "succeeded": 18,
+        "failed": 0,
+        "oldest_queued_seconds": 280.438015
+      },
+      {
+        "time": "2026-12-29T16:17:55.3480013+00:00",
+        "queued": 30,
+        "running": 2,
+        "succeeded": 18,
+        "failed": 0,
+        "oldest_queued_seconds": 294.203213
+      },
+      {
+        "time": "2026-12-29T16:18:09.6299557+00:00",
+        "queued": 28,
+        "running": 2,
+        "succeeded": 20,
+        "failed": 0,
+        "oldest_queued_seconds": 308.487212
+      },
+      {
+        "time": "2026-12-29T16:18:23.3341201+00:00",
+        "queued": 28,
+        "running": 2,
+        "succeeded": 20,
+        "failed": 0,
+        "oldest_queued_seconds": 322.190507
+      },
+      {
+        "time": "2026-12-29T16:18:37.6262872+00:00",
+        "queued": 26,
+        "running": 2,
+        "succeeded": 22,
+        "failed": 0,
+        "oldest_queued_seconds": 336.474368
+      },
+      {
+        "time": "2026-12-29T16:18:52.1484576+00:00",
+        "queued": 26,
+        "running": 2,
+        "succeeded": 22,
+        "failed": 0,
+        "oldest_queued_seconds": 350.97995
+      },
+      {
+        "time": "2026-12-29T16:19:05.7949221+00:00",
+        "queued": 24,
+        "running": 2,
+        "succeeded": 24,
+        "failed": 0,
+        "oldest_queued_seconds": 364.637113
+      },
+      {
+        "time": "2026-12-29T16:19:20.1058721+00:00",
+        "queued": 24,
+        "running": 2,
+        "succeeded": 24,
+        "failed": 0,
+        "oldest_queued_seconds": 378.944736
+      },
+      {
+        "time": "2026-12-29T16:19:33.6410294+00:00",
+        "queued": 22,
+        "running": 2,
+        "succeeded": 26,
+        "failed": 0,
+        "oldest_queued_seconds": 392.474356
+      },
+      {
+        "time": "2026-12-29T16:19:47.9171970+00:00",
+        "queued": 22,
+        "running": 2,
+        "succeeded": 26,
+        "failed": 0,
+        "oldest_queued_seconds": 406.753289
+      },
+      {
+        "time": "2026-12-29T16:20:02.1980428+00:00",
+        "queued": 20,
+        "running": 2,
+        "succeeded": 28,
+        "failed": 0,
+        "oldest_queued_seconds": 421.033326
+      },
+      {
+        "time": "2026-12-29T16:20:16.5215575+00:00",
+        "queued": 20,
+        "running": 2,
+        "succeeded": 28,
+        "failed": 0,
+        "oldest_queued_seconds": 435.3563
+      },
+      {
+        "time": "2026-12-29T16:20:30.8134621+00:00",
+        "queued": 20,
+        "running": 2,
+        "succeeded": 28,
+        "failed": 0,
+        "oldest_queued_seconds": 449.647751
+      },
+      {
+        "time": "2026-12-29T16:20:44.4857069+00:00",
+        "queued": 18,
+        "running": 2,
+        "succeeded": 30,
+        "failed": 0,
+        "oldest_queued_seconds": 463.314746
+      },
+      {
+        "time": "2026-12-29T16:20:58.8389268+00:00",
+        "queued": 18,
+        "running": 2,
+        "succeeded": 30,
+        "failed": 0,
+        "oldest_queued_seconds": 477.661533
+      },
+      {
+        "time": "2026-12-29T16:21:13.1509114+00:00",
+        "queued": 16,
+        "running": 2,
+        "succeeded": 32,
+        "failed": 0,
+        "oldest_queued_seconds": 491.97079
+      },
+      {
+        "time": "2026-12-29T16:21:27.4320299+00:00",
+        "queued": 16,
+        "running": 2,
+        "succeeded": 32,
+        "failed": 0,
+        "oldest_queued_seconds": 506.253724
+      },
+      {
+        "time": "2026-12-29T16:21:41.7078038+00:00",
+        "queued": 14,
+        "running": 2,
+        "succeeded": 34,
+        "failed": 0,
+        "oldest_queued_seconds": 520.521559
+      },
+      {
+        "time": "2026-12-29T16:21:55.4226143+00:00",
+        "queued": 14,
+        "running": 2,
+        "succeeded": 34,
+        "failed": 0,
+        "oldest_queued_seconds": 534.235806
+      },
+      {
+        "time": "2026-12-29T16:22:09.7050092+00:00",
+        "queued": 12,
+        "running": 2,
+        "succeeded": 36,
+        "failed": 0,
+        "oldest_queued_seconds": 548.513051
+      },
+      {
+        "time": "2026-12-29T16:22:23.4221383+00:00",
+        "queued": 12,
+        "running": 2,
+        "succeeded": 36,
+        "failed": 0,
+        "oldest_queued_seconds": 562.23139
+      },
+      {
+        "time": "2026-12-29T16:22:37.7059133+00:00",
+        "queued": 10,
+        "running": 2,
+        "succeeded": 38,
+        "failed": 0,
+        "oldest_queued_seconds": 576.512497
+      },
+      {
+        "time": "2026-12-29T16:22:52.0010309+00:00",
+        "queued": 10,
+        "running": 2,
+        "succeeded": 38,
+        "failed": 0,
+        "oldest_queued_seconds": 590.808305
+      },
+      {
+        "time": "2026-12-29T16:23:05.4472705+00:00",
+        "queued": 8,
+        "running": 2,
+        "succeeded": 40,
+        "failed": 0,
+        "oldest_queued_seconds": 604.239603
+      },
+      {
+        "time": "2026-12-29T16:23:19.7361201+00:00",
+        "queued": 8,
+        "running": 2,
+        "succeeded": 40,
+        "failed": 0,
+        "oldest_queued_seconds": 618.529543
+      },
+      {
+        "time": "2026-12-29T16:23:33.4594551+00:00",
+        "queued": 6,
+        "running": 2,
+        "succeeded": 42,
+        "failed": 0,
+        "oldest_queued_seconds": 632.244656
+      },
+      {
+        "time": "2026-12-29T16:23:47.7534360+00:00",
+        "queued": 6,
+        "running": 2,
+        "succeeded": 42,
+        "failed": 0,
+        "oldest_queued_seconds": 646.537871
+      },
+      {
+        "time": "2026-12-29T16:24:02.0451800+00:00",
+        "queued": 4,
+        "running": 2,
+        "succeeded": 44,
+        "failed": 0,
+        "oldest_queued_seconds": 660.82011
+      },
+      {
+        "time": "2026-12-29T16:24:15.4704276+00:00",
+        "queued": 4,
+        "running": 2,
+        "succeeded": 44,
+        "failed": 0,
+        "oldest_queued_seconds": 674.255312
+      },
+      {
+        "time": "2026-12-29T16:24:29.7653127+00:00",
+        "queued": 4,
+        "running": 2,
+        "succeeded": 44,
+        "failed": 0,
+        "oldest_queued_seconds": 688.547803
+      },
+      {
+        "time": "2026-12-29T16:24:43.5319981+00:00",
+        "queued": 2,
+        "running": 2,
+        "succeeded": 46,
+        "failed": 0,
+        "oldest_queued_seconds": 702.314802
+      },
+      {
+        "time": "2026-12-29T16:24:57.8340354+00:00",
+        "queued": 2,
+        "running": 2,
+        "succeeded": 46,
+        "failed": 0,
+        "oldest_queued_seconds": 716.615145
+      },
+      {
+        "time": "2026-12-29T16:25:12.1699308+00:00",
+        "queued": 0,
+        "running": 2,
+        "succeeded": 48,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:25:25.6995504+00:00",
+        "queued": 0,
+        "running": 2,
+        "succeeded": 48,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:25:40.0458526+00:00",
+        "queued": 0,
+        "running": 0,
+        "succeeded": 50,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      }
+    ],
+    "sampled_resources": {
+      "api": {
+        "sampled_cpu_peak_percent": 98.13,
+        "sampled_memory_peak_mib": 41.29
+      },
+      "worker": {
+        "sampled_cpu_peak_percent": 26.42,
+        "sampled_memory_peak_mib": 54.42
+      },
+      "db": {
+        "sampled_cpu_peak_percent": 17.5,
+        "sampled_memory_peak_mib": 67.36
+      }
+    }
+  },
+  "tuned": {
+    "metrics": {
+      "submission_ms": {
+        "min": 39.828533,
+        "med": 161.782284,
+        "p(95)": 237.5410461,
+        "p(99)": 244.02265082,
+        "max": 244.798508,
+        "avg": 160.58028353999998
+      },
+      "completion_ms": {
+        "max": 155468,
+        "avg": 95062.02,
+        "min": 35170,
+        "med": 95358,
+        "p(95)": 155458.95,
+        "p(99)": 155467.02
+      },
+      "accepted_jobs": {
+        "count": 50,
+        "rate": 0.3162349022627144
+      },
+      "completed_jobs": {
+        "count": 50,
+        "rate": 0.3162349022627144
+      },
+      "http_req_failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 1247
+      },
+      "http_reqs": {
+        "count": 1247,
+        "rate": 7.886898462432097
+      },
+      "checks": {
+        "rate": 1,
+        "passes": 1147,
+        "fails": 0
+      }
+    },
+    "db": {
+      "jobs": 50,
+      "succeeded": 50,
+      "first_created": "2026-12-29T16:26:38.872109+00:00",
+      "last_created": "2026-12-29T16:26:39.085352+00:00",
+      "last_updated": "2026-12-29T16:29:09.346914+00:00",
+      "submit_span_seconds": 0.213243,
+      "db_drain_seconds": 150.474805,
+      "total_attempts": 50,
+      "max_generation": 1,
+      "results": 50,
+      "bad_job_ledger": 0
+    },
+    "sampled_queue_peak": 40,
+    "sampled_running_peak": 10,
+    "distinct_accepted_jobs": 50,
+    "acceptance_events": 100,
+    "generate_status_counts": {
+      "202": 100
+    },
+    "initial_request_window_seconds": 0.25099992752075195,
+    "estimated_initial_request_overlap": 27,
+    "acceptance_to_worker_start_max_seconds": 120.245,
+    "samples": [
+      {
+        "time": "2026-12-29T16:26:36.5750922+00:00",
+        "queued": 0,
+        "running": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:26:50.4659351+00:00",
+        "queued": 40,
+        "running": 10,
+        "succeeded": 0,
+        "failed": 0,
+        "oldest_queued_seconds": 11.510462
+      },
+      {
+        "time": "2026-12-29T16:27:04.8797061+00:00",
+        "queued": 40,
+        "running": 10,
+        "succeeded": 0,
+        "failed": 0,
+        "oldest_queued_seconds": 25.941568
+      },
+      {
+        "time": "2026-12-29T16:27:19.3840927+00:00",
+        "queued": 30,
+        "running": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "oldest_queued_seconds": 40.386223
+      },
+      {
+        "time": "2026-12-29T16:27:33.2007531+00:00",
+        "queued": 30,
+        "running": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "oldest_queued_seconds": 54.20341
+      },
+      {
+        "time": "2026-12-29T16:27:47.6056841+00:00",
+        "queued": 20,
+        "running": 10,
+        "succeeded": 20,
+        "failed": 0,
+        "oldest_queued_seconds": 68.576193
+      },
+      {
+        "time": "2026-12-29T16:28:01.2626843+00:00",
+        "queued": 20,
+        "running": 10,
+        "succeeded": 20,
+        "failed": 0,
+        "oldest_queued_seconds": 82.233152
+      },
+      {
+        "time": "2026-12-29T16:28:15.6564664+00:00",
+        "queued": 10,
+        "running": 10,
+        "succeeded": 30,
+        "failed": 0,
+        "oldest_queued_seconds": 96.57167
+      },
+      {
+        "time": "2026-12-29T16:28:30.0121601+00:00",
+        "queued": 10,
+        "running": 10,
+        "succeeded": 30,
+        "failed": 0,
+        "oldest_queued_seconds": 110.928253
+      },
+      {
+        "time": "2026-12-29T16:28:44.3952833+00:00",
+        "queued": 0,
+        "running": 10,
+        "succeeded": 40,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:28:58.7655378+00:00",
+        "queued": 0,
+        "running": 10,
+        "succeeded": 40,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:29:12.1749180+00:00",
+        "queued": 0,
+        "running": 0,
+        "succeeded": 50,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      },
+      {
+        "time": "2026-12-29T16:29:31.3582975+00:00",
+        "queued": 0,
+        "running": 0,
+        "succeeded": 50,
+        "failed": 0,
+        "oldest_queued_seconds": 0
+      }
+    ],
+    "sampled_resources": {
+      "api": {
+        "sampled_cpu_peak_percent": 107.97,
+        "sampled_memory_peak_mib": 32.17
+      },
+      "worker": {
+        "sampled_cpu_peak_percent": 22.87,
+        "sampled_memory_peak_mib": 34.36
+      },
+      "db": {
+        "sampled_cpu_peak_percent": 11.38,
+        "sampled_memory_peak_mib": 77.26
+      }
+    }
+  }
+}

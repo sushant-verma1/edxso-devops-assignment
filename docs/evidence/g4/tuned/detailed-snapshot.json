@@ -1,0 +1,1 @@
+{"jobs" : 50, "succeeded" : 50, "first_created" : "2026-12-29T16:26:38.872109+00:00", "last_created" : "2026-12-29T16:26:39.085352+00:00", "last_updated" : "2026-12-29T16:29:09.346914+00:00", "submit_span_seconds" : 0.213243, "db_drain_seconds" : 150.474805, "total_attempts" : 50, "max_generation" : 1, "results" : 50, "bad_job_ledger" : 0}
