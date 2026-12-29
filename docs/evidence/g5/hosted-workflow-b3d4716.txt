@@ -1,0 +1,24 @@
+Hosted GitHub Actions verification
+Repository: https://github.com/sushant-verma1/edxso-devops-assignment
+Run: https://github.com/sushant-verma1/edxso-devops-assignment/actions/runs/52623532196
+Revision: b3d4716e4df00bf44cc81943b421c5c00b034d5b
+Created UTC: 2026-12-29T22:03:52.0000000+00:00
+Updated UTC: 2026-12-29T22:16:35.0000000+00:00
+Workflow: completed / success
+Job: checks / success
+  Set up job: success
+  Run actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0: success
+  Run actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f: success
+  Install, syntax and build: success
+  Dependency vulnerability gate: success
+  Secret gate, full history: success
+  Real PostgreSQL, Redis, WAF and worker integration: success
+  Build and scan all runtime images: success
+  Post Run actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f: success
+  Post Run actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0: success
+  Complete job: success
+Job: release-gate / success
+  Set up job: success
+  Run if [ "$CHECKS_RESULT" != success ]; then echo 'Security and integration checks did not pass'; exit 1; fi: success
+  Complete job: success
+The default branch was observed unprotected. This successful run does not satisfy the separate real post-expiry G3 verification or candidate verification beyond its reported scope.
