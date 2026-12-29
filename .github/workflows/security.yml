@@ -35,13 +35,16 @@ jobs:
           node --check scripts/monitoring/capture-dashboard.mjs
           node --check scripts/monitoring/verify-bundle.mjs
           node tests/integration/verify-monitoring-bundle.mjs
-          docker run --rm -v "$PWD/infra/prometheus:/etc/prometheus:ro" --entrypoint /bin/promtool prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c test rules /etc/prometheus/alerts.test.yml
+          docker build -t edxso-prometheus:ci -f infra/prometheus/Dockerfile .
+          docker run --rm -v "$PWD/infra/prometheus:/etc/prometheus:ro" --entrypoint /bin/promtool edxso-prometheus:ci test rules /etc/prometheus/alerts.test.yml
           bash scripts/security/test-release-gates.sh
           npm run build
       - name: Dependency vulnerability gate
         run: |
           npm audit --audit-level=high
           npm --prefix apps/probe audit --audit-level=high
+          npm --prefix infra/alertmanager/ui-build audit --audit-level=high
+          bash scripts/security/audit-prometheus-ui.sh
       - name: Secret gate, full history
         run: >-
           docker run --rm -v "$PWD:/repo:ro" -w /repo
@@ -58,8 +61,10 @@ jobs:
           docker build -t edxso-postgres:ci -f infra/postgres/Dockerfile .
           docker build -t edxso-redis:ci -f infra/redis/Dockerfile .
           docker build -t edxso-probe:ci -f apps/probe/Dockerfile .
+          docker build -t edxso-alertmanager:ci -f infra/alertmanager/Dockerfile .
+          docker run --rm -v "$PWD/infra/alerting:/etc/alertmanager:ro" --entrypoint /bin/amtool edxso-alertmanager:ci check-config /etc/alertmanager/alertmanager.yml
           docker pull owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
-          for image in edxso-release-candidate:ci edxso-postgres:ci edxso-redis:ci edxso-probe:ci prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7 prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; do
+          for image in edxso-release-candidate:ci edxso-postgres:ci edxso-redis:ci edxso-probe:ci edxso-prometheus:ci edxso-alertmanager:ci grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7 owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; do
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/edxso-trivy-cache:/root/.cache/ \
               aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
               image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$image"

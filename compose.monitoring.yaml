@@ -24,7 +24,10 @@ services:
     shm_size: 1gb
     restart: unless-stopped
   prometheus:
-    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    image: edxso-prometheus:local
+    build:
+      context: .
+      dockerfile: infra/prometheus/Dockerfile
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=24h"]
     volumes:
       - ./infra/prometheus:/etc/prometheus:ro
@@ -32,7 +35,10 @@ services:
     networks: [monitor]
     restart: unless-stopped
   alertmanager:
-    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    image: edxso-alertmanager:local
+    build:
+      context: .
+      dockerfile: infra/alertmanager/Dockerfile
     command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
     volumes:
       - ./infra/alerting/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro

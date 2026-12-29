@@ -9,11 +9,15 @@ try {
  Write-Output 'COMMAND: git rev-parse HEAD'; git rev-parse HEAD
  Write-Output 'COMMAND: docker build probe'; docker build -t edxso-monitoring-probe:scan -f apps/probe/Dockerfile . | Out-Null
  if($LASTEXITCODE -ne 0){throw 'Probe image build failed'}
+ Write-Output 'COMMAND: docker build Prometheus'; docker build -t edxso-prometheus:scan -f infra/prometheus/Dockerfile . | Out-Null
+ if($LASTEXITCODE -ne 0){throw 'Prometheus image build failed'}
+ Write-Output 'COMMAND: docker build Alertmanager'; docker build -t edxso-alertmanager:scan -f infra/alertmanager/Dockerfile . | Out-Null
+ if($LASTEXITCODE -ne 0){throw 'Alertmanager image build failed'}
  $targets=@(
   @{Name='probe';Image='edxso-monitoring-probe:scan'},
-  @{Name='prometheus';Image='prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c'},
+  @{Name='prometheus';Image='edxso-prometheus:scan'},
   @{Name='grafana';Image='grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7'},
-  @{Name='alertmanager';Image='prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36'})
+  @{Name='alertmanager';Image='edxso-alertmanager:scan'})
  $failed=$false
  foreach($target in $targets){
   $id=docker image inspect $target.Image --format '{{.Id}}'; if($LASTEXITCODE -ne 0){throw 'Image inspection failed'}
@@ -31,5 +35,8 @@ try {
  Write-Output 'ALL MONITORING IMAGE GATES PASS'
 } finally {
  docker volume rm $cache | Out-Null
- if((Split-Path -Leaf $dir) -like 'edxso-monitoring-scan-*'){Remove-Item -LiteralPath $dir -Recurse -Force}
+ $resolved=[IO.Path]::GetFullPath($dir)
+ $tempRoot=[IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+ if(!$resolved.StartsWith($tempRoot,[StringComparison]::OrdinalIgnoreCase) -or (Split-Path -Leaf $resolved) -notlike 'edxso-monitoring-scan-*'){throw 'Refusing unsafe temporary cleanup path'}
+ Remove-Item -LiteralPath $resolved -Recurse -Force
 }
