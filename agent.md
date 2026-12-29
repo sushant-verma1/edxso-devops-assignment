@@ -11,7 +11,7 @@ Deliver a minimal working simulated AI video generation system assessed on relia
 3. Do not inspect unrelated files or credentials; never print, store in logs, commit, or include secrets in screenshots. Use generated local test credentials via environment, placeholder-only .env.example, .gitignore and secret scans.
 4. Do not claim anything as working unless run and verified. Never invent test, performance, security, alert or deployment results. Report exact command, environment, commit, actual result and evidence path. Mark untested or blocked items explicitly.
 5. Work phase by phase. Update checkpoint.md with evidence and blockers after each gate. Do not mark a gate PASS unless acceptance conditions have been demonstrated. If a design decision conflicts with the assignment, stop and ask.
-6. Candidate owns the assignment. Record AI tool + task + candidate's independent verification in docs/ai-disclosure.md; leave independent verification PENDING until the candidate actually does it.
+6. Candidate owns the assignment. Preserve the candidate-approved primary statement in docs/ai-disclosure.md. Record AI tool, task and candidate verification in docs/ai-disclosure-records.md; mark only personally verified scenarios as verified.
 
 ## Architecture discipline
 - Prefer React/Express/TypeScript, Postgres/pg SQL migrations, Redis/BullMQ, separate worker, Compose, Prometheus/Grafana, a real edge control solution, k6 and GitHub Actions. Select and pin supported versions in Phase 0. Record deviations and tradeoffs in docs/decisions/.
@@ -41,7 +41,7 @@ Keep these up to date:
 - docs/requirements-traceability.md: all 7 assignment tasks and visual/submission requirements mapped to artifacts/tests.
 - docs/security/findings.csv (or .md): ID, severity, asset, before evidence, impact, fix, owner, retest and status.
 - docs/evidence/: timestamped sanitized screenshots/log summaries/test output. Do not commit huge dumps or sensitive logs.
-- docs/ai-disclosure.md: date, tool/model if known, task, generated/edited content, agent-run verification, human verification status, known limitations.
+- docs/ai-disclosure.md: candidate-approved primary statement; docs/ai-disclosure-records.md: dated supporting tool/model, task, verification and limitations.
 
 ## Phase workflow and reporting
 ### Independent assessment and finding lifecycle
@@ -63,4 +63,4 @@ Before coding each phase:
 5. Summarize changes, evidence (commands, pass/fail/blocked), deviations, unresolved risks and gate status. Wait for candidate approval before proceeding to the next numbered phase unless the candidate explicitly authorizes continuous phase progression.
 
 ## Final review
-After actionable blockers and targeted reviews are complete, perform one comprehensive independent assessment. Before declaring submission-ready, check every PRD requirement and all seven tasks. Verify diagrams are readable, dashboards and alert evidence are real, before/after comparisons are fair, at least two findings are fixed and retested, all credits reconcile, security coverage is demonstrated and postmortem is 2–4 pages. Check public repository contents for secrets and real data. Ask the candidate to independently run critical workflows and approve publication/submission. Report any unmet requirement and its consequence plainly.
+After actionable blockers and targeted reviews are complete, perform one comprehensive independent assessment. Before declaring submission-ready, check every PRD requirement and all seven tasks. Verify diagrams are readable, dashboards and alert evidence are real, before/after comparisons are fair, at least two findings are fixed and retested, all credits reconcile, security coverage is demonstrated and postmortem is 2–4 pages. Check public repository contents for secrets and real data. Record what the candidate independently verified, honor any existing publication approval, and obtain separate approval before submission. Report any unmet requirement and its consequence plainly.

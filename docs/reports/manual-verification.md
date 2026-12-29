@@ -1,11 +1,11 @@
 # Candidate independent verification
 
-These are instructions, not a claim that you have performed them. Run them from a PowerShell 7 terminal in `C:\Users\user\Downloads\assesment` on the local machine. Use fictional accounts only. Do not share `.env`, `.env.monitoring`, session cookies, or passwords. Never use `--volumes` with the regular project; preserve `edxso-local_pg_data`.
+These are instructions, not a claim that you have performed them. Open a PowerShell 7 terminal in your local repository root before running them. Use fictional accounts only. Do not share `.env`, `.env.monitoring`, session cookies, or passwords. Never use `--volumes` with the regular project; preserve `edxso-local_pg_data`.
 
 ## 1. Check the source and tools
 
 ```powershell
-Set-Location 'C:\Users\user\Downloads\assesment'
+# Run from the local repository root
 git status --short
 git log -1 --oneline
 node --version

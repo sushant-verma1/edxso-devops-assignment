@@ -4,6 +4,14 @@ This repository contains a fictional, simulated video-generation service. G1 and
 
 The candidate stated receipt was December 29 at 02:00. Assuming 2026 and the computer's IST timezone, the deadline is January 1, 2027 at 02:00 IST; see [checkpoint](checkpoint.md) for the assumption. Never use real customer data or paid services. This is a loopback-only development configuration, not a public deployment.
 
+## AI Disclosure
+
+I directed the project development and used OpenAI Codex and ChatGPT for planning, implementation, debugging, documentation and AI-assisted technical reviews.
+
+I independently ran and verified the local application, video generation, credit reservation and settlement, monitoring dashboard, and five integration test scenarios. Additional automated verification and its limitations are documented in the repository.
+
+[Supporting verification records](docs/ai-disclosure-records.md) and [candidate-reported scope](docs/evidence/g5/candidate-verification-bec139d.md).
+
 ## Local startup
 
 Phase 2 uses the new default Compose project `edxso-phase2`, with a fresh database volume. Earlier `edxso-local` volumes are preserved and have not been migrated. PostgreSQL changed from Debian/glibc to Alpine/musl, so libc collation behavior can differ. Do not attach an earlier volume to the new image without a verified logical backup and a tested dump/restore or collation/reindex plan; never delete the old volume as a setup shortcut. The earlier local stack was stopped to remove its direct origin exposure.
@@ -34,4 +42,4 @@ This implementation uses small Node.js ES modules and React JSX instead of the o
 
 ## Submission materials and current gates
 
-Start with [the submission evidence index](docs/reports/submission-index.md), [fictional incident postmortem](docs/reports/incident-postmortem.pdf), [measured performance report](docs/evidence/g4/report/performance.md), [security findings](docs/security/findings.md), [deployment/rollback runbook](docs/runbooks/deployment.md) and [requirements traceability](docs/requirements-traceability.md). The project remains a local demo. Consult [checkpoint.md](checkpoint.md) before claiming a gate or release passed: the actual post-expiry G3 dependency check, formal G3/G4 reviews, hosted CI/branch protection, independent verification outside the candidate-reported scope, and publication approval remain pending. The full-history secret scan passed with individually audited exact false-positive exceptions; rescan the final release revision. The latest Prometheus UI audit could not reach GitHub.
+Start with [the submission evidence index](docs/reports/submission-index.md), [fictional incident postmortem](docs/reports/incident-postmortem.pdf), [measured performance report](docs/evidence/g4/report/performance.md), [security findings](docs/security/findings.md), [deployment/rollback runbook](docs/runbooks/deployment.md) and [requirements traceability](docs/requirements-traceability.md). The project remains a local demo. Consult [checkpoint.md](checkpoint.md) before claiming a gate or release passed: the actual post-expiry G3 dependency check, formal G3/G4 reviews, hosted CI/branch protection, independent verification outside the candidate-reported scope, and submission approval remain pending. The full-history secret scan passed with individually audited exact false-positive exceptions; rescan the final release revision. The pre-expiry Prometheus UI audit passed its high-severity gate and reported lower-severity advisories; the actual post-expiry verification remains pending.

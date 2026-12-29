@@ -1,0 +1,9 @@
+# Publication audit — local preparation
+
+Audit date: 2026-12-29 UTC. The requested public repository has not yet been created in this preparation record. The publication workflow's tracked-file audit completed with exit 0. It warned about absolute local paths in historical evidence and the manual guide; the guide was made portable. The nested-repository warning compared Git Bash and Windows representations of the same repository root.
+
+The tracked-file inventory contained 708 paths before these publication edits. The only tracked `.env`-pattern files were `.env.example` and `.env.monitoring.example`; both contain placeholders. No tracked private-key extensions or ignored private-evidence directory were identified by the filename check. Full-history secret scanning must pass on the actual release revision; existing exact historical false-positive exceptions and their supporting records remain available.
+
+A programmatic history review examined 493,447 added lines for filesystem-user paths and email-domain patterns. The observed filesystem user component was the generic `user`; no other local user component or occurrence of the machine's autodetected account name was found by that check. Personal-email-provider matches inspected in Trivy JSON occurred in public software-package `Maintainer` metadata, not in candidate account records. This is a targeted pattern review, not proof that no personal information exists.
+
+The monitoring alert screenshot was visually inspected and contains fictional metrics and timestamps. Architecture diagrams, postmortem, test reports, security findings and runbooks are linked from the submission index. The repository has no explicit license file; public viewing does not by itself grant reuse rights. Hosted CI, public accessibility and branch protection can be checked only after publication.
