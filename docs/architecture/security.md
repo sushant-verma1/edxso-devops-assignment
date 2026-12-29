@@ -8,10 +8,10 @@ flowchart LR
     V[Visitor / authenticated user]
   end
   subgraph edge[Edge boundary]
-    E[Proxy, WAF, rate limits, challenge]
+    E[Proxy, WAF, rate limits]
   end
   subgraph app[Private application network]
-    API[API: session, CSRF, ownership, RBAC]
+    API[API: session, CSRF, RBAC, content challenge]
     DIS[Dispatcher / reconciler]
     W[Worker]
     Q[(Redis)]
@@ -46,3 +46,5 @@ No client is trusted to supply identity, balance, job status or role. RLS is def
 The original Grafana image failed the vulnerability gate and has been replaced by the candidate-approved Prometheus-backed dashboard. Local tests verified its authenticated loopback operations boundary, including anonymous denial; see `docs/evidence/g3/dashboard-drill-attempt-4/attempt-4.txt`.
 
 The candidate approved the dashboard access design on 2026-12-29 UTC; the G3 independent gate assessment remains pending.
+
+The GET /api/demo-content proof-of-work challenge runs in Express and applies to that endpoint; the edge independently provides WAF and rate limits.

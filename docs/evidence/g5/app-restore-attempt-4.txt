@@ -1,0 +1,46 @@
+UTC=2026-12-29T18:15:33.3543552+00:00 PROJECT=edxso-test-restore-2d122cc30a
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 24ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+DATABASE_AGGREGATES_MATCH=10,22,100,0
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_api
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_auth_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_credit_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_function_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_probe
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_probe_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_schema_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_worker
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_worker_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=migration_owner
+INDEPENDENT_POLICY_DEFINITIONS_MATCH=36
+INDEPENDENT_ROW_CONTENT_MATCH=jobs count=10
+INDEPENDENT_ROW_CONTENT_MATCH=ledger count=22
+INDEPENDENT_ROW_CONTENT_MATCH=credit_accounts count=2
+INDEPENDENT_ROW_CONTENT_MATCH=reservations count=10
+INDEPENDENT_CLUSTER_ROLES_RLS_DATA_MATCH=PASS; role passwords intentionally omitted and must be reprovisioned
+ROW_CONTENT_MATCH=jobs
+ROW_CONTENT_MATCH=ledger
+ROW_CONTENT_MATCH=credit_accounts
+ROW_CONTENT_MATCH=reservations
+RLS_POLICY_DEFINITIONS_MATCH=54
+ROLES_SCOPE=existing_cluster_roles_not_independently_restored
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 32ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED
+DISPOSABLE_FIXTURE_CLEANUP_COMPLETE

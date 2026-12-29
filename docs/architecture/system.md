@@ -4,9 +4,9 @@ The frontend static-file server and API share one container; the local loopback 
 
 ```mermaid
 flowchart LR
-  U[Visitor / user] --> E[Local edge: proxy, WAF, limits, challenge]
+  U[Visitor / user] --> E[Local edge: proxy, WAF, rate limits]
   E --> F[React frontend]
-  E --> A[Express API]
+  E --> A[Express API: scoped content challenge]
   A --> P[(PostgreSQL: jobs, credits, outbox, results)]
   D[Outbox dispatcher / reconciler] --> P
   D --> Q[(Redis / BullMQ)]
@@ -29,3 +29,5 @@ Result payloads are small private PostgreSQL records. The edge and authenticated
 The candidate approved replacing Grafana with the Prometheus-backed dashboard. The recorded [monitoring decision](../evidence/g3/monitoring-decision.md) retains the original Grafana vulnerability analysis and rejected alternatives.
 
 The approved Prometheus-backed dashboard passed the documented local privacy and incident checks; consult `checkpoint.md` for the independent gate status.
+
+The proof-of-work challenge for GET /api/demo-content is enforced by Express, while the edge provides proxying, WAF and rate limiting. It is not a site-wide bot challenge.
