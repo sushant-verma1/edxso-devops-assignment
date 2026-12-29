@@ -33,13 +33,18 @@ try{
  docker logs $loadName
  $exitCode=docker inspect --format '{{.State.ExitCode}}' $loadName;"K6_EXIT=$exitCode"
  $result=Sql "SELECT json_build_object('jobs',(SELECT count(*) FROM app.jobs),'succeeded',(SELECT count(*) FROM app.jobs WHERE state='SUCCEEDED'),'active',(SELECT count(*) FROM app.reservations WHERE state='ACTIVE'),'settlements',(SELECT count(*) FROM app.ledger WHERE event='SETTLE'),'releases',(SELECT count(*) FROM app.ledger WHERE event='RELEASE'),'credit_errors',(SELECT count(*) FROM app.credit_accounts a WHERE a.reserved<>0 OR a.balance<>90 OR a.balance<>(SELECT sum(CASE WHEN event='GRANT' THEN amount WHEN event='SETTLE' THEN -amount ELSE 0 END) FROM app.ledger l WHERE l.user_id=a.user_id)))"
+ $detail=Sql "SELECT json_build_object('jobs',count(*),'succeeded',count(*) FILTER(WHERE state='SUCCEEDED'),'first_created',min(created_at),'last_created',max(created_at),'last_updated',max(updated_at),'submit_span_seconds',extract(epoch from max(created_at)-min(created_at)),'db_drain_seconds',extract(epoch from max(updated_at)-min(created_at)),'total_attempts',sum(attempt),'max_generation',max(generation),'results',(SELECT count(*) FROM app.results),'bad_job_ledger',(SELECT count(*) FROM app.jobs j WHERE NOT EXISTS(SELECT 1 FROM app.reservations r WHERE r.job_id=j.id AND r.state='SETTLED' AND r.amount=j.cost) OR (SELECT count(*) FROM app.ledger l WHERE l.job_id=j.id AND l.event='SETTLE' AND l.amount=j.cost)<>1 OR NOT EXISTS(SELECT 1 FROM app.results r WHERE r.job_id=j.id AND r.user_id=j.user_id))) FROM app.jobs"
+ $detail | Set-Content "$EvidenceDir/detailed-snapshot.json"
+ docker compose -p $project exec -T worker node -e 'fetch("http://127.0.0.1:9092/metrics").then(r=>r.text()).then(console.log)' | Set-Content "$EvidenceDir/worker-metrics.txt"
+ if($LASTEXITCODE -ne 0){throw 'Worker metric capture failed'}
+ foreach($service in @('api','worker')){docker compose -p $project logs --no-color --no-log-prefix $service | Set-Content "$EvidenceDir/$service-events.jsonl";if($LASTEXITCODE -ne 0){throw 'Event capture failed'}}
  "FINAL_INVARIANTS $result";$result | Set-Content "$EvidenceDir/invariants.json"
  $v=$result|ConvertFrom-Json
  if($exitCode -ne '0' -or $v.jobs -ne 50 -or $v.succeeded -ne 50 -or $v.active -ne 0 -or $v.settlements -ne 50 -or $v.releases -ne 0 -or $v.credit_errors -ne 0){throw 'Load or credit invariant failed'}
  'LOAD_RUN PASS'
 }finally{
  docker rm -f $loadName 2>$null | Out-Null
- if($created){docker compose -p $project down --volumes}
+ if($created){docker compose -p $project down --volumes;if($LASTEXITCODE -ne 0){throw 'Disposable project cleanup failed'}}
  foreach($n in $names){[Environment]::SetEnvironmentVariable($n,$prior[$n],'Process')}
  if($legacy -and !(docker volume ls -q --filter 'name=^edxso-local_pg_data$')){throw 'Legacy volume missing'}
  "CLEANUP_COMPLETE LEGACY_PRESERVED=$legacy"
