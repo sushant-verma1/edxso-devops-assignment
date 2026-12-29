@@ -1,0 +1,208 @@
+TIMESTAMP: 2026-12-29T16:25:10.0841124+05:30
+PROJECT: edxso-test-browser-b2e1995fad; ORIGIN: http://localhost:18437; GROUP: browser; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+4289e32c12cd6e5d8ac15055683317d441390ca2
+COMMAND: git status --short
+ M apps/web/src/main.jsx
+ M checkpoint.md
+ M docs/ai-disclosure.md
+ M tests/integration/browser-review.mjs
+?? docs/evidence/g1/round4-browser-attempt-1.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-browser-b2e1995fad up -d --build
+ Image edxso-test-browser-b2e1995fad-worker Building 
+ Image edxso-test-browser-b2e1995fad-migrate Building 
+ Image edxso-test-browser-b2e1995fad-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 ...
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 3.2s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 180B 0.0s done
+#5 DONE 0.0s
+
+#6 [migrate 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#6 DONE 0.0s
+
+#7 [worker internal] load build context
+#7 transferring context: 10.81kB 0.0s done
+#7 transferring context: 10.81kB 0.0s done
+#7 DONE 0.1s
+
+#8 [migrate 2/7] WORKDIR /srv/app
+#8 CACHED
+
+#9 [migrate 3/7] COPY package*.json ./
+#9 CACHED
+
+#10 [worker 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#10 CACHED
+
+#11 [migrate 5/7] COPY apps ./apps
+#11 DONE 0.1s
+
+#11 [api 5/7] COPY apps ./apps
+#11 DONE 0.1s
+
+#12 [migrate 6/7] COPY packages/db ./packages/db
+#12 DONE 0.1s
+
+#13 [migrate 7/7] RUN npm run build
+#13 0.559 
+#13 0.559 > edxso-phase-zero@0.0.0 build
+#13 0.559 > vite build --config apps/web/vite.config.mjs
+#13 0.559 
+#13 0.914 vite v8.4.6 building client environment for production...
+#13 0.927 transforming...
+#13 1.004 ✓ 15 modules transformed.
+#13 1.070 rendering chunks...
+#13 1.174 computing gzip size...
+#13 1.179 dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+#13 1.179 dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+#13 1.179 dist/web/assets/index-CFS3nSuV.js   225.83 kB │ gzip: 70.95 kB
+#13 1.179 
+#13 1.180 ✓ built in 264ms
+#13 DONE 1.2s
+
+#14 [migrate] exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:1d6d7425c1037adbd709227ab38e27552af92a6847906d19276690ee0baaf419 0.0s done
+#14 exporting config sha256:cedf9de0c770ff8e48e598143ab40a8a0ccedd8e7f5cb8e3e20436da23ff092a 0.0s done
+#14 exporting attestation manifest sha256:e1986a6c8213c3606dbbcedc5dd30ad626c5f3e048a64fd4b5ea5b800a73d116
+#14 exporting attestation manifest sha256:e1986a6c8213c3606dbbcedc5dd30ad626c5f3e048a64fd4b5ea5b800a73d116 0.0s done
+#14 exporting manifest list sha256:1dbbe3fd631a271840d66ed18c22ca5a52105dd80fccc77a69fbd721470dfbb2 0.0s done
+#14 naming to docker.io/library/edxso-test-browser-b2e1995fad-migrate:latest done
+#14 unpacking to docker.io/library/edxso-test-browser-b2e1995fad-migrate:latest
+#14 unpacking to docker.io/library/edxso-test-browser-b2e1995fad-migrate:latest 0.1s done
+#14 DONE 0.6s
+
+#15 [worker] exporting to image
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:59ff441affd5027b709375d4eaa6f6564097163fe8b1f2dccf35665c28dbc36b 0.0s done
+#15 exporting config sha256:3e548fccdbb9fbdc96889895f1484319e2f2cc2efc5af02a8ce06b3ea995287d 0.0s done
+#15 exporting attestation manifest sha256:2998061b182704f93608f440daf4bbd9f98f4d20cb9c9305ef128c388403ce8a 0.1s done
+#15 exporting manifest list sha256:d51c0476b8462b2290b1ca945efa3f45665de78d3382ecd33b22fddfbe655da0 0.0s done
+#15 naming to docker.io/library/edxso-test-browser-b2e1995fad-worker:latest done
+#15 unpacking to docker.io/library/edxso-test-browser-b2e1995fad-worker:latest 0.1s done
+#15 DONE 0.6s
+
+#16 [api] exporting to image
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:2b9c58613680ce54c4eb67f9edef8d284d02e3da4ace06ecf08d8ca5fd6013d8 0.0s done
+#16 exporting config sha256:bc94f0e3dd8f4178b4fd9d759d30cb0a187996e4d3dba530dddaf626d3c1207e 0.0s done
+#16 exporting attestation manifest sha256:ee7b3d437f68f9de104e0e2409d91e3ae7cca5aeefe899df175eddb129276672 0.1s done
+#16 exporting manifest list sha256:de3eaba9e9043259f0328b608cb69a8c47629910a7699c92dd47bde5e74b7876 0.0s done
+#16 naming to docker.io/library/edxso-test-browser-b2e1995fad-api:latest 0.0s done
+#16 unpacking to docker.io/library/edxso-test-browser-b2e1995fad-api:latest 0.1s done
+#16 DONE 0.6s
+
+#17 [migrate] resolving provenance for metadata file
+#17 DONE 0.1s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.1s
+
+#19 [api] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image edxso-test-browser-b2e1995fad-worker Built 
+ Image edxso-test-browser-b2e1995fad-api Built 
+ Image edxso-test-browser-b2e1995fad-migrate Built 
+ Network edxso-test-browser-b2e1995fad_private Creating 
+ Volume edxso-test-browser-b2e1995fad_pg_data Creating 
+ Volume edxso-test-browser-b2e1995fad_redis_data Creating 
+ Network edxso-test-browser-b2e1995fad_frontend Creating 
+ Network edxso-test-browser-b2e1995fad_private Creating 
+ Volume edxso-test-browser-b2e1995fad_pg_data Creating 
+ Network edxso-test-browser-b2e1995fad_frontend Creating 
+ Volume edxso-test-browser-b2e1995fad_redis_data Creating 
+ Volume edxso-test-browser-b2e1995fad_pg_data Created 
+ Volume edxso-test-browser-b2e1995fad_pg_data Created 
+ Volume edxso-test-browser-b2e1995fad_redis_data Created 
+ Volume edxso-test-browser-b2e1995fad_redis_data Created 
+ Network edxso-test-browser-b2e1995fad_private Created 
+ Network edxso-test-browser-b2e1995fad_private Created 
+ Container edxso-test-browser-b2e1995fad-redis-1 Creating 
+ Container edxso-test-browser-b2e1995fad-db-1 Creating 
+ Network edxso-test-browser-b2e1995fad_frontend Created 
+ Network edxso-test-browser-b2e1995fad_frontend Created 
+ Container edxso-test-browser-b2e1995fad-redis-1 Created 
+ Container edxso-test-browser-b2e1995fad-db-1 Created 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Creating 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Created 
+ Container edxso-test-browser-b2e1995fad-worker-1 Creating 
+ Container edxso-test-browser-b2e1995fad-api-1 Creating 
+ Container edxso-test-browser-b2e1995fad-api-1 Created 
+ Container edxso-test-browser-b2e1995fad-worker-1 Created 
+ Container edxso-test-browser-b2e1995fad-db-1 Starting 
+ Container edxso-test-browser-b2e1995fad-redis-1 Starting 
+ Container edxso-test-browser-b2e1995fad-db-1 Started 
+ Container edxso-test-browser-b2e1995fad-db-1 Waiting 
+ Container edxso-test-browser-b2e1995fad-redis-1 Started 
+ Container edxso-test-browser-b2e1995fad-db-1 Healthy 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Starting 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Started 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Waiting 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Waiting 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Exited 
+ Container edxso-test-browser-b2e1995fad-worker-1 Starting 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Exited 
+ Container edxso-test-browser-b2e1995fad-api-1 Starting 
+ Container edxso-test-browser-b2e1995fad-worker-1 Started 
+ Container edxso-test-browser-b2e1995fad-api-1 Started 
+COMMAND: node tests/integration/browser-review.mjs
+{"scenario":"delayed_logout_blocks_polling_auth_and_stale_result","result":"PASS"}
+{"scenario":"cross_tab_account_switch_clears_prior_private_state","result":"PASS"}
+{"scenario":"unconfirmed_logout_blocks_until_retry","result":"PASS"}
+{"scenario":"interleaved_retry_A_B_A_reuses_key_and_creates_one_child","result":"PASS"}
+{"scenario":"interleaved_generation_A_B_A_reuses_key_and_creates_one_job","result":"PASS"}
+GROUP browser PASS
+COMMAND: docker compose -p edxso-test-browser-b2e1995fad down --volumes (only resources created by this run)
+ Container edxso-test-browser-b2e1995fad-worker-1 Stopping 
+ Container edxso-test-browser-b2e1995fad-api-1 Stopping 
+ Container edxso-test-browser-b2e1995fad-redis-1 Stopping 
+ Container edxso-test-browser-b2e1995fad-redis-1 Stopped 
+ Container edxso-test-browser-b2e1995fad-redis-1 Removing 
+ Container edxso-test-browser-b2e1995fad-redis-1 Removed 
+ Container edxso-test-browser-b2e1995fad-worker-1 Stopped 
+ Container edxso-test-browser-b2e1995fad-worker-1 Removing 
+ Container edxso-test-browser-b2e1995fad-worker-1 Removed 
+ Container edxso-test-browser-b2e1995fad-api-1 Stopped 
+ Container edxso-test-browser-b2e1995fad-api-1 Removing 
+ Container edxso-test-browser-b2e1995fad-api-1 Removed 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Stopping 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Stopped 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Removing 
+ Container edxso-test-browser-b2e1995fad-migrate-1 Removed 
+ Container edxso-test-browser-b2e1995fad-db-1 Stopping 
+ Container edxso-test-browser-b2e1995fad-db-1 Stopped 
+ Container edxso-test-browser-b2e1995fad-db-1 Removing 
+ Container edxso-test-browser-b2e1995fad-db-1 Removed 
+ Network edxso-test-browser-b2e1995fad_private Removing 
+ Network edxso-test-browser-b2e1995fad_frontend Removing 
+ Volume edxso-test-browser-b2e1995fad_pg_data Removing 
+ Volume edxso-test-browser-b2e1995fad_pg_data Removed 
+ Volume edxso-test-browser-b2e1995fad_redis_data Removing 
+ Volume edxso-test-browser-b2e1995fad_redis_data Removed 
+ Network edxso-test-browser-b2e1995fad_frontend Removed 
+ Network edxso-test-browser-b2e1995fad_private Removed 
+ENVIRONMENT_RESTORED PASS
