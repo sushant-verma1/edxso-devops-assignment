@@ -1,0 +1,8 @@
+UTC=2026-12-29T17:46:37.2108749+00:00 SCENARIO=disposable_database_dump_restore
+psql: warning: extra command-line argument "'" ignored
+psql: warning: extra command-line argument "|" ignored
+psql: warning: extra command-line argument "'" ignored
+psql: warning: extra command-line argument " || sum(balance)::text FROM fixture_ledger" ignored
+ERROR:  syntax error at end of input
+LINE 1: SELECT count(*)::text || 
+                                 ^

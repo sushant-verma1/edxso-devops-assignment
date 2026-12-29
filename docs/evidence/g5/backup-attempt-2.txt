@@ -1,0 +1,2 @@
+UTC=2026-12-29T17:46:50.8707392+00:00 SCENARIO=disposable_database_dump_restore
+BACKUP_RESTORE_FIXTURE PASS rows=2 sum=190; scope=single-disposable-postgres-image; full-app-rollback=NOT_TESTED
