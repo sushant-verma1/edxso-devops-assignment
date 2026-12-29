@@ -1,0 +1,47 @@
+rule_files: [alerts.yml]
+evaluation_interval: 10s
+tests:
+  - interval: 10s
+    input_series:
+      - series: 'up{job="synthetic",instance="synthetic:9093"}'
+        values: '1+0x12'
+      - series: 'synthetic_runs_total{job="synthetic",instance="synthetic:9093"}'
+        values: '1+0x12'
+      - series: 'synthetic_last_run_success{job="synthetic",instance="synthetic:9093"}'
+        values: '0+0x12'
+      - series: 'synthetic_running{job="synthetic",instance="synthetic:9093"}'
+        values: '0+0x12'
+      - series: 'up{job="worker",instance="worker:9092"}'
+        values: '0+0x12'
+      - series: 'api_http_requests_total{job="api",instance="api:9091",status_class="5xx"}'
+        values: '0+1x12'
+      - series: 'api_http_requests_total{job="api",instance="api:9091",status_class="2xx"}'
+        values: '0+30x12'
+      - series: 'api_access_denials_total{job="api",instance="api:9091"}'
+        values: '0+1x12'
+    alert_rule_test:
+      - eval_time: 90s
+        alertname: SyntheticJourneyFailed
+        exp_alerts:
+          - exp_labels: {job: synthetic, instance: 'synthetic:9093', severity: critical, owner: platform-oncall}
+            exp_annotations: {summary: 'Browser generation journey is failing or unavailable', runbook: 'docs/runbooks/monitoring.md#synthetic-journey'}
+      - eval_time: 90s
+        alertname: WorkerUnavailableOrBacklogged
+        exp_alerts:
+          - exp_labels: {job: worker, instance: 'worker:9092', severity: high, owner: platform-oncall}
+            exp_annotations: {summary: 'Worker unavailable, stale, or queue waiting too long', runbook: 'docs/runbooks/monitoring.md#worker-and-queue'}
+      - eval_time: 90s
+        alertname: ElevatedApiErrors
+        exp_alerts:
+          - exp_labels: {severity: high, owner: platform-oncall}
+            exp_annotations: {summary: 'Sustained API server errors', runbook: 'docs/runbooks/monitoring.md#api-errors'}
+      - eval_time: 90s
+        alertname: RepeatedAccessDenials
+        exp_alerts:
+          - exp_labels: {job: api, instance: 'api:9091', severity: warning, owner: security-oncall}
+            exp_annotations: {summary: 'Repeated authentication or authorization denials', runbook: 'docs/runbooks/monitoring.md#access-denials'}
+      - eval_time: 90s
+        alertname: AbnormalApiVolume
+        exp_alerts:
+          - exp_labels: {severity: warning, owner: security-oncall}
+            exp_annotations: {summary: 'API request volume exceeds local baseline threshold', runbook: 'docs/runbooks/monitoring.md#abnormal-volume'}

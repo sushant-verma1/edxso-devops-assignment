@@ -1,0 +1,29 @@
+groups:
+  - name: edxso-local-alerts
+    interval: 10s
+    rules:
+      - alert: SyntheticJourneyFailed
+        expr: (synthetic_runs_total > 0 and synthetic_last_run_success == 0) or (synthetic_running == 1 and time() - synthetic_last_start_timestamp_seconds > 150) or (up{job="synthetic"} == 0) or absent(up{job="synthetic"})
+        for: 20s
+        labels: {severity: critical, owner: platform-oncall}
+        annotations: {summary: "Browser generation journey is failing or unavailable", runbook: "docs/runbooks/monitoring.md#synthetic-journey"}
+      - alert: WorkerUnavailableOrBacklogged
+        expr: (up{job="worker"} == 0) or absent(up{job="worker"}) or (time() - worker_heartbeat_timestamp_seconds > 25) or (queue_oldest_seconds > 180)
+        for: 30s
+        labels: {severity: high, owner: platform-oncall}
+        annotations: {summary: "Worker unavailable, stale, or queue waiting too long", runbook: "docs/runbooks/monitoring.md#worker-and-queue"}
+      - alert: ElevatedApiErrors
+        expr: sum(rate(api_http_requests_total{status_class="5xx"}[2m])) > 0.02
+        for: 20s
+        labels: {severity: high, owner: platform-oncall}
+        annotations: {summary: "Sustained API server errors", runbook: "docs/runbooks/monitoring.md#api-errors"}
+      - alert: RepeatedAccessDenials
+        expr: increase(api_access_denials_total[2m]) >= 5
+        for: 10s
+        labels: {severity: warning, owner: security-oncall}
+        annotations: {summary: "Repeated authentication or authorization denials", runbook: "docs/runbooks/monitoring.md#access-denials"}
+      - alert: AbnormalApiVolume
+        expr: sum(rate(api_http_requests_total[1m])) > 2
+        for: 30s
+        labels: {severity: warning, owner: security-oncall}
+        annotations: {summary: "API request volume exceeds local baseline threshold", runbook: "docs/runbooks/monitoring.md#abnormal-volume"}

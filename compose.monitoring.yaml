@@ -1,0 +1,75 @@
+services:
+  migrate:
+    environment:
+      DB_PROBE_PASSWORD: ${DB_PROBE_PASSWORD:?Set up .env.monitoring}
+  api:
+    networks: [private, origin, monitor]
+  worker:
+    networks: [private, monitor]
+  synthetic:
+    build:
+      context: .
+      dockerfile: apps/probe/Dockerfile
+    environment:
+      DB_HOST: db
+      DB_NAME: edxso
+      DB_PROBE_PASSWORD: ${DB_PROBE_PASSWORD:?Set up .env.monitoring}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:18431}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      edge: {condition: service_healthy}
+    networks: [private, origin, monitor]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    shm_size: 1gb
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=24h"]
+    volumes:
+      - ./infra/prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    networks: [monitor]
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
+    volumes:
+      - ./infra/alerting/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    networks: [monitor]
+    restart: unless-stopped
+  alert-receiver:
+    image: node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+    user: "1000:1000"
+    command: ["node", "/receiver/receiver.mjs"]
+    volumes:
+      - ./infra/alerting/receiver.mjs:/receiver/receiver.mjs:ro
+    networks: [monitor]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set up .env.monitoring}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: http://localhost:${GRAFANA_PORT:-18432}/
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports: ["127.0.0.1:${GRAFANA_PORT:-18432}:3000"]
+    networks: [monitor, ops]
+    restart: unless-stopped
+networks:
+  monitor:
+    internal: true
+  ops: {}
+volumes:
+  prometheus_data:
+  grafana_data:
+  alertmanager_data:

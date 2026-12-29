@@ -2,7 +2,7 @@
 
 This repository contains a fictional, simulated video-generation service. G1 and G2 passed independent technical review; candidate independent verification remains pending. Review [traceability](docs/requirements-traceability.md), [architecture](docs/architecture/system.md), [security boundaries](docs/architecture/security.md), [design](docs/decisions/0001-design.md), [verification plan](docs/verification.md), and [checkpoint](checkpoint.md). Source planning documents are copied from the candidate's supplied files. The assignment PDF is authoritative.
 
-Receipt time and deadline are TBD. Never use real customer data or paid services. This is a loopback-only development configuration, not a public deployment; full monitoring and alerts are later phases.
+Receipt time and deadline are TBD. Never use real customer data or paid services. This is a loopback-only development configuration, not a public deployment.
 
 ## Local startup
 
@@ -12,7 +12,13 @@ Prerequisites: Docker Desktop with Linux containers and Compose, network access 
 
 To stop services without deleting data use `docker compose stop`; restart using `docker compose up -d`. Data persists in project volumes. Removing volumes destroys test data and is not part of normal setup. `.env.example` documents keys only; never commit local credentials. A changed `.env` against an existing database does not automatically rotate database role passwords; preserve the original local secrets for that volume.
 
-The API and worker emit JSON event logs. Internal-only metrics listen on ports 9091 and 9092 inside their containers; a monitoring stack and alerts are not yet provisioned. The fictional output is a private JSON result, not a generated video. Results and tests are recorded in `docs/evidence/g1/`; failures and limitations are preserved.
+The API and worker emit JSON event logs. The fictional output is a private JSON result, not a generated video. Results and tests are recorded under `docs/evidence/`; failures and limitations are preserved.
+
+## Local monitoring
+
+Run `./scripts/setup-monitoring.ps1` once to create the ignored `.env.monitoring`, then `docker compose --env-file .env --env-file .env.monitoring -f compose.yaml -f compose.monitoring.yaml up -d --build`. Visit `http://localhost:18432` and sign in as `admin` with the local Grafana password in `.env.monitoring`; never share that file. Grafana is bound to loopback, while Prometheus, Alertmanager, worker and probe metrics remain internal. The receiver records only local alert names and states; it does not send notifications externally. Follow [the monitoring runbook](docs/runbooks/monitoring.md) for alerts and recovery. The browser probe uses disposable fictional accounts and the complete generation journey. Its terminal failure fraction describes the current retained jobs, not a durable cumulative incident rate; cleanup can reduce the counts. Worker delivery failures are a separate per-process counter.
+
+The isolated incident drill in `scripts/monitoring/incident-drill.ps1` creates and removes only its own temporary project and volumes. It needs spare Docker network subnets; if necessary stop the local monitoring stack with `docker compose --env-file .env --env-file .env.monitoring -f compose.yaml -f compose.monitoring.yaml down` without `--volumes`, run the drill, and restore the stack with the startup command above. Never delete or attach the preserved `edxso-local_pg_data` volume to the current Alpine image. The drill records actual observation times, not inferred alert times.
 
 Tabs coordinate session changes using Web Locks plus BroadcastChannel, with a storage-event fallback; a browser without Web Locks or either coordination channel cannot sign in. If a tab closes during an unfinished sign-out or session switch, another tab may remain locked until reloaded; this is a fail-closed local-demo limitation. If sign-out cannot be confirmed, the page blocks new authentication and offers a retry.
 

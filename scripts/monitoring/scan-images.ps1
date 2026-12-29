@@ -1,0 +1,35 @@
+$ErrorActionPreference='Stop'
+$scanner='aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36'
+$cache='edxso-monitoring-scan-'+[guid]::NewGuid().ToString('N').Substring(0,12)
+$dir=Join-Path ([IO.Path]::GetTempPath()) ('edxso-monitoring-scan-'+[guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $dir | Out-Null
+docker volume create $cache | Out-Null
+try {
+ Write-Output "TIMESTAMP: $([DateTimeOffset]::UtcNow.ToString('o'))"
+ Write-Output 'COMMAND: git rev-parse HEAD'; git rev-parse HEAD
+ Write-Output 'COMMAND: docker build probe'; docker build -t edxso-monitoring-probe:scan -f apps/probe/Dockerfile . | Out-Null
+ if($LASTEXITCODE -ne 0){throw 'Probe image build failed'}
+ $targets=@(
+  @{Name='probe';Image='edxso-monitoring-probe:scan'},
+  @{Name='prometheus';Image='prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c'},
+  @{Name='grafana';Image='grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7'},
+  @{Name='alertmanager';Image='prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36'})
+ $failed=$false
+ foreach($target in $targets){
+  $id=docker image inspect $target.Image --format '{{.Id}}'; if($LASTEXITCODE -ne 0){throw 'Image inspection failed'}
+  Write-Output "TARGET: $($target.Name); IMAGE: $($target.Image); IMAGE_ID: $id"
+  docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "${cache}:/root/.cache/" -v "${dir}:/reports" $scanner image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output "/reports/$($target.Name).json" $target.Image 2>$null
+  $code=$LASTEXITCODE; $path=Join-Path $dir ($target.Name+'.json'); if(!(Test-Path -LiteralPath $path)){throw 'Scanner did not produce a report'}
+  $report=Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+  $findings=@($report.Results | ForEach-Object {$_.Vulnerabilities} | Where-Object {$_})
+  Write-Output "RESULT: exit=$code; high_critical=$($findings.Count)"
+  foreach($finding in $findings){Write-Output "FINDING: $($finding.VulnerabilityID) $($finding.PkgName) $($finding.Severity) $($finding.Status)"}
+  if($code -ne 0){$failed=$true}
+ }
+ docker run --rm -v "${cache}:/root/.cache/" $scanner --version
+ if($failed){throw 'One or more monitoring image gates failed'}
+ Write-Output 'ALL MONITORING IMAGE GATES PASS'
+} finally {
+ docker volume rm $cache | Out-Null
+ if((Split-Path -Leaf $dir) -like 'edxso-monitoring-scan-*'){Remove-Item -LiteralPath $dir -Recurse -Force}
+}

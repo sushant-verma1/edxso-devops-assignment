@@ -43,7 +43,10 @@ services:
     networks: [private]
     restart: "no"
   api:
-    build: .
+    build:
+      context: .
+      args:
+        VITE_GENERATE_API_BASE: ${FRONTEND_GENERATE_API_BASE:-/api}
     command: ["apps/api/server.mjs"]
     environment:
       DB_HOST: db

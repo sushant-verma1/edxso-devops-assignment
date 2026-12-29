@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 2 — technical G2 PASS; candidate approved G1 and authorized Phase 2
+**Current phase:** Phase 3 — IN PROGRESS; candidate approved G2 and authorized Phase 3
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Candidate independent verification remains pending. Obtain candidate approval before starting Phase 3.
+**Next action:** Implement and verify local monitoring, alerts, browser synthetic incident detection and recovery, then obtain a fresh independent GPT-6.3 Astra High G3 review. Candidate independent verification remains pending; Phase 4 requires separate approval.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -42,7 +42,7 @@ Never check off a gate because files merely exist, static code appears plausible
 | G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approved Phase 1 |
 | G1 | 8–24h | PASS (technical) | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | GPT-6.3 Astra High PASS on `e93424262742ef54253f479fe11064773068ddfe`; human verification pending |
 | G2 | 24–38h | PASS (technical) | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Independent GPT-6.3 Astra High PASS on `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb`; human verification pending |
-| G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
+| G3 | 38–48h | IN PROGRESS | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Candidate authorized Phase 3; evidence and independent review pending |
 | G4 | 48–64h | NOT STARTED | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
 | G5 | 64–72h | NOT STARTED | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
 
@@ -287,3 +287,11 @@ Candidate approved G0 and explicitly authorized Phase 1. Independent candidate v
 - GPT-6.3 Astra with High reasoning independently reviewed `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb` and returned **PASS for G2 technical criteria**, with no unresolved Critical, High, Medium or Low G2 findings. The reviewer assessed the official weighted criteria, inspected the implementation and evidence, checked live service health and restricted PostgreSQL metadata, and did not modify files or run disruptive tests. The edge health, CI full-tree fallback and evidence-provenance findings from `52e0eb7` were resolved.
 - Limits remain: hosted GitHub Actions and branch protection were not verified; CRS rule IDs are intentionally not retained in the privacy-preserving edge log; the computational challenge is reusable until expiry; legacy data remains preserved but has not been migrated or integrity-tested under the new PostgreSQL image. Trivy results are point-in-time and must be rerun before release. Full dashboards, alerts, incident drills, load testing, final visuals and submission remain later-phase work.
 - Candidate independent verification is **PENDING**. Phase 3, external deployment and final submission require separate candidate approval.
+
+### G3 monitoring implementation — 2026-12-29 UTC
+
+- Candidate approved G2 and authorized Phase 3. G3 is **IN PROGRESS**; Phase 4 is not authorized. Candidate independent verification remains **PENDING**.
+- The private monitoring overlay provisions Prometheus, Grafana, Alertmanager, a local sanitized alert receiver and an isolated synthetic browser. Five rules cover the synthetic journey, worker/backlog, API errors, repeated access denials and abnormal volume. All five rule expressions passed Promtool fixture tests (`docs/evidence/g3/promtool-attempt-1.txt`); this is not a claim that all five fired live. Alerts route locally only, with no external notification channel.
+- `docs/evidence/g3/incident-attempt-2.txt` records an actual isolated browser incident on a dirty working tree. The wrong frontend generation URL was activated at 12:48:12 UTC, the synthetic alert was observed firing at 12:49:35 UTC (83.6 seconds, measured from deployment start), and recovery was observed at 12:51:15 UTC with a successful browser journey and resolved alert. The API remained ready. Grafana screenshots show the actual dashboard and firing alert with UTC time. A first attempt failed because Docker's address pools were exhausted; that failure is retained. A final test on a recorded revision is pending.
+- `docs/evidence/g3/probe-db-attempt-2.txt` records a real isolated Postgres/Redis regression confirming restricted probe access, preservation of active jobs and sessions and cleanup of terminal synthetic data. `probe-audit-attempt-2.txt` reports zero npm vulnerabilities. Monitoring image scans, final regression and independent review are pending. The local `edxso-local_pg_data` volume is preserved; it has not been migrated or integrity-tested under the Alpine image.
+- Hosted GitHub Actions and branch protection remain **PENDING verification** for final submission. A fresh independent GPT-6.3 Astra High reviewer must assess G3 and all findings must be resolved before G3 can pass.

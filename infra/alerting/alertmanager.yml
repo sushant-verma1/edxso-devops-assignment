@@ -1,0 +1,13 @@
+global:
+  resolve_timeout: 1m
+route:
+  receiver: local-audit
+  group_by: [alertname]
+  group_wait: 0s
+  group_interval: 10s
+  repeat_interval: 4h
+receivers:
+  - name: local-audit
+    webhook_configs:
+      - url: http://alert-receiver:9094/alerts
+        send_resolved: true

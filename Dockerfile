@@ -4,6 +4,7 @@ COPY package*.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY apps ./apps
 COPY packages/db ./packages/db
+ARG VITE_GENERATE_API_BASE=/api
 RUN npm run build
 RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 

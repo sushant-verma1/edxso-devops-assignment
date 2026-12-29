@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+!.env.monitoring.example
 node_modules/
 dist/
 coverage/

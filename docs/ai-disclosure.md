@@ -39,3 +39,7 @@ Phase 1 authorized by candidate. Codex is implementing the local stack and tests
 | 2026-12-29 IST | GPT-6.3 Astra, High reasoning, fresh independent G2 reviewer | Reviewed 0cf4b38, including the earlier G2 findings, corrected edge health, release gates, local services, restricted-role metadata and supporting evidence. | PASS for G2 technical criteria; no unresolved G2 findings. Hosted CI, branch protection, legacy migration and candidate verification remain pending. | PENDING |
 
 All implementation claims and future results require actual evidence. Candidate is responsible for the final submission and disclosure accuracy.
+
+| Date | Tool | Phase 3 contribution | Agent-run verification | Independent candidate verification |
+|---|---|---|---|---|
+| 2026-12-29 UTC | OpenAI Codex, GPT-6-based assistant | Implemented local private Prometheus, Grafana, alert rules and receiver, sanitized correlated metrics/logs, restricted synthetic browser and operational runbooks. | Actual isolated wrong-URL incident detected in 83.6 seconds and recovered; screenshots and failed initial address-pool attempt retained in `docs/evidence/g3`. Promtool fixtures cover five rules; only the synthetic alert has been claimed as observed firing live. Probe role and active-session cleanup passed a real PostgreSQL regression. Independent G3 review and final committed-revision tests remain pending. | PENDING |
