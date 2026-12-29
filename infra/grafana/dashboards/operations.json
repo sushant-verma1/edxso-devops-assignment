@@ -98,7 +98,7 @@
     },
     {
       "id": 3,
-      "title": "Response latency p95",
+      "title": "Response latency p50 and p95",
       "type": "timeseries",
       "gridPos": {
         "h": 6,
@@ -115,6 +115,12 @@
           "expr": "histogram_quantile(0.95, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))",
           "refId": "A",
           "legendFormat": "p95",
+          "instant": false
+        },
+        {
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))",
+          "refId": "B",
+          "legendFormat": "p50",
           "instant": false
         }
       ],
@@ -286,8 +292,9 @@
         "defaults": {
           "unit": "short",
           "color": {
-            "mode": "palette-classic"
-          }
+            "mode": "thresholds"
+          },
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}
         },
         "overrides": []
       },
@@ -541,6 +548,141 @@
           },
           "min": 0,
           "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "Attempts and retries",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "worker_attempts_total",
+          "refId": "A",
+          "legendFormat": "attempts",
+          "instant": false
+        },
+        {
+          "expr": "worker_retry_attempts_total",
+          "refId": "B",
+          "legendFormat": "retry generations",
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "Successful reconciliations",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 24
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "worker_reconciliations_total",
+          "refId": "A",
+          "legendFormat": "reconciled",
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "Active and aged reservations",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 24
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "reservations_active",
+          "refId": "A",
+          "legendFormat": "active",
+          "instant": false
+        },
+        {
+          "expr": "reservations_aged",
+          "refId": "B",
+          "legendFormat": "aged over 15m",
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
         },
         "overrides": []
       },

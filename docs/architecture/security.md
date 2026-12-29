@@ -1,6 +1,6 @@
-# Proposed trust boundaries
+# Local trust boundaries
 
-This is the target trust-boundary architecture. API, worker, database, local edge and challenge controls have local tests; the CI workflow has not been observed on GitHub and full monitoring remains proposed. Consult the checkpoint for tested scope and limitations.
+API, worker, database, local edge, challenge and monitoring controls have local tests; the CI workflow has not been observed on GitHub. Consult the checkpoint for tested scope, outstanding monitoring image findings and limitations.
 
 ```mermaid
 flowchart LR
@@ -33,6 +33,7 @@ flowchart LR
   DIS --> Q --> W
   W -->|scoped worker operations| DB
   SYN --> E
+  SYN -->|scoped probe role: synthetic accounts| DB
   API --> MON
   W --> MON
   SYN --> MON

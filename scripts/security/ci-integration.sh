@@ -19,4 +19,6 @@ sleep 5
 node tests/integration/authorization-review.mjs
 sleep 5
 node tests/integration/audit-logging.mjs
+sleep 5
+node tests/integration/probe-db.mjs
 echo 'CI real-service integration PASS'

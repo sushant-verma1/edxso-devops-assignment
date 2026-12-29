@@ -20,7 +20,7 @@ try {
   if (!probe.rowCount) await client.query('CREATE ROLE edxso_probe NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS');
   if (process.env.DB_PROBE_PASSWORD) await client.query(`ALTER ROLE edxso_probe LOGIN PASSWORD ${quote(required('DB_PROBE_PASSWORD'))}`);
   await client.query('CREATE TABLE IF NOT EXISTS public.schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-  for (const version of ['001', '002', '003', '004', '005', '006', '007', '008']) {
+  for (const version of ['001', '002', '003', '004', '005', '006', '007', '008', '009']) {
     const applied = await client.query('SELECT 1 FROM public.schema_migrations WHERE version=$1', [version]);
     if (!applied.rowCount) {
       await client.query(await readFile(new URL(`./migrations/${version}.sql`, import.meta.url), 'utf8'));
@@ -28,7 +28,7 @@ try {
     }
   }
   await client.query('COMMIT');
-  console.log(JSON.stringify({ service: 'migration', event: 'complete', version: '008' }));
+  console.log(JSON.stringify({ service: 'migration', event: 'complete', version: '009' }));
 } catch (error) {
   await client.query('ROLLBACK');
   console.error(JSON.stringify({ service: 'migration', event: 'failed', code: error.code || 'unknown' }));

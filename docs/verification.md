@@ -1,6 +1,8 @@
 # Verification and evidence plan — all planned
 
 ## Monitoring and incident drill
+
+Phase 3 implementation update: the descriptions below were design proposals, not claims of current behavior. The actual probe uses one non-overlapping browser journey, a separate freshly created fictional account per run, a real completion and settlement check, and deferred scoped cleanup; it does not use the proposed shared funded account. Actual thresholds and holds are in `infra/prometheus/alerts.yml`, and observed drill timing and limitations are recorded in `checkpoint.md` and `docs/evidence/g3/`. The local receiver does not deliver to an external paging system. Image vulnerability findings currently block the release gate.
 Emit JSON request/job IDs and service/event/status; redact passwords, session tokens, cookies, secrets and full prompts. Metrics avoid user/job IDs as labels: request rate, errors and latency histogram, queue depth and oldest age, worker heartbeat, job attempts/failures, and active/aged reservations. Prometheus scrapes private endpoints; Grafana and alert routing are private and provisioned from version control. Target scrape/evaluation every 15 seconds; provisional holds below require measurement in the actual system.
 
 | Alert | Proposed condition / hold | Severity, owner and action |

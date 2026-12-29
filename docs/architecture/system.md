@@ -1,6 +1,6 @@
-# Proposed system architecture
+# Local system architecture
 
-This is the target architecture. The frontend static-file server and API share one container; the local loopback edge, worker, PostgreSQL and Redis run separately. The WAF and CI configuration have local test evidence; dashboard, synthetic probe and alerts remain proposed. Consult the checkpoint for tested scope and the separate-approval boundary.
+The frontend static-file server and API share one container; the local loopback edge, worker, PostgreSQL and Redis run separately. The monitoring overlay adds a browser probe, Prometheus, Grafana and local alert routing. Consult the checkpoint for tested scope, outstanding image findings and the separate-approval boundary.
 
 ```mermaid
 flowchart LR
@@ -13,14 +13,15 @@ flowchart LR
   Q --> W[Separate worker: 30–90s simulation]
   W --> P
   B[Browser synthetic] --> E
-  A --> M[Prometheus]
-  W --> M
-  B --> M
-  M --> G[Grafana dashboard]
+  B -->|restricted probe role| P
+  M[Prometheus] -->|scrape| A
+  M -->|scrape| W
+  M -->|scrape| B
+  G[Loopback Grafana dashboard] -->|query| M
   M --> L[Alert routing / operator]
   CI[CI: tests and security scans] -. build and verify .-> F
   CI -. build and verify .-> A
   CI -. build and verify .-> W
 ```
 
-Result payloads are small private PostgreSQL records, avoiding filesystem/DB atomicity issues. The edge is the sole published application port. Operator-only Grafana and alerting are planned; metrics and backend services remain private.
+Result payloads are small private PostgreSQL records. The edge and authenticated Grafana bind to loopback; Prometheus, Alertmanager, the local receiver and backend metrics have no published host ports. The browser probe also has a restricted database credential for fictional account setup and cleanup.
