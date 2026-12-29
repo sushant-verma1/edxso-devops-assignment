@@ -1,6 +1,6 @@
 # Proposed system architecture
 
-This is the target architecture. Phase 1 combines the frontend static-file server and API in one container, publishes it on localhost and has a separate worker, PostgreSQL and Redis. The edge WAF, dashboard, alerts and CI are proposed future components; consult the checkpoint for actual test results.
+This is the target architecture. The frontend static-file server and API share one container; the local loopback edge, worker, PostgreSQL and Redis run separately. The WAF and CI configuration have local test evidence; dashboard, synthetic probe and alerts remain proposed. Consult the checkpoint for tested scope and the separate-approval boundary.
 
 ```mermaid
 flowchart LR
@@ -23,4 +23,4 @@ flowchart LR
   CI -. build and verify .-> W
 ```
 
-Result payloads are proposed as small private PostgreSQL records, avoiding filesystem/DB atomicity issues. Edge is the sole published application port; operator-only Grafana is bound to localhost/private network. Metrics and backend services remain private.
+Result payloads are small private PostgreSQL records, avoiding filesystem/DB atomicity issues. The edge is the sole published application port. Operator-only Grafana and alerting are planned; metrics and backend services remain private.

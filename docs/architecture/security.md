@@ -1,6 +1,6 @@
 # Proposed trust boundaries
 
-This is the target trust-boundary architecture. Phase 1 implements and tests parts of the API, worker and database boundaries locally; edge WAF, challenge, CI and full monitoring remain proposed. Consult the checkpoint for tested scope and limitations.
+This is the target trust-boundary architecture. API, worker, database, local edge and challenge controls have local tests; the CI workflow has not been observed on GitHub and full monitoring remains proposed. Consult the checkpoint for tested scope and limitations.
 
 ```mermaid
 flowchart LR

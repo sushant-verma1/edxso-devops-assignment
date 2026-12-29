@@ -1,0 +1,290 @@
+ Image edxso-test-ci-local-migrate Building 
+ Image edxso-test-ci-local-api Building 
+ Image edxso-test-ci-local-worker Building 
+ Image edxso-test-ci-local-db Building 
+ Image edxso-test-ci-local-redis Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.41kB done
+#1 DONE 0.0s
+
+#2 [redis internal] load build definition from Dockerfile
+#2 transferring dockerfile: 229B done
+#2 DONE 0.0s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.07kB done
+#3 DONE 0.0s
+
+#4 [db internal] load build definition from Dockerfile
+#4 transferring dockerfile: 539B done
+#4 DONE 0.0s
+
+#5 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#5 DONE 0.1s
+
+#6 [redis internal] load .dockerignore
+#6 DONE 0.0s
+
+#7 [migrate internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#7 DONE 0.1s
+
+#8 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#8 DONE 0.1s
+
+#6 [api internal] load .dockerignore
+#6 transferring context: 180B done
+#6 DONE 0.0s
+
+#9 [migrate internal] load build context
+#9 DONE 0.0s
+
+#10 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#10 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.1s done
+#10 DONE 0.1s
+
+#11 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#11 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#11 DONE 0.1s
+
+#12 [worker build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#12 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+#12 DONE 0.1s
+
+#13 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#13 CACHED
+
+#14 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#14 CACHED
+
+#9 [api internal] load build context
+#9 transferring context: 906B done
+#9 DONE 0.0s
+
+#15 [worker build 5/8] COPY apps ./apps
+#15 CACHED
+
+#16 [worker build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#16 CACHED
+
+#17 [worker build 7/8] RUN npm run build
+#17 CACHED
+
+#18 [worker build 2/8] WORKDIR /srv/app
+#18 CACHED
+
+#19 [worker build 3/8] COPY package*.json ./
+#19 CACHED
+
+#20 [worker build 6/8] COPY packages/db ./packages/db
+#20 CACHED
+
+#21 [worker build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#21 CACHED
+
+#22 [worker stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#22 CACHED
+
+#23 [worker stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#23 CACHED
+
+#24 [worker stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#24 CACHED
+
+#25 [worker stage-1 3/9] WORKDIR /srv/app
+#25 CACHED
+
+#26 [worker stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#26 CACHED
+
+#27 [worker stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#27 CACHED
+
+#28 [worker stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#28 CACHED
+
+#29 [migrate stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#29 CACHED
+
+#30 [worker] exporting to image
+#30 exporting layers
+#30 exporting layers 0.0s done
+#30 exporting manifest sha256:f503812442c2782b75614c591dfcd7bf155ec79fb1e21b106d4fda861153aebe 0.0s done
+#30 exporting config sha256:6030a9074533f688bd7919e483b2d600a63acb08b4fbd25de932569d195d2754 0.0s done
+#30 ...
+
+#31 [redis] exporting to image
+#31 exporting layers 0.0s done
+#31 exporting manifest sha256:1d5e0382441fc7b945d9a44f4f8fe3bd7de5dbe13f0619ccf61fa2e6ce56a976 0.0s done
+#31 exporting config sha256:2f7237c754df2d1a8605ea74e81d808f4e8d62499ebf749f1ed22daf14f14277 0.0s done
+#31 exporting attestation manifest sha256:77a79bcc8b8ede2070b7c59b135ff1dd4ca6075e349f0328dbbc4744586da1c7 0.1s done
+#31 exporting manifest list sha256:160e851df6da3e6d794f986c9d83d47570b1500285e3f257bc0f028a30a18bfe 0.0s done
+#31 naming to docker.io/library/edxso-test-ci-local-redis:latest 0.0s done
+#31 unpacking to docker.io/library/edxso-test-ci-local-redis:latest 0.0s done
+#31 DONE 0.3s
+
+#30 [worker] exporting to image
+#30 exporting attestation manifest sha256:a9c2a2600f5ab32492c4486afde3e68a062d74e2f7732d96d3c8f9a98d041886 0.0s done
+#30 exporting manifest list sha256:b414d503503db1c2ef4e8000410e3cb73a2d329a62ac35d80952d5df238adb1b 0.0s done
+#30 naming to docker.io/library/edxso-test-ci-local-worker:latest
+#30 naming to docker.io/library/edxso-test-ci-local-worker:latest 0.0s done
+#30 unpacking to docker.io/library/edxso-test-ci-local-worker:latest 0.0s done
+#30 DONE 0.4s
+
+#32 [db] exporting to image
+#32 exporting layers 0.0s done
+#32 exporting manifest sha256:38544da5aecf620cd962f1306dfec31202ca5a90e40592543c8e56507586d9c6 0.0s done
+#32 exporting config sha256:d44ded2c806d962ce73a64af61e5e46c1345e9f73ddcdeb0a149f11396d1f064 0.0s done
+#32 exporting attestation manifest sha256:44c4404f206c10bf260449d7cff96acc82e88f748e667c3bf4a745690aa7b784 0.1s done
+#32 exporting manifest list sha256:7d61fc9bb5c348c818554d2a14fb56d30c430308a3d763fcf55f65c445dd80df 0.0s done
+#32 naming to docker.io/library/edxso-test-ci-local-db:latest 0.0s done
+#32 unpacking to docker.io/library/edxso-test-ci-local-db:latest 0.0s done
+#32 DONE 0.3s
+
+#33 [api] exporting to image
+#33 exporting layers 0.0s done
+#33 exporting manifest sha256:044e07c10b453d3e36caa7deaa2a89064986cc98b925adad55d0e439dd6a21a9 0.0s done
+#33 exporting config sha256:a46f1736411ba136169aef572251afe3a02b2fb8a2a8bcf1d790c15454bcb94a 0.0s done
+#33 exporting attestation manifest sha256:d27a8bd43beb8bef2bc672cba4ecda49f222d8f2192347ed7b18ce8959167a80 0.0s done
+#33 exporting manifest list sha256:05ea8b7032e68463f8a287f4aa9559731bb969873b40e934b34db09d48e472c3 0.0s done
+#33 naming to docker.io/library/edxso-test-ci-local-api:latest 0.0s done
+#33 unpacking to docker.io/library/edxso-test-ci-local-api:latest 0.0s done
+#33 DONE 0.4s
+
+#34 [migrate] exporting to image
+#34 exporting layers 0.0s done
+#34 exporting manifest sha256:2751a14d35a12e09c518e5f785d5c8e32a92d7dc25ec52ef7f85b007563e22e4 0.0s done
+#34 exporting config sha256:88b65f2884e01f147d80c8e312f2411ae317c22803eb9fb4933ecb2b7ecd0b0f 0.0s done
+#34 exporting attestation manifest sha256:c454cfc15ac59cb29b1fcce9153594eb85bf3f91088a058f489fe04b17f8e9d8 0.0s done
+#34 exporting manifest list sha256:dffa05ca1966b77d5281d3a9a7ed15b1e833c5aa1391fbb4517b02bb9c63944f 0.0s done
+#34 naming to docker.io/library/edxso-test-ci-local-migrate:latest 0.0s done
+#34 unpacking to docker.io/library/edxso-test-ci-local-migrate:latest 0.0s done
+#34 DONE 0.4s
+
+#35 [redis] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [db] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [api] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#39 [worker] resolving provenance for metadata file
+#39 DONE 0.0s
+ Image edxso-test-ci-local-migrate Built 
+ Image edxso-test-ci-local-worker Built 
+ Image edxso-test-ci-local-api Built 
+ Image edxso-test-ci-local-redis Built 
+ Image edxso-test-ci-local-db Built 
+ Volume edxso-test-ci-local_redis_data Creating 
+ Network edxso-test-ci-local_origin Creating 
+ Volume edxso-test-ci-local_redis_data Creating 
+ Network edxso-test-ci-local_private Creating 
+ Volume edxso-test-ci-local_pg_data Creating 
+ Network edxso-test-ci-local_origin Creating 
+ Network edxso-test-ci-local_private Creating 
+ Network edxso-test-ci-local_frontend Creating 
+ Volume edxso-test-ci-local_pg_data Creating 
+ Network edxso-test-ci-local_frontend Creating 
+ Volume edxso-test-ci-local_pg_data Created 
+ Volume edxso-test-ci-local_pg_data Created 
+ Volume edxso-test-ci-local_redis_data Created 
+ Volume edxso-test-ci-local_redis_data Created 
+ Network edxso-test-ci-local_origin Created 
+ Network edxso-test-ci-local_origin Created 
+ Network edxso-test-ci-local_private Created 
+ Network edxso-test-ci-local_private Created 
+ Container edxso-test-ci-local-db-1 Creating 
+ Container edxso-test-ci-local-redis-1 Creating 
+ Network edxso-test-ci-local_frontend Created 
+ Network edxso-test-ci-local_frontend Created 
+ Container edxso-test-ci-local-redis-1 Created 
+ Container edxso-test-ci-local-db-1 Created 
+ Container edxso-test-ci-local-migrate-1 Creating 
+ Container edxso-test-ci-local-migrate-1 Created 
+ Container edxso-test-ci-local-worker-1 Creating 
+ Container edxso-test-ci-local-api-1 Creating 
+ Container edxso-test-ci-local-api-1 Created 
+ Container edxso-test-ci-local-edge-1 Creating 
+ Container edxso-test-ci-local-worker-1 Created 
+ Container edxso-test-ci-local-edge-1 Created 
+ Container edxso-test-ci-local-redis-1 Starting 
+ Container edxso-test-ci-local-db-1 Starting 
+ Container edxso-test-ci-local-redis-1 Started 
+ Container edxso-test-ci-local-db-1 Started 
+ Container edxso-test-ci-local-db-1 Waiting 
+ Container edxso-test-ci-local-db-1 Healthy 
+ Container edxso-test-ci-local-migrate-1 Starting 
+ Container edxso-test-ci-local-migrate-1 Started 
+ Container edxso-test-ci-local-migrate-1 Waiting 
+ Container edxso-test-ci-local-migrate-1 Waiting 
+ Container edxso-test-ci-local-migrate-1 Exited 
+ Container edxso-test-ci-local-worker-1 Starting 
+ Container edxso-test-ci-local-migrate-1 Exited 
+ Container edxso-test-ci-local-api-1 Starting 
+ Container edxso-test-ci-local-worker-1 Started 
+ Container edxso-test-ci-local-api-1 Started 
+ Container edxso-test-ci-local-api-1 Waiting 
+ Container edxso-test-ci-local-api-1 Healthy 
+ Container edxso-test-ci-local-edge-1 Starting 
+ Container edxso-test-ci-local-edge-1 Started 
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 23ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+{"scenario":"csrf_restricted_roles_rls_pool_reset","result":"PASS"}
+{"scenario":"server_verified_admin_role","result":"PASS"}
+{"scenario":"session_rotation_revokes_previous_session","result":"PASS"}
+{"scenario":"authenticated_csrf_token_refresh","result":"PASS"}
+{"scenario":"logout_and_expired_session","result":"PASS"}
+{"scenario":"unprotected_fictional_fixture_scraping_baseline","requests":30,"items":90,"elapsed_ms":79,"result":"PASS"}
+{"scenario":"challenge_required_invalid_rejected_valid_work_accepted","result":"PASS","work_attempts":96716}
+{"scenario":"controlled_fictional_catalog_scraping","requests":30,"items":12,"elapsed_ms":38,"statuses":{"200":4,"429":26},"result":"PASS"}
+{"scenario":"local_origin_general_rate_retest","requests":60,"statuses":{"200":41,"429":19},"result":"PASS"}
+{"scenario":"spoofed_forwarded_addresses_do_not_bypass_rate_limit","result":"PASS"}
+{"scenario":"owasp_crs_sql_injection_probe_blocked","status":403,"result":"PASS"}
+{"scenario":"body_limit_private_metrics_and_no_published_origin","result":"PASS"}
+CI real-service integration PASS
+ Container edxso-test-ci-local-redis-1 Stopping 
+ Container edxso-test-ci-local-edge-1 Stopping 
+ Container edxso-test-ci-local-worker-1 Stopping 
+ Container edxso-test-ci-local-worker-1 Stopped 
+ Container edxso-test-ci-local-worker-1 Removing 
+ Container edxso-test-ci-local-worker-1 Removed 
+ Container edxso-test-ci-local-redis-1 Stopped 
+ Container edxso-test-ci-local-redis-1 Removing 
+ Container edxso-test-ci-local-redis-1 Removed 
+ Container edxso-test-ci-local-edge-1 Stopped 
+ Container edxso-test-ci-local-edge-1 Removing 
+ Container edxso-test-ci-local-edge-1 Removed 
+ Container edxso-test-ci-local-api-1 Stopping 
+ Container edxso-test-ci-local-api-1 Stopped 
+ Container edxso-test-ci-local-api-1 Removing 
+ Container edxso-test-ci-local-api-1 Removed 
+ Container edxso-test-ci-local-migrate-1 Stopping 
+ Container edxso-test-ci-local-migrate-1 Stopped 
+ Container edxso-test-ci-local-migrate-1 Removing 
+ Container edxso-test-ci-local-migrate-1 Removed 
+ Container edxso-test-ci-local-db-1 Stopping 
+ Container edxso-test-ci-local-db-1 Stopped 
+ Container edxso-test-ci-local-db-1 Removing 
+ Container edxso-test-ci-local-db-1 Removed 
+ Volume edxso-test-ci-local_redis_data Removing 
+ Volume edxso-test-ci-local_pg_data Removing 
+ Network edxso-test-ci-local_frontend Removing 
+ Network edxso-test-ci-local_origin Removing 
+ Network edxso-test-ci-local_private Removing 
+ Volume edxso-test-ci-local_pg_data Removed 
+ Volume edxso-test-ci-local_redis_data Removed 
+ Network edxso-test-ci-local_frontend Removed 
+ Network edxso-test-ci-local_private Removed 
+ Network edxso-test-ci-local_origin Removed 

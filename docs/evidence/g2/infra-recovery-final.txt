@@ -1,0 +1,338 @@
+TIMESTAMP: 2026-12-29T17:09:20.3316174+05:30
+PROJECT: edxso-test-recovery-9ce443455e; ORIGIN: http://localhost:18435; GROUP: recovery; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=2
+COMMAND: git rev-parse HEAD
+9f2e4f9e613ffcca4547644c6f62e1c28b668fc9
+COMMAND: git status --short
+ M docs/architecture/security.md
+ M docs/architecture/system.md
+ M docs/security/findings.md
+?? docs/evidence/g2/infra-core-final.txt
+?? docs/evidence/g2/infra-recovery-final.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-recovery-9ce443455e up -d --build
+ Image edxso-test-recovery-9ce443455e-api Building 
+ Image edxso-test-recovery-9ce443455e-worker Building 
+ Image edxso-test-recovery-9ce443455e-db Building 
+ Image edxso-test-recovery-9ce443455e-redis Building 
+ Image edxso-test-recovery-9ce443455e-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.52kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 DONE 0.0s
+
+#3 [redis internal] load build definition from Dockerfile
+#3 transferring dockerfile: 229B done
+#3 DONE 0.0s
+
+#4 [db internal] load build definition from Dockerfile
+#4 transferring dockerfile: 539B done
+#4 DONE 0.1s
+
+#5 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#5 DONE 0.1s
+
+#6 [api internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 DONE 0.1s
+
+#7 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#7 DONE 0.1s
+
+#8 [db internal] load .dockerignore
+#8 transferring context: 180B done
+#8 DONE 0.0s
+
+#9 [worker internal] load build context
+#9 DONE 0.0s
+
+#10 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#10 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#10 DONE 0.0s
+
+#11 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#11 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#11 DONE 0.0s
+
+#12 [api build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#12 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#12 DONE 0.0s
+
+#13 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#13 CACHED
+
+#14 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#14 CACHED
+
+#9 [api internal] load build context
+#9 transferring context: 906B done
+#9 DONE 0.0s
+
+#15 [db] exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:26cf7e3b7b63627250739be27373af99ccd086b61d57d62804e44719dff6edda 0.0s done
+#15 exporting config sha256:e7e11b282db74d6979a4a64220edcd40148ec29a878efd71bcc40490834d320b 0.0s done
+#15 exporting attestation manifest sha256:30e45aa6213fa05dcaa51aa0d67afc0a017371f07f9aa28df6b23c9b6564ac40
+#15 exporting attestation manifest sha256:30e45aa6213fa05dcaa51aa0d67afc0a017371f07f9aa28df6b23c9b6564ac40 0.0s done
+#15 exporting manifest list sha256:c8ba9ad8a89ca08ffc30761b54020bf0dc87c4a6d83a9920e83d4c185524fc5c 0.1s done
+#15 naming to docker.io/library/edxso-test-recovery-9ce443455e-db:latest done
+#15 unpacking to docker.io/library/edxso-test-recovery-9ce443455e-db:latest 0.0s done
+#15 DONE 0.3s
+
+#16 [redis] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:04ce755737ec5831c229c549e16aee90c5dee4c6007b88eab318eea8d1045183 0.0s done
+#16 exporting config sha256:31f5dc6a445a8020a0aeebbf99f09cd4610b2446b07c4c96fea16f4539152375 0.0s done
+#16 exporting attestation manifest sha256:0f75419bee3a453209c63677141a8e9b4127202268143c9d95e29240d33d73e9 0.0s done
+#16 exporting manifest list sha256:2239cc69d41ac8fddd3e04e1b1cd12e673708720552f69f06425b61d464e261d 0.0s done
+#16 naming to docker.io/library/edxso-test-recovery-9ce443455e-redis:latest 0.0s done
+#16 unpacking to docker.io/library/edxso-test-recovery-9ce443455e-redis:latest 0.1s done
+#16 DONE 0.2s
+
+#17 [api build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#17 CACHED
+
+#18 [api build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#18 CACHED
+
+#19 [api stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#19 CACHED
+
+#20 [api stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#20 CACHED
+
+#21 [api stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#21 CACHED
+
+#22 [api stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#22 CACHED
+
+#23 [api stage-1 3/9] WORKDIR /srv/app
+#23 CACHED
+
+#24 [api build 3/8] COPY package*.json ./
+#24 CACHED
+
+#25 [api build 6/8] COPY packages/db ./packages/db
+#25 CACHED
+
+#26 [api stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#26 CACHED
+
+#27 [api build 7/8] RUN npm run build
+#27 CACHED
+
+#28 [api stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#28 CACHED
+
+#29 [api build 2/8] WORKDIR /srv/app
+#29 CACHED
+
+#30 [api build 5/8] COPY apps ./apps
+#30 CACHED
+
+#31 [api stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#31 CACHED
+
+#18 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#18 CACHED
+
+#26 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#26 CACHED
+
+#29 [migrate build 2/8] WORKDIR /srv/app
+#29 CACHED
+
+#22 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#22 CACHED
+
+#27 [migrate build 7/8] RUN npm run build
+#27 CACHED
+
+#24 [migrate build 3/8] COPY package*.json ./
+#24 CACHED
+
+#23 [migrate stage-1 3/9] WORKDIR /srv/app
+#23 CACHED
+
+#21 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#21 CACHED
+
+#17 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#17 CACHED
+
+#19 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#19 CACHED
+
+#20 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#20 CACHED
+
+#30 [migrate build 5/8] COPY apps ./apps
+#30 CACHED
+
+#28 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#28 CACHED
+
+#25 [migrate build 6/8] COPY packages/db ./packages/db
+#25 CACHED
+
+#32 [api] exporting to image
+#32 exporting layers 0.0s done
+#32 exporting manifest sha256:a48db930eb02d102323a27ce35510c1d19d1993c06eabc42649f30acff1f8072 0.1s done
+#32 exporting config sha256:c44a338689ab3233f54bb74b5c08f218713b89120df642fdcf359cd263ddc507
+#32 exporting config sha256:c44a338689ab3233f54bb74b5c08f218713b89120df642fdcf359cd263ddc507 0.1s done
+#32 exporting attestation manifest sha256:691c3b209f5b4060aaf7a2e68ae66c2edb5e8c12dfef5fc35753d7f0dd0e191f
+#32 exporting attestation manifest sha256:691c3b209f5b4060aaf7a2e68ae66c2edb5e8c12dfef5fc35753d7f0dd0e191f 0.1s done
+#32 exporting manifest list sha256:6af0705a07cafc421d495aa11e54c184c7834e12bf9cfebdc0204f091c1592d9
+#32 exporting manifest list sha256:6af0705a07cafc421d495aa11e54c184c7834e12bf9cfebdc0204f091c1592d9 0.1s done
+#32 naming to docker.io/library/edxso-test-recovery-9ce443455e-api:latest 0.0s done
+#32 unpacking to docker.io/library/edxso-test-recovery-9ce443455e-api:latest 0.0s done
+#32 DONE 0.4s
+
+#33 [worker] exporting to image
+#33 exporting layers 0.0s done
+#33 exporting manifest sha256:1429e77b34b73324261c954d27c389498f7fd051dfdadbbf5eea23793c3ded8a 0.1s done
+#33 exporting config sha256:1cf7479aa3660a37f6c39b35a35e8c87b90f287285c7f56120c9f32f61c03868 0.1s done
+#33 exporting attestation manifest sha256:1d46e4002df23429f75da8031d319eaa783619695561ccc8ea9ef7fa277c6483 0.1s done
+#33 exporting manifest list sha256:3147f66a589ec822b93075b15bf01d8d10b1d10c60088df2337eb27795f6c48e 0.1s done
+#33 naming to docker.io/library/edxso-test-recovery-9ce443455e-worker:latest 0.0s done
+#33 unpacking to docker.io/library/edxso-test-recovery-9ce443455e-worker:latest 0.0s done
+#33 DONE 0.4s
+
+#34 [redis] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [migrate] exporting to image
+#35 exporting layers 0.0s done
+#35 exporting manifest sha256:4cc8eacf95dea5e67313210c963014ef89129fa99573c381332b1edc25f092a2 0.0s done
+#35 exporting config sha256:f5004726556d3ef8ae3396590e73c9925b9df0f6d7fe86edc8440b30f5e54315 0.1s done
+#35 exporting attestation manifest sha256:019ff59ca3692866795002fe0c4ae5869081a08b22bd275396d11e6e14c9edc0 0.1s done
+#35 exporting manifest list sha256:12cd001cd27e8a5554872dddb8033912cfdff33295187d86086de6ef9cc3ced2 0.1s done
+#35 naming to docker.io/library/edxso-test-recovery-9ce443455e-migrate:latest 0.0s done
+#35 unpacking to docker.io/library/edxso-test-recovery-9ce443455e-migrate:latest 0.0s done
+#35 DONE 0.4s
+
+#36 [db] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [worker] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.1s
+
+#39 [api] resolving provenance for metadata file
+#39 DONE 0.0s
+ Image edxso-test-recovery-9ce443455e-db Built 
+ Image edxso-test-recovery-9ce443455e-migrate Built 
+ Image edxso-test-recovery-9ce443455e-api Built 
+ Image edxso-test-recovery-9ce443455e-redis Built 
+ Image edxso-test-recovery-9ce443455e-worker Built 
+ Volume edxso-test-recovery-9ce443455e_pg_data Creating 
+ Volume edxso-test-recovery-9ce443455e_redis_data Creating 
+ Volume edxso-test-recovery-9ce443455e_pg_data Creating 
+ Network edxso-test-recovery-9ce443455e_origin Creating 
+ Volume edxso-test-recovery-9ce443455e_redis_data Creating 
+ Network edxso-test-recovery-9ce443455e_frontend Creating 
+ Network edxso-test-recovery-9ce443455e_origin Creating 
+ Network edxso-test-recovery-9ce443455e_private Creating 
+ Network edxso-test-recovery-9ce443455e_private Creating 
+ Network edxso-test-recovery-9ce443455e_frontend Creating 
+ Volume edxso-test-recovery-9ce443455e_pg_data Created 
+ Volume edxso-test-recovery-9ce443455e_pg_data Created 
+ Volume edxso-test-recovery-9ce443455e_redis_data Created 
+ Volume edxso-test-recovery-9ce443455e_redis_data Created 
+ Network edxso-test-recovery-9ce443455e_origin Created 
+ Network edxso-test-recovery-9ce443455e_origin Created 
+ Network edxso-test-recovery-9ce443455e_private Created 
+ Network edxso-test-recovery-9ce443455e_private Created 
+ Container edxso-test-recovery-9ce443455e-db-1 Creating 
+ Container edxso-test-recovery-9ce443455e-redis-1 Creating 
+ Network edxso-test-recovery-9ce443455e_frontend Created 
+ Network edxso-test-recovery-9ce443455e_frontend Created 
+ Container edxso-test-recovery-9ce443455e-redis-1 Created 
+ Container edxso-test-recovery-9ce443455e-db-1 Created 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Creating 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Created 
+ Container edxso-test-recovery-9ce443455e-worker-1 Creating 
+ Container edxso-test-recovery-9ce443455e-api-1 Creating 
+ Container edxso-test-recovery-9ce443455e-api-1 Created 
+ Container edxso-test-recovery-9ce443455e-worker-1 Created 
+ Container edxso-test-recovery-9ce443455e-edge-1 Creating 
+ Container edxso-test-recovery-9ce443455e-edge-1 Created 
+ Container edxso-test-recovery-9ce443455e-db-1 Starting 
+ Container edxso-test-recovery-9ce443455e-redis-1 Starting 
+ Container edxso-test-recovery-9ce443455e-db-1 Started 
+ Container edxso-test-recovery-9ce443455e-db-1 Waiting 
+ Container edxso-test-recovery-9ce443455e-redis-1 Started 
+ Container edxso-test-recovery-9ce443455e-db-1 Healthy 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Starting 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Started 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Waiting 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Waiting 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Exited 
+ Container edxso-test-recovery-9ce443455e-worker-1 Starting 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Exited 
+ Container edxso-test-recovery-9ce443455e-api-1 Starting 
+ Container edxso-test-recovery-9ce443455e-worker-1 Started 
+ Container edxso-test-recovery-9ce443455e-api-1 Started 
+ Container edxso-test-recovery-9ce443455e-api-1 Waiting 
+ Container edxso-test-recovery-9ce443455e-api-1 Healthy 
+ Container edxso-test-recovery-9ce443455e-edge-1 Starting 
+ Container edxso-test-recovery-9ce443455e-edge-1 Started 
+COMMAND: node tests/integration/review-regressions.mjs
+{"scenario":"worker_cold_start_without_redis_releases_aged_job","result":"PASS"}
+{"scenario":"automatic_release_during_uninterrupted_redis_outage","result":"PASS"}
+{"scenario":"null_fencing_arguments_rejected","result":"PASS"}
+{"scenario":"null_fence_cannot_complete_running_job","result":"PASS"}
+{"scenario":"database_restart_during_work_recovers_once","result":"PASS"}
+{"scenario":"lease_checked_after_delayed_account_lock","result":"PASS"}
+{"scenario":"heartbeat_and_completion_recheck_after_job_and_reservation_locks","result":"PASS"}
+COMMAND: node tests/integration/exhaustion.mjs
+{"scenario":"three_real_worker_crashes_exhaust_retries_and_release_once","result":"PASS"}
+GROUP recovery PASS
+COMMAND: docker compose -p edxso-test-recovery-9ce443455e down --volumes (only resources created by this run)
+ Container edxso-test-recovery-9ce443455e-redis-1 Stopping 
+ Container edxso-test-recovery-9ce443455e-worker-1 Stopping 
+ Container edxso-test-recovery-9ce443455e-edge-1 Stopping 
+ Container edxso-test-recovery-9ce443455e-redis-1 Stopped 
+ Container edxso-test-recovery-9ce443455e-redis-1 Removing 
+ Container edxso-test-recovery-9ce443455e-redis-1 Removed 
+ Container edxso-test-recovery-9ce443455e-edge-1 Stopped 
+ Container edxso-test-recovery-9ce443455e-edge-1 Removing 
+ Container edxso-test-recovery-9ce443455e-edge-1 Removed 
+ Container edxso-test-recovery-9ce443455e-api-1 Stopping 
+ Container edxso-test-recovery-9ce443455e-worker-1 Stopped 
+ Container edxso-test-recovery-9ce443455e-worker-1 Removing 
+ Container edxso-test-recovery-9ce443455e-worker-1 Removed 
+ Container edxso-test-recovery-9ce443455e-api-1 Stopped 
+ Container edxso-test-recovery-9ce443455e-api-1 Removing 
+ Container edxso-test-recovery-9ce443455e-api-1 Removed 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Stopping 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Stopped 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Removing 
+ Container edxso-test-recovery-9ce443455e-migrate-1 Removed 
+ Container edxso-test-recovery-9ce443455e-db-1 Stopping 
+ Container edxso-test-recovery-9ce443455e-db-1 Stopped 
+ Container edxso-test-recovery-9ce443455e-db-1 Removing 
+ Container edxso-test-recovery-9ce443455e-db-1 Removed 
+ Network edxso-test-recovery-9ce443455e_private Removing 
+ Volume edxso-test-recovery-9ce443455e_redis_data Removing 
+ Network edxso-test-recovery-9ce443455e_frontend Removing 
+ Network edxso-test-recovery-9ce443455e_origin Removing 
+ Volume edxso-test-recovery-9ce443455e_pg_data Removing 
+ Volume edxso-test-recovery-9ce443455e_redis_data Removed 
+ Volume edxso-test-recovery-9ce443455e_pg_data Removed 
+ Network edxso-test-recovery-9ce443455e_private Removed 
+ Network edxso-test-recovery-9ce443455e_frontend Removed 
+ Network edxso-test-recovery-9ce443455e_origin Removed 
+ENVIRONMENT_RESTORED PASS
