@@ -1,0 +1,24 @@
+TIMESTAMP: 2026-12-29T12:22:27Z
+COMMAND: git rev-parse HEAD
+52e0eb7f33dc8e5527c9047f618d2cf57f913662
+COMMAND: git status --short
+ M .github/workflows/security.yml
+ M checkpoint.md
+ M compose.yaml
+ M docs/ai-disclosure.md
+?? .gitattributes
+?? docs/evidence/g2/review2-gates-attempt-1.txt
+?? scripts/security/check-edge-health.ps1
+?? scripts/security/run-ci-local.ps1
+?? scripts/security/test-release-gates.sh
+COMMAND: node --version
+v22.14.0
+COMMAND: git --version
+git version 2.49.0.windows.1
+COMMAND: bash scripts/security/test-release-gates.sh
+synthetic_broken_syntax_rejected_and_source_checked PASS
+warning: in the working copy of 'good.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bad.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'later.txt', LF will be replaced by CRLF the next time Git touches it
+empty_tree_detects_bad_earlier_commit PASS
+release_verdict_rejects_failure_cancelled_skipped PASS

@@ -26,13 +26,11 @@ jobs:
           if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && ! "$BASE_SHA" =~ ^0+$ ]] && git cat-file -e "$BASE_SHA^{commit}"; then
             git diff --check "$BASE_SHA" HEAD -- . ':(exclude)docs/evidence/**'
           else
-            git diff-tree --check --root -r HEAD -- . ':(exclude)docs/evidence/**'
+            empty_tree=$(git hash-object -t tree /dev/null)
+            git diff --check "$empty_tree" HEAD -- . ':(exclude)docs/evidence/**'
           fi
           bash scripts/security/check-syntax.sh
-          fixture=$(mktemp -d)
-          trap 'rm -rf "$fixture"' EXIT
-          printf 'function (\n' > "$fixture/broken.mjs"
-          if bash scripts/security/check-syntax.sh "$fixture" >/dev/null 2>&1; then echo 'Syntax gate failed to reject fixture'; exit 1; fi
+          bash scripts/security/test-release-gates.sh
           npm run build
       - name: Dependency vulnerability gate
         run: npm audit --audit-level=high

@@ -76,6 +76,12 @@ services:
       api: {condition: service_healthy}
     networks: [origin, frontend]
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "--max-time", "3", "http://127.0.0.1:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
   worker:
     build: .
     command: ["apps/worker/worker.mjs"]
