@@ -6,7 +6,7 @@
 **Submission deadline (IST):** 2027-01-01 02:00 (2026-12-31 20:30 UTC), based on the stated receipt and local-time assumption  
 **Current phase:** Phase 5 — provisionally authorized and IN PROGRESS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Rescan the release HEAD and rerun both Prometheus UI audits when GitHub is reachable. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and obtain fresh GPT-6.3 Astra High G3 review; reassess dependent formal gates. Fresh independent review of the CI image-identity changes and candidate verification remain pending. Hosted CI, branch protection, publication and submission approvals remain pending.
+**Next action:** Track open items in docs/findings-register.md. Wait for actual G3 eligibility and the scheduled follow-up; retry the blocked UI audits when connectivity is confirmed. Obtain targeted GPT-6.3 Astra High review only after relevant changes or new evidence, then one comprehensive review after actionable blockers are addressed. Candidate verification and approval, hosted CI and publication/submission remain pending; rescan the release HEAD.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -16,11 +16,11 @@
 - **BLOCKED** — cannot proceed due to missing access/resource/decision; specify dependency and fallback.
 - **PARTIAL** — some criteria met; cannot be called PASS.
 
-## Mandatory independent review at every phase gate
+## Independent review and findings register
 
-Before any G0–G5 gate is passed, and whenever an architectural review, security review, implementation verification or checkpoint approval is needed, the primary agent must check model and effort availability and spawn a dedicated **GPT-6.3 Astra with High reasoning effort** assessment reviewer, explicitly setting both. The reviewer acts as a strict EDXSO evaluator, independently reads the assignment and applicable repository, implementation, test results and evidence, challenges assumptions and unsupported claims, assesses the official weighted criteria, ranks findings Critical/High/Medium/Low, and issues PASS/PARTIAL/FAIL/BLOCKED with reasons and actionable remediation. The reviewer does not modify implementation files.
+Maintain the persistent [findings register](docs/findings-register.md). Record stable IDs, severity, category, status, remediation, evidence and review state. Separate demonstrated vulnerabilities or weaknesses from unverified checks, connectivity failures, time-dependent blockers and limitations.
 
-Record reviewer model and reasoning effort, scope, verdict, findings, remediation and supporting evidence in each gate report. The primary agent resolves findings and requests a fresh independent review before passing the gate. If GPT-6.3 Astra or High effort is unavailable, inform the candidate and mark the review and gate BLOCKED; do not silently substitute either. Unresolved findings or unmet criteria prevent a gate PASS. Candidate approval of major architecture, external deployment and final submission remains separate, as does independent candidate verification.
+Before a required gate is passed, obtain the applicable independent assessment from **GPT-6.3 Astra with High reasoning effort**; no model or effort substitution. After a finding is materially remediated or new verification evidence exists, request a fresh **targeted** review of the relevant IDs and evidence. Do not repeat reviews or impossible actions under unchanged conditions, and do not turn optional hardening into an assignment requirement. Once remaining actionable blockers and targeted reviews are complete, request one final comprehensive assessment against the weighted criteria. Candidate approval and independent verification remain separate and pending until personally completed.
 
 ### G0 independent review register
 - Reviewer: GPT-6.3 Astra, dedicated assessment reviewer; spawned for G0.
