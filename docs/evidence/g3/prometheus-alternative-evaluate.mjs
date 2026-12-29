@@ -1,0 +1,10 @@
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url); const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const queries=[['request rate','sum by (status_class) (rate(api_http_requests_total[1m]))'],['5xx error rate','sum(rate(api_http_requests_total{status_class="5xx"}[1m]))'],['p95 latency','histogram_quantile(0.95, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))'],['queue length','queue_jobs'],['job failure rate','rate(worker_deliveries_failed_total[2m])'],['worker health','time() - worker_heartbeat_timestamp_seconds']];
+const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXE});
+try { const page=await browser.newPage({viewport:{width:1500,height:2200}}); await page.goto('http://localhost:18448/graph',{waitUntil:'domcontentloaded'}); await page.getByRole('textbox').first().waitFor({timeout:30000});
+for(let i=0;i<queries.length;i++){if(i)await page.getByRole('button',{name:'Add query'}).click();const [name,expr]=queries[i];await page.getByRole('textbox').nth(i).fill(expr);const response=page.waitForResponse(r=>r.url().includes('/api/v1/query?')&&r.request().method()==='GET');await page.getByRole('button',{name:'Execute',exact:true}).nth(i).click();const data=await (await response).json();assert.equal(data.status,'success');console.log(JSON.stringify({name,expr,result:data.data.result}));}
+const savedUrl=page.url(); await page.reload({waitUntil:'domcontentloaded'}); await page.getByRole('textbox').nth(5).waitFor({timeout:30000}); for(let i=0;i<queries.length;i++) assert.equal(await page.getByRole('textbox').nth(i).innerText(),queries[i][1]); await page.waitForTimeout(2000); await page.screenshot({path:'docs/evidence/g3/prometheus-alternative-dashboard-reload.png',fullPage:true}); console.log(JSON.stringify({scenario:'saved_view_reload',queries:queries.length,url:savedUrl,result:'PASS'}));console.log(JSON.stringify({timestamp:new Date().toISOString(),url:page.url(),queries:queries.length,result:'PASS'}));
+} finally {await browser.close()}
+

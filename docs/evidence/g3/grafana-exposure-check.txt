@@ -1,0 +1,12 @@
+UTC: 2026-12-29T15:08:20.9027811+00:00
+GRAFANA_CONFIGURED_PROXY_ENV_COUNT=0
+CONFIGURED_DATASOURCE:
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false

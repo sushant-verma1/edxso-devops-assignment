@@ -23,16 +23,17 @@ async function journey(){
  try{
   await pool.query('SELECT app.probe_gc()');const createdResult=await pool.query('SELECT app.probe_create($1,$2) AS email',[id,hash]);created=true;
   browser=await chromium.launch({headless:true,args:['--no-sandbox']});const page=await browser.newPage();page.setDefaultTimeout(12000);
+  page.on('requestfailed',req=>{try{const target=new URL(req.url());if(req.method()==='POST' && target.pathname.endsWith('/api/generate'))log('journey_request_failed',{journeyId:id,step:'generate',destination:target.origin===publicUrl.origin?'expected_origin':'other_origin',failure:'network_error'});}catch{/* Do not log an unparseable URL. */}});
   step='frontend';await page.goto(publicUrl.origin,{waitUntil:'domcontentloaded',timeout:15000});
   step='login';await page.getByLabel('Email').fill(createdResult.rows[0].email);await page.getByLabel('Password (12+ characters)').fill(password);await page.getByRole('button',{name:'Sign in'}).click();await page.getByRole('heading',{name:'Generate'}).waitFor();
   step='generate';await page.getByLabel('Prompt').fill('Fictional synthetic monitoring probe');const responsePromise=page.waitForResponse(r=>r.url().endsWith('/api/generate')&&r.request().method()==='POST',{timeout:12000});await page.getByRole('button',{name:'Generate (10 credits)'}).click();const response=await responsePromise;if(response.status()!==202)throw new Error('unexpected_status');requestId=response.headers()['x-request-id'];jobId=(await response.json()).id;if(!/^[0-9a-f-]{36}$/i.test(jobId))throw new Error('invalid_job');
   step='result';const item=page.locator('li').filter({hasText:jobId});await item.getByRole('button',{name:'View result'}).waitFor({timeout:120000});await item.getByRole('button',{name:'View result'}).click();await page.getByRole('status').getByText(/fictional-simulated-result/).waitFor();await page.getByText(/Balance: 90 credits.*Reserved: 0/).waitFor({timeout:15000});
   step='logout';await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Sign in or register'}).waitFor();
-  state.lastRunSuccess=1;state.lastSuccess=Date.now()/1000;log('journey_succeeded',{jobId,requestId});
- }catch{state.lastRunSuccess=0;state.failures++;log('journey_failed',{step,...(jobId?{jobId}:{}),...(requestId?{requestId}:{})});}
+  state.lastRunSuccess=1;state.lastSuccess=Date.now()/1000;log('journey_succeeded',{journeyId:id,jobId,requestId});
+ }catch{state.lastRunSuccess=0;state.failures++;log('journey_failed',{journeyId:id,step,...(jobId?{jobId}:{}),...(requestId?{requestId}:{})});}
  finally{
   if(browser)await browser.close().catch(()=>{});
-  if(created){try{const r=await pool.query('SELECT app.probe_cleanup($1) AS removed',[id]);if(!r.rows[0].removed){state.cleanupDeferred++;log('cleanup_deferred');}}catch{state.cleanupDeferred++;log('cleanup_unavailable');}}
+  if(created){try{const r=await pool.query('SELECT app.probe_cleanup($1) AS removed',[id]);if(!r.rows[0].removed){state.cleanupDeferred++;log('cleanup_deferred',{journeyId:id});}}catch{state.cleanupDeferred++;log('cleanup_unavailable',{journeyId:id});}}
   state.runs++;state.running=0;state.lastCompleted=Date.now()/1000;state.duration=(Date.now()-start)/1000;
  }
 }

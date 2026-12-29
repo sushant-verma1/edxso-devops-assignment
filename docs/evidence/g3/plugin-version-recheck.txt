@@ -1,0 +1,16 @@
+UTC: 2026-12-29T14:58:41.0573348+00:00
+URL: https://grafana.com/api/plugins/prometheus/versions
+
+version   : 13.3.2
+createdAt : 12/2/2026 8:49:59 PM
+status    : active
+
+version   : 13.3.1
+createdAt : 12/2/2026 10:14:45 AM
+status    : active
+
+version   : 13.3.0
+createdAt : 11/24/2026 2:16:02 PM
+status    : active
+
+

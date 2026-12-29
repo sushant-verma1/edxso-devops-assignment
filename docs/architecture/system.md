@@ -25,3 +25,5 @@ flowchart LR
 ```
 
 Result payloads are small private PostgreSQL records. The edge and authenticated Grafana bind to loopback; Prometheus, Alertmanager, the local receiver and backend metrics have no published host ports. The browser probe also has a restricted database credential for fictional account setup and cleanup.
+
+The current Grafana dashboard has an unresolved HIGH/CRITICAL image-scan gate. A possible Prometheus UI replacement and its unimplemented authenticated access path are documented separately in [the monitoring decision](../evidence/g3/monitoring-decision.md); the current diagram above remains the deployed design until candidate approval.

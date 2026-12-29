@@ -1,0 +1,19 @@
+{"name":"request rate","expr":"sum by (status_class) (rate(api_http_requests_total[1m]))","result":[{"metric":{"status_class":"1xx"},"value":[1798556802.931,"0"]},{"metric":{"status_class":"2xx"},"value":[1798556802.931,"0.6865094603784152"]},{"metric":{"status_class":"3xx"},"value":[1798556802.931,"0"]},{"metric":{"status_class":"4xx"},"value":[1798556802.931,"0.01860674426977079"]},{"metric":{"status_class":"5xx"},"value":[1798556802.931,"0"]}]}
+{"name":"5xx error rate","expr":"sum(rate(api_http_requests_total{status_class=\"5xx\"}[1m]))","result":[{"metric":{},"value":[1798556803.086,"0"]}]}
+{"name":"p95 latency","expr":"histogram_quantile(0.95, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))","result":[{"metric":{},"value":[1798556803.227,"0.052500000000000074"]}]}
+{"name":"queue length","expr":"queue_jobs","result":[{"metric":{"__name__":"queue_jobs","instance":"worker:9092","job":"worker"},"value":[1798556803.377,"0"]}]}
+{"name":"job failure rate","expr":"rate(worker_deliveries_failed_total[2m])","result":[{"metric":{"instance":"worker:9092","job":"worker"},"value":[1798556803.529,"0"]}]}
+{"name":"worker health","expr":"time() - worker_heartbeat_timestamp_seconds","result":[{"metric":{"instance":"worker:9092","job":"worker"},"value":[1798556803.676,"4.644000053405762"]}]}
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.inputValue: Error: Node is not an <input>, <textarea> or <select> element
+Call log:
+  - waiting for getByRole('textbox').first()
+
+    at C:\Users\user\Downloads\assesment\docs\evidence\g3\prometheus-alternative-evaluate.mjs:8:230 {
+  log: [ "  - waiting for getByRole('textbox').first()" ]
+}
+
+Node.js v22.14.0

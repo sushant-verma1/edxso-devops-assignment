@@ -42,3 +42,5 @@ flowchart LR
 ```
 
 No client is trusted to supply identity, balance, job status or role. RLS is defense in depth against application query mistakes, not protection from a compromised API credential that can set arbitrary identity. The DB, queue, worker, result records and metrics have no public route. CI receives only scoped ephemeral credentials where required; external publishing is separately approved.
+
+Grafana is currently authenticated and loopback-bound but its image scan remains failing. The proposed alternative in `docs/evidence/g3/monitoring-decision.md` would need a tested authenticated operations boundary before adoption; no alternative access path is currently deployed.

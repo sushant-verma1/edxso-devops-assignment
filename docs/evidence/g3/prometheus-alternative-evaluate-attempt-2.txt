@@ -1,0 +1,16 @@
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:18448/graph
+Call log:
+  - navigating to "http://localhost:18448/graph", waiting until "domcontentloaded"
+
+    at C:\Users\user\Downloads\assesment\docs\evidence\g3\prometheus-alternative-evaluate.mjs:6:89 {
+  log: [
+    '  - navigating to "http://localhost:18448/graph", waiting until "domcontentloaded"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.14.0
