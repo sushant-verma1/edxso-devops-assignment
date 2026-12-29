@@ -1,0 +1,1 @@
+{"findings": 150, "classification": {"trivy_sha1_digest_fields": 116, "public_commit_urls": 34}, "scanner_result": "failed; no rule or threshold changed"}

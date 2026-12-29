@@ -14,7 +14,7 @@ for line in src.splitlines():
  if line.startswith('## '):story.append(Paragraph(escape(line[3:]),styles['SmallHead']));continue
  if line.startswith('|'):
   cells=[escape(x.strip()) for x in line.strip('|').split('|')];story.append(Paragraph(' • '.join(cells),styles['BodySmall']));continue
- line=line.replace('**','').replace('`','');story.append(Paragraph(escape(line),styles['BodySmall']))
+ line=line.replace('**','').replace('`','');story.append(KeepTogether(Paragraph(escape(line),styles['BodySmall'])))
 def footer(c,d):c.setFont('Helvetica',8);c.drawString(45,30,'EDXSO fictional scenario • candidate review pending');c.drawRightString(550,30,str(d.page))
 p=Path('docs/reports/incident-postmortem.pdf');SimpleDocTemplate(str(p),pagesize=(595,842),leftMargin=48,rightMargin=48,topMargin=42,bottomMargin=45).build(story,onFirstPage=footer,onLaterPages=footer)
 r=PdfReader(str(p));print('PAGES=',len(r.pages));assert 2<=len(r.pages)<=4

@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 4 — local technical assessment PASS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
+**Current phase:** Phase 5 — provisionally authorized and IN PROGRESS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** At or after 2026-12-30T18:29:25.212Z run the actual uncached package-age check and obtain a fresh GPT-6.3 Astra High G3 review. Then reassess the G4 dependency before formal approval. Local G4 measurements/regressions and independent technical review are complete. Candidate verification, hosted CI and branch protection remain pending; Phase 5 requires candidate approval.
+**Next action:** Resolve the failed full-history secret gate and rerun the final Prometheus UI audit when GitHub is reachable. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and obtain fresh GPT-6.3 Astra High G3 review; reassess dependent formal gates. Complete independent whole-project review and candidate verification. Hosted CI, branch protection, publication and submission approvals remain pending.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -44,7 +44,7 @@ Never check off a gate because files merely exist, static code appears plausible
 | G2 | 24–38h | PASS (technical) | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Independent GPT-6.3 Astra High PASS on `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb`; human verification pending |
 | G3 | 38–48h | BLOCKED (local technical review PASS) | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | GPT-6.3 Astra High local technical PASS on `222418a` plus `d2e7c12`; the reviewer identified an actual post-expiry dependency-policy check still required. Fresh review after that finding remains pending. |
 | G4 | 48–64h | BLOCKED (local technical review PASS) | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | GPT-6.3 Astra High local technical PASS on999317f; formal approval blocked until G3 resolves. |
-| G5 | 64–72h | NOT STARTED | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
+| G5 | 64–72h | IN PROGRESS (provisional) | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
 
 ## Verification checklist
 
@@ -366,3 +366,7 @@ The candidate accepted G4 local technical review and authorized provisional Phas
 - At source `72d3591a6072e51fcab157b9005d0c94c985b4eb`, a fresh local clone installed locked npm dependencies, built successfully and passed real-service core/security/browser tests. First startup failed due to Docker subnet exhaustion; after stopping the regular stack without deleting volumes, the retry passed and the regular stack was restored. This is a targeted clean-clone rehearsal, not a complete backup/restore rehearsal.
 - Final npm root, probe and Alertmanager UI audits reported zero vulnerabilities; the application/DB/Redis/WAF and probe/Prometheus/dashboard/Alertmanager image scans reported zero HIGH/CRITICAL. Two attempts at the final Prometheus UI audit failed to connect to GitHub, so the final audit remains unverified; prior passing audits remain historical. The required real post-expiry package-age check remains future and has not been bypassed.
 - The unmodified full-history Gitleaks scan failed with 150 `sourcegraph-access-token` findings across two committed Grafana Trivy reports. Inspection without displaying values established 116 reported historical lines are SHA-1 `Digest` fields; 34 did not match that exact line-level classifier and need independent investigation. Trivy package metadata is public, but no blanket false-positive conclusion, allowlist, history rewrite or passing history-gate claim is made. Publishing is blocked until resolved and separately approved.
+
+- An initial GPT-6.3 Astra High whole-project review identified postmortem fidelity and reconciliation gaps and stale handoff wording. The source was corrected to include Friday morning, WhatsApp, unconfirmed detection/recovery timing and unmatched debits; traceability/index/findings records were synchronized. PDF rerender and fresh review remain required.
+
+- An initial independent GPT-6.3 Astra High reviewer and the primary agent separately checked the exact historical lines without printing matched values: all150 history-scan findings classify as116 SHA-1 Digest fields and34 public commit URLs in Trivy reports (`docs/evidence/g5/history-classification-complete.txt`). The unchanged full-history scanner still returns failure. No exclusions or history rewrite were applied; release/publication remains blocked until the gate outcome is resolved.

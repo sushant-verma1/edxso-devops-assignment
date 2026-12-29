@@ -1,6 +1,6 @@
 # Findings register
 
-The independent G1 assessments identified the following real design/implementation findings. These entries are not a completed Task 6 security assessment; the candidate must decide which supported remediations satisfy its before/after evidence requirement.
+The independent G1 assessments identified the following real design/implementation findings. G2 local security assessment and two genuine before/after remediations were independently reviewed; final candidate verification and submission readiness remain pending.
 
 | ID / severity | Asset and impact | Before evidence | Remediation / owner | Retest and status |
 |---|---|---|---|---|
