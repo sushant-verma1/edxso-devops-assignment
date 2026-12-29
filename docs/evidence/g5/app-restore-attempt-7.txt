@@ -1,0 +1,60 @@
+Committed caller and comparison scripts at the source revision below recorded these actual hashes. The source and restored application role and table names were checked against expected sets. The same-cluster RLS value 54 counts output lines, not policies. Ownership/grants, role passwords and application startup on the independent cluster remain untested.
+UTC=2026-12-29T19:01:54.4239527+00:00 PROJECT=edxso-test-restore-1b4d74ab29
+608a95ae3bf258c88cc18656061669d05ca59482
+CALLER_SHA256=8150F6C54CE6FE7E4C8AD83C72310564A7F817D763EF9384800AF7EA0FD8E5DF
+COMPARISON_SHA256=64AA7DAABD1695896B4CEBDE0A88169179EBA55163E5981FA0331C943DFFBE60
+CALLER_NORMALIZED_GIT_BLOB_SHA256=F33D357E7EEF2228BE9CCB2262711BE020B62220490660111F9A77D963921E6A
+CALLER_WORKTREE_LINE_ENDINGS=31_CRLF_5_LF; LF-normalized content matches source Git blob
+COMPARISON_WORKTREE_EQUALS_SOURCE_GIT_BLOB=YES
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 26ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+DATABASE_AGGREGATES_MATCH=10,22,100,0
+INDEPENDENT_SCHEMA_DEFINITIONS_MATCH=PASS (ownership and grants excluded)
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_api
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_auth_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_credit_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_function_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_probe
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_probe_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_schema_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_worker
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=edxso_worker_owner
+INDEPENDENT_ROLE_ATTRIBUTES_MATCH=migration_owner
+INDEPENDENT_POLICY_DEFINITIONS_MATCH=36
+INDEPENDENT_ROW_CONTENT_MATCH=credit_accounts count=2
+INDEPENDENT_ROW_CONTENT_MATCH=jobs count=10
+INDEPENDENT_ROW_CONTENT_MATCH=ledger count=22
+INDEPENDENT_ROW_CONTENT_MATCH=outbox count=10
+INDEPENDENT_ROW_CONTENT_MATCH=probe_registry count=0
+INDEPENDENT_ROW_CONTENT_MATCH=reservations count=10
+INDEPENDENT_ROW_CONTENT_MATCH=results count=10
+INDEPENDENT_ROW_CONTENT_MATCH=sessions count=2
+INDEPENDENT_ROW_CONTENT_MATCH=users count=2
+INDEPENDENT_CLUSTER_ROLES_RLS_DATA_MATCH=PASS; role passwords intentionally omitted and must be reprovisioned
+ROW_CONTENT_MATCH=jobs
+ROW_CONTENT_MATCH=ledger
+ROW_CONTENT_MATCH=credit_accounts
+ROW_CONTENT_MATCH=reservations
+RLS_POLICY_DEFINITIONS_MATCH=54
+ROLES_SCOPE=existing_cluster_roles_not_independently_restored
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 21ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 34s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED
+DISPOSABLE_FIXTURE_CLEANUP_COMPLETE
+PRESERVED_LEGACY_VOLUME=edxso-local_pg_data

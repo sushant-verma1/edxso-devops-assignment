@@ -2,8 +2,8 @@
 
 **Project:** Simulated AI video generation / DevSecOps demo  
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
-**Receipt timestamp (IST):** TBD by candidate  
-**Submission deadline (IST):** Receipt + 72h, TBD  
+**Receipt timestamp (IST):** 2026-12-29 02:00, provided by candidate; year and IST inferred from current system context  
+**Submission deadline (IST):** 2027-01-01 02:00 (2026-12-31 20:30 UTC), based on the stated receipt and local-time assumption  
 **Current phase:** Phase 5 — provisionally authorized and IN PROGRESS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
 **Next action:** Rescan the release HEAD and rerun both Prometheus UI audits when GitHub is reachable. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and obtain fresh GPT-6.3 Astra High G3 review; reassess dependent formal gates. Fresh independent review of the CI image-identity changes and candidate verification remain pending. Hosted CI, branch protection, publication and submission approvals remain pending.
@@ -428,3 +428,7 @@ The candidate accepted G4 local technical review and authorized provisional Phas
 - Fresh GPT-6.3 Astra High review of 1c89225 plus the caller hash clarification estimated 90/100, local PARTIAL and G5/submission BLOCKED (docs/evidence/g5/independent-assessment-11.md). It confirmed the corrected restore, injected failure rejection, 305 narrow scanner exceptions and the tested-image scan. The caller raw hash and its LF-normalized committed-blob hash are recorded in attempt 6. Prometheus audit connectivity, future G3 verification, broader recovery scope, hosted checks and candidate verification remain pending; fresh review and release HEAD rescan are required after subsequent documentation changes.
 
 - GPT-6.3 Astra High review at 90b18a2 estimated 90/100, local PARTIAL and G5/submission BLOCKED (docs/evidence/g5/independent-assessment-12.md). It confirmed 305 scoped exceptions, restore and scan evidence; requested native teardown status checking and explicit restored object enumeration. The scripts were updated and require a fresh disposable run and independent review. Receipt time has been requested to assess the 72-hour deadline; candidate verification remains pending.
+
+The candidate supplied the receipt as December 29 at 02:00. The year 2026 and timezone IST (UTC+05:30) are inferred from the system context. On that assumption the 72-hour deadline is January 1, 2027 at 02:00 IST, and the G3 eligibility time is December 30 at 23:59:25 IST, approximately 26 hours before the deadline. The schedule does not guarantee the checks or submission will finish in time.
+
+- Restore attempt 7 passed at committed source 608a95a, including exact expected source and restored role/table sets, 36 policy definitions, application data, post-restore job settlement and checked fixture teardown. The retained output records source revision, raw script hashes and line-ending-normalized Git blob hashes (docs/evidence/g5/app-restore-attempt-7.txt). Regular services were restored and the legacy volume remains present. New-cluster service startup, ownership/grants and migration-crossing rollback remain unverified. Fresh GPT-6.3 Astra High review is required.
