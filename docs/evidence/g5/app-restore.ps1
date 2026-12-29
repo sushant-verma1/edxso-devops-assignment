@@ -18,7 +18,7 @@ try{
   $b=docker compose -p $project exec -T db psql -X -A -t -v ON_ERROR_STOP=1 -U migration_owner -d edxso_restored -c $fingerprint
   if($LASTEXITCODE -ne 0 -or $a -cne $b){throw "Data mismatch: $table"}; "ROW_CONTENT_MATCH=$table"
  }
- $policy="SELECT schemaname,tablename,policyname,permissive,roles,cmd,qual,with_check FROM pg_policies WHERE schemaname='app' ORDER BY 1,2,3"
+ $policy="SELECT row_to_json(p)::text FROM (SELECT schemaname,tablename,policyname,permissive,roles,cmd,qual,with_check FROM pg_policies WHERE schemaname='app' ORDER BY 1,2,3) p"
  $a=docker compose -p $project exec -T db psql -X -A -t -v ON_ERROR_STOP=1 -U migration_owner -d edxso -c $policy
  $b=docker compose -p $project exec -T db psql -X -A -t -v ON_ERROR_STOP=1 -U migration_owner -d edxso_restored -c $policy
  if($LASTEXITCODE -ne 0 -or (Compare-Object $a $b)){throw 'RLS policy mismatch'}; "RLS_POLICY_DEFINITIONS_MATCH=$($a.Count)"
@@ -30,4 +30,5 @@ try{
  node tests/integration/g1.mjs;if($LASTEXITCODE -ne 0){throw 'post-restore app fixture failed'}
  'RESTORE_SAME_REVISION_APP_PASS; earlier_image_migration_compatibility=NOT_TESTED'
 }finally{if($created){docker compose -p $project down --volumes};'DISPOSABLE_FIXTURE_CLEANUP_COMPLETE'}
+
 

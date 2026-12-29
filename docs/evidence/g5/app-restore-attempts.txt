@@ -2,3 +2,4 @@ Attempt 1: restore aggregates matched and RLS checks passed, but post-restore se
 Attempt 2: pre-backup job remained QUEUED; test configuration used concurrency 12, above worker maximum 10; worker rejected configuration.
 Attempt 3: at supported concurrency 10, full same-cluster backup and restore passed; see app-restore-attempt-3.txt.
 Independent cluster roles and data restore passed separately; see independent-cluster-restore-attempt-1.txt. Role passwords intentionally omitted and must be reprovisioned.
+Clarification: attempt 3 printed RLS_POLICY_DEFINITIONS_MATCH=54, counting output lines because some policy expressions span lines; it did not count 54 distinct policies. The independent cluster count is 36 policies. The saved script now emits one JSON row per policy for future comparisons; that revised output format has not been rerun.

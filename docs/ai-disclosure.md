@@ -85,3 +85,5 @@ All implementation claims and future results require actual evidence. Candidate 
 | 2026-12-29 UTC | OpenAI Codex, GPT-6.1 Terra | Investigated 151 new Gitleaks matches introduced by the committed exception register. | Each is a verified Git commit reference and has an exact fingerprint exception and a line-level audit mapping; release scan required again. | PENDING |
 
 | 2026-12-29 UTC | OpenAI Codex, GPT-6.1 Terra | Re-ran full-history secret scanning after individual exact exceptions and executed earlier-image local rollback and independent-cluster restore rehearsals. | Scan passed at a28ee49; earlier-image app/migration sources were unchanged, schema-crossing rollback untested. G3 and candidate verification remain pending. | PENDING |
+
+| 2026-12-29 UTC | GPT-6.3 Astra, High reasoning, fresh independent G5 reviewer | Independently identified CI whitespace, restore evidence labeling and stale index findings. | Corrections applied; full review and fresh recheck remain pending. | PENDING |
