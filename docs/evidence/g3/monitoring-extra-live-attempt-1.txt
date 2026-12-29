@@ -1,0 +1,4 @@
+UTC=2026-12-29T16:04:00.4605148+00:00
+{"scenario":"live_prometheus_metric","name":"response_latency_p50","expr":"histogram_quantile(0.50, sum by (le) (rate(api_http_request_duration_seconds_bucket[2m])))","results":[{"labels":{},"value":[1798560240.975,"0.012837837837837839"]}],"result":"PASS"}
+{"scenario":"live_prometheus_metric","name":"worker_retry_attempts_total","expr":"worker_retry_attempts_total","results":[{"labels":{"__name__":"worker_retry_attempts_total","instance":"worker:9092","job":"worker"},"value":[1798560240.994,"0"]}],"result":"PASS"}
+{"scenario":"live_prometheus_metric","name":"worker_attempts_total","expr":"worker_attempts_total","results":[{"labels":{"__name__":"worker_attempts_total","instance":"worker:9092","job":"worker"},"value":[1798560240.998,"25"]}],"result":"PASS"}
