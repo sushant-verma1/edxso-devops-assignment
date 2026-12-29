@@ -1,0 +1,202 @@
+TIMESTAMP: 2026-12-29T16:27:03.4724205+05:30
+PROJECT: edxso-test-core-feb4b5cf0c; ORIGIN: http://localhost:18434; GROUP: core; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+4f9ec50d1b708b24e8fc103016db867369deb521
+COMMAND: git status --short
+?? docs/evidence/g1/round4-core-final.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-core-feb4b5cf0c up -d --build
+ Image edxso-test-core-feb4b5cf0c-api Building 
+ Image edxso-test-core-feb4b5cf0c-worker Building 
+ Image edxso-test-core-feb4b5cf0c-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.51kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 180B done
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [api 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#5 DONE 0.0s
+
+#6 [migrate internal] load build context
+#6 transferring context: 906B done
+#6 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 DONE 0.0s
+
+#7 [api 3/7] COPY package*.json ./
+#7 CACHED
+
+#8 [api 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#8 CACHED
+
+#9 [api 5/7] COPY apps ./apps
+#9 CACHED
+
+#10 [api 2/7] WORKDIR /srv/app
+#10 CACHED
+
+#11 [api 6/7] COPY packages/db ./packages/db
+#11 CACHED
+
+#12 [api 7/7] RUN npm run build
+#12 CACHED
+
+#13 [api] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:2ec056ec7fa7fceb7c602e50776b201e8cf934942f71048e4413d1f2ee4ddce2 0.1s done
+#13 exporting config sha256:e9f361c90a19eb0d04345a2ea85db891704218ec14b9afdd6f967fd94caddb8f
+#13 exporting config sha256:e9f361c90a19eb0d04345a2ea85db891704218ec14b9afdd6f967fd94caddb8f 0.1s done
+#13 exporting attestation manifest sha256:499e4a0b26971ce07612d46b67908ba52b2cf1def032c20f864e663fd0543801
+#13 exporting attestation manifest sha256:499e4a0b26971ce07612d46b67908ba52b2cf1def032c20f864e663fd0543801 0.1s done
+#13 exporting manifest list sha256:bbcbbae0075a70c4d74260cb3e0c7f7eca651566c82786312adc3e275e955ffb
+#13 exporting manifest list sha256:bbcbbae0075a70c4d74260cb3e0c7f7eca651566c82786312adc3e275e955ffb 0.1s done
+#13 naming to docker.io/library/edxso-test-core-feb4b5cf0c-api:latest 0.0s done
+#13 unpacking to docker.io/library/edxso-test-core-feb4b5cf0c-api:latest
+#13 unpacking to docker.io/library/edxso-test-core-feb4b5cf0c-api:latest 0.0s done
+#13 DONE 0.6s
+
+#14 [migrate] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:05d305c204410b61429c747d096a0ad2531c6704fab1ef52c68e3bbb3026a233 0.1s done
+#14 exporting config sha256:113a79a227b27a2b3a651b0a52ef4367903033611f2ab22fddf3f5e2a931c951 0.1s done
+#14 exporting attestation manifest sha256:c1169e3310311ed64bbbed06a0659b567b1362ef31bd5e8b84161c7f287284e9 0.1s done
+#14 exporting manifest list sha256:50bc491c368434561a912bb0f71dd98dc2713eab974c21de7a28c458693520c6 0.1s done
+#14 naming to docker.io/library/edxso-test-core-feb4b5cf0c-migrate:latest 0.0s done
+#14 unpacking to docker.io/library/edxso-test-core-feb4b5cf0c-migrate:latest 0.0s done
+#14 DONE 0.6s
+
+#15 [worker] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:4ee1623ad71b9d832e1cdb0a2e0c20d277ab1150ffcf1d9b49ba48a76e7eb022 0.1s done
+#15 exporting config sha256:26bbefb824e08e07665179334ee9530f257cac866b86e1265961a88258d1ac14 0.1s done
+#15 exporting attestation manifest sha256:662074f8bf44d4a1afe0d76456a7c2230420fc0fcc8fc004b1c37ab10ecb030d 0.1s done
+#15 exporting manifest list sha256:d89bdc2f45e2cf30e6ce918735dd7979de331674ac305bf9d68bf9dd0aab0637 0.1s done
+#15 naming to docker.io/library/edxso-test-core-feb4b5cf0c-worker:latest 0.0s done
+#15 unpacking to docker.io/library/edxso-test-core-feb4b5cf0c-worker:latest 0.0s done
+#15 DONE 0.6s
+
+#16 [migrate] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [api] resolving provenance for metadata file
+#17 DONE 0.1s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image edxso-test-core-feb4b5cf0c-migrate Built 
+ Image edxso-test-core-feb4b5cf0c-worker Built 
+ Image edxso-test-core-feb4b5cf0c-api Built 
+ Volume edxso-test-core-feb4b5cf0c_redis_data Creating 
+ Volume edxso-test-core-feb4b5cf0c_redis_data Creating 
+ Network edxso-test-core-feb4b5cf0c_frontend Creating 
+ Network edxso-test-core-feb4b5cf0c_frontend Creating 
+ Network edxso-test-core-feb4b5cf0c_private Creating 
+ Volume edxso-test-core-feb4b5cf0c_pg_data Creating 
+ Volume edxso-test-core-feb4b5cf0c_pg_data Creating 
+ Network edxso-test-core-feb4b5cf0c_private Creating 
+ Volume edxso-test-core-feb4b5cf0c_redis_data Created 
+ Volume edxso-test-core-feb4b5cf0c_redis_data Created 
+ Volume edxso-test-core-feb4b5cf0c_pg_data Created 
+ Volume edxso-test-core-feb4b5cf0c_pg_data Created 
+ Network edxso-test-core-feb4b5cf0c_frontend Created 
+ Network edxso-test-core-feb4b5cf0c_frontend Created 
+ Network edxso-test-core-feb4b5cf0c_private Created 
+ Network edxso-test-core-feb4b5cf0c_private Created 
+ Container edxso-test-core-feb4b5cf0c-db-1 Creating 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Creating 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Created 
+ Container edxso-test-core-feb4b5cf0c-db-1 Created 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Creating 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Created 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Creating 
+ Container edxso-test-core-feb4b5cf0c-api-1 Creating 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Created 
+ Container edxso-test-core-feb4b5cf0c-api-1 Created 
+ Container edxso-test-core-feb4b5cf0c-db-1 Starting 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Starting 
+ Container edxso-test-core-feb4b5cf0c-db-1 Started 
+ Container edxso-test-core-feb4b5cf0c-db-1 Waiting 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Started 
+ Container edxso-test-core-feb4b5cf0c-db-1 Healthy 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Starting 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Started 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Waiting 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Waiting 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Exited 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Starting 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Exited 
+ Container edxso-test-core-feb4b5cf0c-api-1 Starting 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Started 
+ Container edxso-test-core-feb4b5cf0c-api-1 Started 
+COMMAND: node tests/integration/g1.mjs
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 13ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+COMMAND: node tests/integration/security.mjs
+{"scenario":"csrf_restricted_roles_rls_pool_reset","result":"PASS"}
+{"scenario":"server_verified_admin_role","result":"PASS"}
+{"scenario":"session_rotation_revokes_previous_session","result":"PASS"}
+{"scenario":"authenticated_csrf_token_refresh","result":"PASS"}
+{"scenario":"logout_and_expired_session","result":"PASS"}
+COMMAND: node tests/integration/browser-review.mjs
+{"scenario":"delayed_logout_blocks_polling_auth_and_stale_result","result":"PASS"}
+{"scenario":"cross_tab_account_switch_clears_prior_private_state","result":"PASS"}
+{"scenario":"unconfirmed_logout_blocks_until_retry","result":"PASS"}
+{"scenario":"interleaved_retry_A_B_A_reuses_key_and_creates_one_child","result":"PASS"}
+{"scenario":"interleaved_generation_A_B_A_reuses_key_and_creates_one_job","result":"PASS"}
+GROUP core PASS
+COMMAND: docker compose -p edxso-test-core-feb4b5cf0c down --volumes (only resources created by this run)
+ Container edxso-test-core-feb4b5cf0c-api-1 Stopping 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Stopping 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Stopping 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Stopped 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Removing 
+ Container edxso-test-core-feb4b5cf0c-redis-1 Removed 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Stopped 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Removing 
+ Container edxso-test-core-feb4b5cf0c-worker-1 Removed 
+ Container edxso-test-core-feb4b5cf0c-api-1 Stopped 
+ Container edxso-test-core-feb4b5cf0c-api-1 Removing 
+ Container edxso-test-core-feb4b5cf0c-api-1 Removed 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Stopping 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Stopped 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Removing 
+ Container edxso-test-core-feb4b5cf0c-migrate-1 Removed 
+ Container edxso-test-core-feb4b5cf0c-db-1 Stopping 
+ Container edxso-test-core-feb4b5cf0c-db-1 Stopped 
+ Container edxso-test-core-feb4b5cf0c-db-1 Removing 
+ Container edxso-test-core-feb4b5cf0c-db-1 Removed 
+ Network edxso-test-core-feb4b5cf0c_private Removing 
+ Network edxso-test-core-feb4b5cf0c_frontend Removing 
+ Volume edxso-test-core-feb4b5cf0c_pg_data Removing 
+ Volume edxso-test-core-feb4b5cf0c_pg_data Removed 
+ Volume edxso-test-core-feb4b5cf0c_redis_data Removing 
+ Volume edxso-test-core-feb4b5cf0c_redis_data Removed 
+ Network edxso-test-core-feb4b5cf0c_frontend Removed 
+ Network edxso-test-core-feb4b5cf0c_private Removed 
+ENVIRONMENT_RESTORED PASS

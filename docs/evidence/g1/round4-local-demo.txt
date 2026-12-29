@@ -1,0 +1,128 @@
+ Image edxso-local-api Building 
+ Image edxso-local-worker Building 
+ Image edxso-local-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.42kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 343B 0.0s done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#3 DONE 0.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 180B 0.0s done
+#4 DONE 0.0s
+
+#5 [api 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#5 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 transferring context: 906B done
+#6 DONE 0.0s
+
+#7 [api 5/7] COPY apps ./apps
+#7 CACHED
+
+#8 [api 2/7] WORKDIR /srv/app
+#8 CACHED
+
+#9 [api 6/7] COPY packages/db ./packages/db
+#9 CACHED
+
+#10 [api 3/7] COPY package*.json ./
+#10 CACHED
+
+#11 [api 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#11 CACHED
+
+#12 [api 7/7] RUN npm run build
+#12 CACHED
+
+#9 [worker 6/7] COPY packages/db ./packages/db
+#9 CACHED
+
+#10 [worker 3/7] COPY package*.json ./
+#10 CACHED
+
+#11 [worker 4/7] RUN npm ci --ignore-scripts --no-audit --no-fund
+#11 CACHED
+
+#8 [worker 2/7] WORKDIR /srv/app
+#8 CACHED
+
+#7 [worker 5/7] COPY apps ./apps
+#7 CACHED
+
+#13 [api] exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:a1134353dd4435e4f293388fef7c2a5f95e303c01425dfabbd4826673a36c8be 0.0s done
+#13 exporting config sha256:0174c14fb77b44905faf5de02b1a56fd772b493dfaf70b67f56d421621382e7a 0.1s done
+#13 exporting attestation manifest sha256:26c1beef30ef745aeb425cf3c67b99f7bd7a995bab2837d3685dbae3888028dd 0.1s done
+#13 exporting manifest list sha256:32b9bfec14b8c5f7cdb269aae16d641687b85797a047cbe620266096dbcb2e82
+#13 exporting manifest list sha256:32b9bfec14b8c5f7cdb269aae16d641687b85797a047cbe620266096dbcb2e82 0.1s done
+#13 naming to docker.io/library/edxso-local-api:latest
+#13 ...
+
+#14 [worker] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:0c3b435d9d2051f59f756ba6567a53ce4cb371207369fddd70ea57357340f02a 0.0s done
+#14 exporting config sha256:c09b6921ca3e72a953317f3846bbd1d3834a5358c1e0a7b1bc9f2cd7437776a2 0.1s done
+#14 exporting attestation manifest sha256:4aac9aeb95b7e6f6303cc1f557d0f8e067a980751c16e0626790c78a2848d0a2 0.1s done
+#14 exporting manifest list sha256:5d967d703237bc5f5d7226c7fc0687425b579824a421025836428aeb771399d2 0.1s done
+#14 naming to docker.io/library/edxso-local-worker:latest 0.0s done
+#14 unpacking to docker.io/library/edxso-local-worker:latest 0.0s done
+#14 DONE 0.5s
+
+#13 [api] exporting to image
+#13 naming to docker.io/library/edxso-local-api:latest 0.0s done
+#13 unpacking to docker.io/library/edxso-local-api:latest 0.0s done
+#13 DONE 0.5s
+
+#15 [migrate] exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:28380404f1db10e62998ba6d6de1e0db2414b0e5b38c4e4eb62f0b5de27286f2 0.1s done
+#15 exporting config sha256:5a77c189e4149de4644040e39fe7f30e5dc274598ccdb3612a7ed77873ab18ba 0.1s done
+#15 exporting attestation manifest sha256:77002f7532957a4111058d02229ed52eaea2be45f45daa09d269c5ad34f3bf5e 0.1s done
+#15 exporting manifest list sha256:24a1ae3c4a1478431f8ebe8b956640a797dfd42c85aa20da604304cd01aac2a2 0.1s done
+#15 naming to docker.io/library/edxso-local-migrate:latest 0.0s done
+#15 unpacking to docker.io/library/edxso-local-migrate:latest 0.0s done
+#15 DONE 0.5s
+
+#16 [worker] resolving provenance for metadata file
+#16 DONE 0.1s
+
+#17 [migrate] resolving provenance for metadata file
+#17 DONE 0.1s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image edxso-local-migrate Built 
+ Image edxso-local-api Built 
+ Image edxso-local-worker Built 
+ Container edxso-local-migrate-1 Recreate 
+ Container edxso-local-migrate-1 Recreated 
+ Container edxso-local-api-1 Recreate 
+ Container edxso-local-worker-1 Recreate 
+ Container edxso-local-worker-1 Recreated 
+ Container edxso-local-api-1 Recreated 
+ Container edxso-local-db-1 Starting 
+ Container edxso-local-redis-1 Starting 
+ Container edxso-local-db-1 Started 
+ Container edxso-local-db-1 Waiting 
+ Container edxso-local-redis-1 Started 
+ Container edxso-local-db-1 Healthy 
+ Container edxso-local-migrate-1 Starting 
+ Container edxso-local-migrate-1 Started 
+ Container edxso-local-migrate-1 Waiting 
+ Container edxso-local-migrate-1 Waiting 
+ Container edxso-local-migrate-1 Exited 
+ Container edxso-local-api-1 Starting 
+ Container edxso-local-migrate-1 Exited 
+ Container edxso-local-worker-1 Starting 
+ Container edxso-local-api-1 Started 
+ Container edxso-local-worker-1 Started 
+{"ok":true}
