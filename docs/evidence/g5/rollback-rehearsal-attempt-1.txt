@@ -1,0 +1,27 @@
+Correction: the full PRIOR hash printed by the original rehearsal script contained a transcription error. The command actually used git revision f7b41af, which resolves to f7b41af2fd909010cfd67ea6fea19ac057403ce1; evidence for the retained image build is docs/evidence/g4/baseline/run.txt.
+UTC=2026-12-29T18:07:35.2468147+00:00 PROJECT=edxso-test-rollback-267b3232f6 CURRENT=5ee44cf5e306169dd19953e295de0c8af4d4054d PRIOR=f7b41af2fd909010cfd67ea6fea19afee51ab11
+APPLICATION_AND_DB_SOURCE_IDENTICAL_TO_PRIOR=YES
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 25ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+sha256:c1398d2e5725fd3d4a43ef7abf50cf97eaf910b6493100f1feb7e02e205d0930
+sha256:b5080f3a0114e46cc1ef489d99021c4357d20e554b041d0c553ec927f672bf0d
+{"scenario":"registration_initial_credit","result":"PASS","detail":""}
+{"scenario":"async_idempotency","result":"PASS","detail":"first HTTP 202 in 20ms"}
+{"scenario":"http_authorization","result":"PASS","detail":""}
+{"scenario":"concurrent_reservation","result":"PASS","detail":"9 additional accepted; 3 denied; no overspend"}
+{"scenario":"owned_jobs_pagination","result":"PASS","detail":""}
+{"scenario":"direct_db_rls_cross_user","result":"PASS","detail":""}
+{"scenario":"completed_result_cross_user_denied","result":"PASS","detail":""}
+{"scenario":"real_worker_settlement_and_invariant","result":"PASS","detail":"completed after 32s"}
+{"scenario":"materialized_balances_match_ledger","result":"PASS","detail":""}
+{"result":"PASS","scope":"G1 initial integration; outage and crash checks separate"}
+PRIOR_IMAGE_ROLLBACK_PASS; source_and_migrations_identical_to_current=YES; cross_migration_rollback=NOT_TESTED
+DISPOSABLE_FIXTURE_CLEANUP_COMPLETE

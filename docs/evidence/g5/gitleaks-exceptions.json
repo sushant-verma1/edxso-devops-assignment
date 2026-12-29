@@ -1,0 +1,1364 @@
+{
+  "scope": "exact Gitleaks fingerprints only; no rules, paths or commits broadly ignored",
+  "findings": [
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:320",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 320,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c30a455490e6f631f6c5cfde7f3165185192e9d7a88327c34ed9dec38d522246"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:323",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 323,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c30a455490e6f631f6c5cfde7f3165185192e9d7a88327c34ed9dec38d522246"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:363",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 363,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "8102cb57ee6cb02c37012596b5903f220cf139ab2c30aba14433f7441f4f154c"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:366",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 366,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "8102cb57ee6cb02c37012596b5903f220cf139ab2c30aba14433f7441f4f154c"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:408",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 408,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "44fc042dedfa45642e5e60eb173751f7ee2681272f79184e7efd27825e256005"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:411",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 411,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "44fc042dedfa45642e5e60eb173751f7ee2681272f79184e7efd27825e256005"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:482",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 482,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "75c77e1ed7cde9b8ced733635a8f6b9be0f7d5c86917306d623469c4580782bc"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:485",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 485,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "75c77e1ed7cde9b8ced733635a8f6b9be0f7d5c86917306d623469c4580782bc"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:524",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 524,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "45a1a998e0527aa3ed895b849f24a0495868fd7f0f875e0348dd6f7710f7a8f5"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:527",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 527,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "45a1a998e0527aa3ed895b849f24a0495868fd7f0f875e0348dd6f7710f7a8f5"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:558",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 558,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "f7c001a900b582df924b0bb43b3a341cb95aa7d38468a6e534db4788c110cc16"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:561",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 561,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "f7c001a900b582df924b0bb43b3a341cb95aa7d38468a6e534db4788c110cc16"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:598",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 598,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "0b7d405ae5c5c6b932a400b5f0b2d9e478a3fed27933b961b29499b7599909a2"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:601",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 601,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "0b7d405ae5c5c6b932a400b5f0b2d9e478a3fed27933b961b29499b7599909a2"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:632",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 632,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cb8896a43532663c79f32018aab30fd8fa970061996dd7df6b1e8ebe1c5c9515"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:635",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 635,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cb8896a43532663c79f32018aab30fd8fa970061996dd7df6b1e8ebe1c5c9515"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:672",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 672,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "076f4a010868cdffbaecc42dfe31b4a049c622265e27049e413fdd7cd5d8da0b"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:675",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 675,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "076f4a010868cdffbaecc42dfe31b4a049c622265e27049e413fdd7cd5d8da0b"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:706",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 706,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "94ff1b92caf5ed9ffdd4b6b1854567b06d70701b09692d4f1ce20d13d7746b65"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:709",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 709,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "94ff1b92caf5ed9ffdd4b6b1854567b06d70701b09692d4f1ce20d13d7746b65"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:744",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 744,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7821cf517f88f6e1259c874b853f764c3ec26b5fc1f4831de17620e8b3033298"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:747",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 747,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7821cf517f88f6e1259c874b853f764c3ec26b5fc1f4831de17620e8b3033298"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:898",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 898,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cfc27dcdfdd5750596a6c2a7885e01206374ceb99e221b51b3d7796e6a022c2a"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:901",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 901,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cfc27dcdfdd5750596a6c2a7885e01206374ceb99e221b51b3d7796e6a022c2a"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:937",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 937,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7755e9bd498531de4cf84f98dc96940c3276b3b47b5760e3e31f098ea05a248c"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:940",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 940,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7755e9bd498531de4cf84f98dc96940c3276b3b47b5760e3e31f098ea05a248c"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:975",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 975,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "40b9145cd5798e993f8e577a05daf6be2cb82ab5d4a729d8eca520d477ef10ca"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:978",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 978,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "40b9145cd5798e993f8e577a05daf6be2cb82ab5d4a729d8eca520d477ef10ca"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1010",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1010,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "d129f0e70b2fb74647f2d806b98c5bb0f387d1b502692b4fec518ce561b065c6"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1013",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1013,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "d129f0e70b2fb74647f2d806b98c5bb0f387d1b502692b4fec518ce561b065c6"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1047",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1047,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c5fcb19d54246614864dbfff2f70a3bf874cb1a41bc8e9da09680fb9b631c25c"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1050",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1050,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c5fcb19d54246614864dbfff2f70a3bf874cb1a41bc8e9da09680fb9b631c25c"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1100",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1100,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "92839b00c5bfcdcbb07a6d8b73a7df473a47abd558251662d85305ebd2848224"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1103",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1103,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "92839b00c5bfcdcbb07a6d8b73a7df473a47abd558251662d85305ebd2848224"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1137",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1137,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "fbc056f8f15f09a0455aab246f4068b6a586bdf9aea167b854d4b6788dfeddb8"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1140",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1140,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "fbc056f8f15f09a0455aab246f4068b6a586bdf9aea167b854d4b6788dfeddb8"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1174",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1174,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "13ab8481dd6c8d167242ab3bfd3651e780496f01dee7c8fc9250cc43c704057b"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1177",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1177,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "13ab8481dd6c8d167242ab3bfd3651e780496f01dee7c8fc9250cc43c704057b"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1210",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1210,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9bc55628e86d41f0dd8276eeaf5343a56b6e672cf108dd1cccfc64f3cb1f1d6"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1213",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1213,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9bc55628e86d41f0dd8276eeaf5343a56b6e672cf108dd1cccfc64f3cb1f1d6"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1245",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1245,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c6d42bd7a8f4a861cdc7f47d2f873c781898fd5b3f0bf227dc48a25aadde096a"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1248",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1248,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c6d42bd7a8f4a861cdc7f47d2f873c781898fd5b3f0bf227dc48a25aadde096a"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1277",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1277,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "338a5674637d319773ecb7ace6101d0bf07618e384564d5c30c4797cc6a8e205"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1280",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1280,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "338a5674637d319773ecb7ace6101d0bf07618e384564d5c30c4797cc6a8e205"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1315",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1315,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b284bfc9f47ca61a0addf691415726e565eb78b84a154f71992eb5ef8a0cdd82"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1318",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1318,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b284bfc9f47ca61a0addf691415726e565eb78b84a154f71992eb5ef8a0cdd82"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1353",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1353,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "4291f97970bbd115086839ed3e2fb078aab42142391890b877a402e8020c0408"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1356",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1356,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "4291f97970bbd115086839ed3e2fb078aab42142391890b877a402e8020c0408"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1388",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1388,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c03c65cc90ac7e695696bf0eb9b192484d567d134aee8842e9641f454aa7e32d"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1391",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1391,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c03c65cc90ac7e695696bf0eb9b192484d567d134aee8842e9641f454aa7e32d"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1424",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1424,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "35c36138d43c0241c382679a309c3bc44cd6716521f5d606de14c5c707d71630"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1427",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1427,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "35c36138d43c0241c382679a309c3bc44cd6716521f5d606de14c5c707d71630"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1455",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1455,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "33e251e764aa49be15da8741e9fe68512c179b6353b8cb46cf3099cbb2f50920"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:1458",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 1458,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "33e251e764aa49be15da8741e9fe68512c179b6353b8cb46cf3099cbb2f50920"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2091",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2091,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "3f68b066102f51f40542435a2496010d50c126abe73e82e1e1db8da9d64cd655"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2094",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2094,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "3f68b066102f51f40542435a2496010d50c126abe73e82e1e1db8da9d64cd655"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2127",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2127,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9a34177b198da60acb29da6defdd391f12734b9ec34c173ceaf67c8cf659633"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2130",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2130,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9a34177b198da60acb29da6defdd391f12734b9ec34c173ceaf67c8cf659633"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2230",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2230,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "441c57218d45c3ecfacdf3816f82a1447a08727f42ccd464a78901eb44746c57"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2377",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2377,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "441c57218d45c3ecfacdf3816f82a1447a08727f42ccd464a78901eb44746c57"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2529",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2529,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bb25bd357aa100b467f2dbe717575e188ad347d2b2cb52d56eace7034cda5027"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2530",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2530,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "7dafd35d4bace66d40073d7cdf4d50c58abfea7d12dffdf2ca6d19db9dc5c0e9"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2531",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2531,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bf6049ca0a54b7d1d33bc7b9f7d811c449996af051e170a4dca79cdfc33a2292"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2637",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2637,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "9494e22a6722740bad967dc9676c5b7d214d8ed2f963bd34f336c392e60d7c03"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2638",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2638,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3bee59a1915d53ea05b465917fe5fc6a1aeba7868353372c842e291841d3f0b7"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2639",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2639,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3c8f3067fc5b25fd05f0842e53349cc1ffeadb8a71e98ade16a9869baf146574"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2744",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2744,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bb25bd357aa100b467f2dbe717575e188ad347d2b2cb52d56eace7034cda5027"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2745",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2745,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "7dafd35d4bace66d40073d7cdf4d50c58abfea7d12dffdf2ca6d19db9dc5c0e9"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2746",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2746,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bf6049ca0a54b7d1d33bc7b9f7d811c449996af051e170a4dca79cdfc33a2292"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2852",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2852,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "9494e22a6722740bad967dc9676c5b7d214d8ed2f963bd34f336c392e60d7c03"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2853",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2853,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3bee59a1915d53ea05b465917fe5fc6a1aeba7868353372c842e291841d3f0b7"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2854",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2854,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3c8f3067fc5b25fd05f0842e53349cc1ffeadb8a71e98ade16a9869baf146574"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:2954",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 2954,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "441c57218d45c3ecfacdf3816f82a1447a08727f42ccd464a78901eb44746c57"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:43580",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 43580,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3b2d83ff5c0298edc9ffe88456f167688edc8ba31f2aed4335e321ce4b393204"
+    },
+    {
+      "fingerprint": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021:docs/evidence/g3/immutable-drill-2/grafana-scan.json:sourcegraph-access-token:43641",
+      "commit": "6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021",
+      "file": "docs/evidence/g3/immutable-drill-2/grafana-scan.json",
+      "line": 43641,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "178148455a68a9a67fe78c75c8ec2525b1ebf0f215169032960b9a10cccfccc3"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:318",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 318,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c30a455490e6f631f6c5cfde7f3165185192e9d7a88327c34ed9dec38d522246"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:321",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 321,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c30a455490e6f631f6c5cfde7f3165185192e9d7a88327c34ed9dec38d522246"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:361",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 361,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "8102cb57ee6cb02c37012596b5903f220cf139ab2c30aba14433f7441f4f154c"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:364",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 364,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "8102cb57ee6cb02c37012596b5903f220cf139ab2c30aba14433f7441f4f154c"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:406",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 406,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "44fc042dedfa45642e5e60eb173751f7ee2681272f79184e7efd27825e256005"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:409",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 409,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "44fc042dedfa45642e5e60eb173751f7ee2681272f79184e7efd27825e256005"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:480",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 480,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "75c77e1ed7cde9b8ced733635a8f6b9be0f7d5c86917306d623469c4580782bc"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:483",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 483,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "75c77e1ed7cde9b8ced733635a8f6b9be0f7d5c86917306d623469c4580782bc"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:522",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 522,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "45a1a998e0527aa3ed895b849f24a0495868fd7f0f875e0348dd6f7710f7a8f5"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:525",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 525,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "45a1a998e0527aa3ed895b849f24a0495868fd7f0f875e0348dd6f7710f7a8f5"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:556",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 556,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "f7c001a900b582df924b0bb43b3a341cb95aa7d38468a6e534db4788c110cc16"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:559",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 559,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "f7c001a900b582df924b0bb43b3a341cb95aa7d38468a6e534db4788c110cc16"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:596",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 596,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "0b7d405ae5c5c6b932a400b5f0b2d9e478a3fed27933b961b29499b7599909a2"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:599",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 599,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "0b7d405ae5c5c6b932a400b5f0b2d9e478a3fed27933b961b29499b7599909a2"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:630",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 630,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cb8896a43532663c79f32018aab30fd8fa970061996dd7df6b1e8ebe1c5c9515"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:633",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 633,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cb8896a43532663c79f32018aab30fd8fa970061996dd7df6b1e8ebe1c5c9515"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:670",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 670,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "076f4a010868cdffbaecc42dfe31b4a049c622265e27049e413fdd7cd5d8da0b"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:673",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 673,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "076f4a010868cdffbaecc42dfe31b4a049c622265e27049e413fdd7cd5d8da0b"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:704",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 704,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "94ff1b92caf5ed9ffdd4b6b1854567b06d70701b09692d4f1ce20d13d7746b65"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:707",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 707,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "94ff1b92caf5ed9ffdd4b6b1854567b06d70701b09692d4f1ce20d13d7746b65"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:742",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 742,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7821cf517f88f6e1259c874b853f764c3ec26b5fc1f4831de17620e8b3033298"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:745",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 745,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7821cf517f88f6e1259c874b853f764c3ec26b5fc1f4831de17620e8b3033298"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:896",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 896,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cfc27dcdfdd5750596a6c2a7885e01206374ceb99e221b51b3d7796e6a022c2a"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:899",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 899,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "cfc27dcdfdd5750596a6c2a7885e01206374ceb99e221b51b3d7796e6a022c2a"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:935",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 935,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7755e9bd498531de4cf84f98dc96940c3276b3b47b5760e3e31f098ea05a248c"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:938",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 938,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "7755e9bd498531de4cf84f98dc96940c3276b3b47b5760e3e31f098ea05a248c"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:973",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 973,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "40b9145cd5798e993f8e577a05daf6be2cb82ab5d4a729d8eca520d477ef10ca"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:976",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 976,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "40b9145cd5798e993f8e577a05daf6be2cb82ab5d4a729d8eca520d477ef10ca"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1008",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1008,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "d129f0e70b2fb74647f2d806b98c5bb0f387d1b502692b4fec518ce561b065c6"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1011",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1011,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "d129f0e70b2fb74647f2d806b98c5bb0f387d1b502692b4fec518ce561b065c6"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1045",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1045,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c5fcb19d54246614864dbfff2f70a3bf874cb1a41bc8e9da09680fb9b631c25c"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1048",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1048,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c5fcb19d54246614864dbfff2f70a3bf874cb1a41bc8e9da09680fb9b631c25c"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1098",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1098,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "92839b00c5bfcdcbb07a6d8b73a7df473a47abd558251662d85305ebd2848224"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1101",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1101,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "92839b00c5bfcdcbb07a6d8b73a7df473a47abd558251662d85305ebd2848224"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1135",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1135,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "fbc056f8f15f09a0455aab246f4068b6a586bdf9aea167b854d4b6788dfeddb8"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1138",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1138,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "fbc056f8f15f09a0455aab246f4068b6a586bdf9aea167b854d4b6788dfeddb8"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1172",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1172,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "13ab8481dd6c8d167242ab3bfd3651e780496f01dee7c8fc9250cc43c704057b"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1175",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1175,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "13ab8481dd6c8d167242ab3bfd3651e780496f01dee7c8fc9250cc43c704057b"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1208",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1208,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9bc55628e86d41f0dd8276eeaf5343a56b6e672cf108dd1cccfc64f3cb1f1d6"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1211",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1211,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9bc55628e86d41f0dd8276eeaf5343a56b6e672cf108dd1cccfc64f3cb1f1d6"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1243",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1243,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c6d42bd7a8f4a861cdc7f47d2f873c781898fd5b3f0bf227dc48a25aadde096a"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1246",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1246,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c6d42bd7a8f4a861cdc7f47d2f873c781898fd5b3f0bf227dc48a25aadde096a"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1275",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1275,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "338a5674637d319773ecb7ace6101d0bf07618e384564d5c30c4797cc6a8e205"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1278",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1278,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "338a5674637d319773ecb7ace6101d0bf07618e384564d5c30c4797cc6a8e205"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1313",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1313,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b284bfc9f47ca61a0addf691415726e565eb78b84a154f71992eb5ef8a0cdd82"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1316",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1316,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b284bfc9f47ca61a0addf691415726e565eb78b84a154f71992eb5ef8a0cdd82"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1351",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1351,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "4291f97970bbd115086839ed3e2fb078aab42142391890b877a402e8020c0408"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1354",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1354,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "4291f97970bbd115086839ed3e2fb078aab42142391890b877a402e8020c0408"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1386",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1386,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c03c65cc90ac7e695696bf0eb9b192484d567d134aee8842e9641f454aa7e32d"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1389",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1389,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "c03c65cc90ac7e695696bf0eb9b192484d567d134aee8842e9641f454aa7e32d"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1422",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1422,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "35c36138d43c0241c382679a309c3bc44cd6716521f5d606de14c5c707d71630"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1425",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1425,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "35c36138d43c0241c382679a309c3bc44cd6716521f5d606de14c5c707d71630"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1453",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1453,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "33e251e764aa49be15da8741e9fe68512c179b6353b8cb46cf3099cbb2f50920"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:1456",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 1456,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "33e251e764aa49be15da8741e9fe68512c179b6353b8cb46cf3099cbb2f50920"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2089",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2089,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "3f68b066102f51f40542435a2496010d50c126abe73e82e1e1db8da9d64cd655"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2092",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2092,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "3f68b066102f51f40542435a2496010d50c126abe73e82e1e1db8da9d64cd655"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2125",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2125,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9a34177b198da60acb29da6defdd391f12734b9ec34c173ceaf67c8cf659633"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2128",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2128,
+      "rule": "sourcegraph-access-token",
+      "classification": "trivy_package_sha1_digest",
+      "line_sha256": "b9a34177b198da60acb29da6defdd391f12734b9ec34c173ceaf67c8cf659633"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2228",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2228,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "441c57218d45c3ecfacdf3816f82a1447a08727f42ccd464a78901eb44746c57"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2375",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2375,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "441c57218d45c3ecfacdf3816f82a1447a08727f42ccd464a78901eb44746c57"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2527",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2527,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bb25bd357aa100b467f2dbe717575e188ad347d2b2cb52d56eace7034cda5027"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2528",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2528,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "7dafd35d4bace66d40073d7cdf4d50c58abfea7d12dffdf2ca6d19db9dc5c0e9"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2529",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2529,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bf6049ca0a54b7d1d33bc7b9f7d811c449996af051e170a4dca79cdfc33a2292"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2635",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2635,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "9494e22a6722740bad967dc9676c5b7d214d8ed2f963bd34f336c392e60d7c03"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2636",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2636,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3bee59a1915d53ea05b465917fe5fc6a1aeba7868353372c842e291841d3f0b7"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2637",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2637,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3c8f3067fc5b25fd05f0842e53349cc1ffeadb8a71e98ade16a9869baf146574"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2742",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2742,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bb25bd357aa100b467f2dbe717575e188ad347d2b2cb52d56eace7034cda5027"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2743",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2743,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "7dafd35d4bace66d40073d7cdf4d50c58abfea7d12dffdf2ca6d19db9dc5c0e9"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2744",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2744,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "bf6049ca0a54b7d1d33bc7b9f7d811c449996af051e170a4dca79cdfc33a2292"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2850",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2850,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "9494e22a6722740bad967dc9676c5b7d214d8ed2f963bd34f336c392e60d7c03"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2851",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2851,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3bee59a1915d53ea05b465917fe5fc6a1aeba7868353372c842e291841d3f0b7"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2852",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2852,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3c8f3067fc5b25fd05f0842e53349cc1ffeadb8a71e98ade16a9869baf146574"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:2952",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 2952,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "441c57218d45c3ecfacdf3816f82a1447a08727f42ccd464a78901eb44746c57"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:43578",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 43578,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "3b2d83ff5c0298edc9ffe88456f167688edc8ba31f2aed4335e321ce4b393204"
+    },
+    {
+      "fingerprint": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0:docs/evidence/g3/immutable-drill/grafana-scan.json:sourcegraph-access-token:43639",
+      "commit": "0dfbd667f3aa28abaddba25ad84568ea8a53b4a0",
+      "file": "docs/evidence/g3/immutable-drill/grafana-scan.json",
+      "line": 43639,
+      "rule": "sourcegraph-access-token",
+      "classification": "public_commit_url",
+      "line_sha256": "178148455a68a9a67fe78c75c8ec2525b1ebf0f215169032960b9a10cccfccc3"
+    },
+    {
+      "fingerprint": "173748da548fdc610ed8d9cc11c6ce21206d3fb1:checkpoint.md:sourcegraph-access-token:366",
+      "commit": "173748da548fdc610ed8d9cc11c6ce21206d3fb1",
+      "file": "checkpoint.md",
+      "line": 366,
+      "rule": "sourcegraph-access-token",
+      "classification": "verified_local_commit_reference",
+      "line_sha256": "44cbc3b3e0e92e66fed40efe669ac985051a949399a945e247f641dfa9239536"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Attempt 1: restore aggregates matched and RLS checks passed, but post-restore settlement timed out because pre-backup jobs remained queued at concurrency 2.
+Attempt 2: pre-backup job remained QUEUED; test configuration used concurrency 12, above worker maximum 10; worker rejected configuration.
+Attempt 3: at supported concurrency 10, full same-cluster backup and restore passed; see app-restore-attempt-3.txt.
+Independent cluster roles and data restore passed separately; see independent-cluster-restore-attempt-1.txt. Role passwords intentionally omitted and must be reprovisioned.
