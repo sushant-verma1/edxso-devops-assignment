@@ -8,7 +8,7 @@ At 10:05 on a Friday morning a frontend release was deployed manually. At 10:20 
 
 The interval from the reported onset to rollback was approximately 3 hours 50 minutes. This is a time-window calculation; the evidence does not establish the number of distinct users, the total credits lost, the root cause of the deduction path, or whether every affected attempt was charged. Those require reconciliation. Customer reports and ledger records would determine actual scope.
 
-## What happened and why detection was late
+## What happened and the detection gap
 
 A production frontend contained a loopback API URL. A browser interprets localhost as the user's own device, so generation requests did not reach the intended production backend. The timeline separately says credits were deducted; it does not explain which component performed those deductions. Treat the missing transactional details as an investigation item, not a proven code-level causal chain. The first complaint arrived 2 hours 20 minutes after the reported onset. The scenario does not establish whether the team detected the issue earlier; limited monitoring and the later diagnosis indicate a detection and response gap that requires investigation.
 
