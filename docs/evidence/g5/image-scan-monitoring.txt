@@ -1,0 +1,322 @@
+TIMESTAMP: 2026-12-29T17:38:04.1272019+00:00
+COMMAND: git rev-parse HEAD
+72d3591a6072e51fcab157b9005d0c94c985b4eb
+COMMAND: docker build dashboard runtime
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.10kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 1.26kB 0.0s done
+#4 DONE 0.0s
+
+#6 [stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#6 CACHED
+
+#7 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#7 CACHED
+
+#8 [build 5/8] COPY apps ./apps
+#8 CACHED
+
+#9 [stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#9 CACHED
+
+#10 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#10 CACHED
+
+#11 [build 7/8] RUN npm run build
+#11 CACHED
+
+#12 [build 6/8] COPY packages/db ./packages/db
+#12 CACHED
+
+#13 [build 2/8] WORKDIR /srv/app
+#13 CACHED
+
+#14 [stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#14 CACHED
+
+#15 [stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#15 CACHED
+
+#16 [stage-1 3/9] WORKDIR /srv/app
+#16 CACHED
+
+#17 [build 3/8] COPY package*.json ./
+#17 CACHED
+
+#18 [stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#18 CACHED
+
+#19 [stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#19 CACHED
+
+#20 [stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#20 CACHED
+
+#21 exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:465146e88e40fe58d00fa4276eed3c74a36c864f4cbcc7aca606342322cb7740 0.0s done
+#21 exporting config sha256:938725e6c218b8482ea08b8fbbf2c84b65a86330a501c7de9e9e01cc735fc276 0.0s done
+#21 exporting attestation manifest sha256:6261d1da3f50f69339ed7921db9e892b4a77d29f9a1affc8568f17f412fbbb9d 0.0s done
+#21 exporting manifest list sha256:0193b713e5152d902cb1dedbe6f0af5151e293f93dd1ae6e6de07853f90ccf10 0.0s done
+#21 naming to docker.io/library/edxso-dashboard:scan
+#21 naming to docker.io/library/edxso-dashboard:scan done
+#21 unpacking to docker.io/library/edxso-dashboard:scan 0.0s done
+#21 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x4r9yvpdlnzt62dfhkswnnv9o
+COMMAND: docker build probe
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 806B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 187B 0.0s done
+#4 DONE 0.0s
+
+#5 [dependencies 1/4] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#5 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.1s done
+#5 DONE 0.1s
+
+#6 [stage-1 3/5] WORKDIR /probe
+#6 CACHED
+
+#7 [dependencies 2/4] WORKDIR /probe
+#7 CACHED
+
+#8 [dependencies 3/4] COPY apps/probe/package*.json ./
+#8 CACHED
+
+#9 [dependencies 4/4] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#9 CACHED
+
+#10 [stage-1 4/5] COPY --from=dependencies /probe/node_modules ./node_modules
+#10 CACHED
+
+#11 [stage-1 2/5] RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -qq && apt-get purge -y gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 && apt-get autoremove -y && rm -rf /usr/lib/node_modules/npm /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [stage-1 5/5] COPY apps/probe/package.json apps/probe/probe.mjs ./
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:70579d50157ba7dd24899a993b63d59311e296ab267d65722f34d30366a14e77 0.0s done
+#13 exporting config sha256:695d965adc8daf6cda43aa112ccbfd6614118f99933b9e1cd38590c711eb52a6 0.0s done
+#13 exporting attestation manifest sha256:dbab6c79e44c0d4f23a7e951be87262f1f0d3a2047410e8e84bd71041bab6745
+#13 exporting attestation manifest sha256:dbab6c79e44c0d4f23a7e951be87262f1f0d3a2047410e8e84bd71041bab6745 0.0s done
+#13 exporting manifest list sha256:77be67bf3c6649e3c5780f8079e232f818ba64163033b2c5896959314e997cd5 0.0s done
+#13 naming to docker.io/library/edxso-monitoring-probe:scan done
+#13 unpacking to docker.io/library/edxso-monitoring-probe:scan 0.1s done
+#13 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yahccpi5oz0xxxb98c1i1v0k6
+COMMAND: docker build Prometheus
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.77kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#2 ...
+
+#3 [internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#3 DONE 0.2s
+
+#4 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#4 ...
+
+#5 [auth] library/golang:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#4 ...
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#2 DONE 2.0s
+
+#4 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#4 DONE 2.1s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 180B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [ui 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#9 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.1s done
+#9 DONE 0.1s
+
+#10 [source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#10 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.1s done
+#10 DONE 0.1s
+
+#11 [stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#11 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.1s done
+#11 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 724.97kB 0.1s done
+#8 DONE 0.1s
+
+#12 [source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#12 CACHED
+
+#13 [ui 3/6] COPY --from=source /src/web/ui /ui
+#13 CACHED
+
+#14 [ui 4/6] COPY infra/prometheus/ui-patch/ /ui/
+#14 CACHED
+
+#15 [ui 5/6] WORKDIR /ui
+#15 CACHED
+
+#16 [source 2/3] RUN apk add --no-cache git
+#16 CACHED
+
+#17 [ui 2/6] RUN npm install -g pnpm@11.11.0
+#17 CACHED
+
+#18 [ui 6/6] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#18 CACHED
+
+#19 [build 4/4] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/prometheus ./cmd/prometheus &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/promtool ./cmd/promtool
+#19 CACHED
+
+#20 [stage-3 2/3] COPY --from=build /out/prometheus /bin/prometheus
+#20 CACHED
+
+#21 [build 1/4] WORKDIR /src
+#21 CACHED
+
+#22 [build 2/4] COPY --from=ui /ui/static /src/web/ui/static
+#22 CACHED
+
+#23 [build 3/4] RUN apk add --no-cache bash gzip && bash scripts/compress_assets.sh
+#23 CACHED
+
+#24 [stage-3 3/3] COPY --from=build /out/promtool /bin/promtool
+#24 CACHED
+
+#25 exporting to image
+#25 exporting layers 0.0s done
+#25 exporting manifest sha256:a7aa2a2524312827fbf3044aaa3856def30269d7b543a1ea4e1d65bb42e0fc71 done
+#25 exporting config sha256:f0af595b5c6229e3ca0ff3b378f937b5b22ba46ea33b3d168bb45528678d699b done
+#25 exporting attestation manifest sha256:64d4985440e6147ac5b688320da43ce783b499254c16ac40523cc92358fa2073 0.0s done
+#25 exporting manifest list sha256:2d7c37ab651a6b559d0f89e1953bf2e39efcf65bd502b862da998ecbab11e5c9
+#25 exporting manifest list sha256:2d7c37ab651a6b559d0f89e1953bf2e39efcf65bd502b862da998ecbab11e5c9 0.0s done
+#25 naming to docker.io/library/edxso-prometheus:scan done
+#25 unpacking to docker.io/library/edxso-prometheus:scan 0.0s done
+#25 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/v4odnsq9ejszk254j8ddzs0gi
+COMMAND: docker build Alertmanager
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.20kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [stage-2 1/3] FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#5 resolve docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 0.0s done
+#5 DONE 0.0s
+
+#6 [source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#6 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 927.62kB 0.1s done
+#7 DONE 0.1s
+
+#8 [build 1/3] WORKDIR /src
+#8 CACHED
+
+#9 [build 2/3] COPY infra/alertmanager/ui-dist /src/ui/app/dist
+#9 CACHED
+
+#10 [source 2/3] RUN apk add --no-cache git
+#10 CACHED
+
+#11 [source 3/3] RUN git clone --depth 1 --branch v0.35.1 https://github.com/prometheus/alertmanager.git /src && test "$(git -C /src rev-parse HEAD)" = cc2a702d3833dcdb115465827b2820cdef8a0a38
+#11 CACHED
+
+#12 [build 3/3] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/alertmanager ./cmd/alertmanager &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/amtool ./cmd/amtool
+#12 CACHED
+
+#13 [stage-2 2/3] COPY --from=build /out/alertmanager /bin/alertmanager
+#13 CACHED
+
+#14 [stage-2 3/3] COPY --from=build /out/amtool /bin/amtool
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:6545ea62f0704d904c158ec106fc5f9c70e15ea97a741f4d573cddf0b47215ee done
+#15 exporting config sha256:24872131c268272cfbdedee7c3f099fe97de6c3e0787022a5f3a48d5de7436a7 done
+#15 exporting attestation manifest sha256:1b2184bde3014262023edd0fb7b53f3ef3b94f2b88fc2e03cb1b92ca476f99e9
+#15 exporting attestation manifest sha256:1b2184bde3014262023edd0fb7b53f3ef3b94f2b88fc2e03cb1b92ca476f99e9 0.0s done
+#15 exporting manifest list sha256:b0419f36fc0c85ce5902029da481f63af670e81273479479493723ae694585ec 0.0s done
+#15 naming to docker.io/library/edxso-alertmanager:scan done
+#15 unpacking to docker.io/library/edxso-alertmanager:scan 0.0s done
+#15 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/v8do087ah9iobb18rfs9gwgux
+TARGET: probe; IMAGE: edxso-monitoring-probe:scan; IMAGE_ID: sha256:77be67bf3c6649e3c5780f8079e232f818ba64163033b2c5896959314e997cd5
+RESULT: exit=0; high_critical=0
+TARGET: prometheus; IMAGE: edxso-prometheus:scan; IMAGE_ID: sha256:2d7c37ab651a6b559d0f89e1953bf2e39efcf65bd502b862da998ecbab11e5c9
+RESULT: exit=0; high_critical=0
+TARGET: dashboard; IMAGE: edxso-dashboard:scan; IMAGE_ID: sha256:0193b713e5152d902cb1dedbe6f0af5151e293f93dd1ae6e6de07853f90ccf10
+RESULT: exit=0; high_critical=0
+TARGET: alertmanager; IMAGE: edxso-alertmanager:scan; IMAGE_ID: sha256:b0419f36fc0c85ce5902029da481f63af670e81273479479493723ae694585ec
+RESULT: exit=0; high_critical=0
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-29 13:11:29.613541533 +0000 UTC
+  NextUpdate: 2026-12-30 13:11:29.613541102 +0000 UTC
+  DownloadedAt: 2026-12-29 17:39:01.45831397 +0000 UTC
+ALL MONITORING IMAGE GATES PASS

@@ -1,0 +1,1 @@
+{"findings": 150, "classification_counts": {"sha1_digest_field": 116, "other": 34}, "note": "Historical committed bytes checked at scanner-reported lines without printing matches. No scanner rule disabled; original history gate remains failed."}

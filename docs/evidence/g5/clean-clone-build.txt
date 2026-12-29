@@ -1,0 +1,23 @@
+UTC=2026-12-29T17:34:44.3193990+00:00
+72d3591a6072e51fcab157b9005d0c94c985b4eb
+v22.14.0
+11.10.0
+npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+
+added 156 packages in 13s
+
+> edxso-phase-zero@0.0.0 build
+> vite build --config apps/web/vite.config.mjs
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/index.html                   0.36 kB │ gzip:  0.26 kB
+dist/web/assets/index-B4RG8S6A.css    0.47 kB │ gzip:  0.31 kB
+dist/web/assets/index-BOawanpP.js   227.18 kB │ gzip: 71.38 kB
+
+✓ built in 181ms
+{"scenario":"dashboard_boundary_expressions_match_fixture","result":"PASS"}
+CLEAN_CLONE_BUILD_PASS
