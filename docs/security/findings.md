@@ -22,3 +22,9 @@ For additional findings record severity, affected asset, business impact, recomm
 |---|---|---|---|---|
 | G3-01 High | Original Grafana image and vendor-signed datasources contained scanner-reported vulnerable packages; reachability was not established. | `docs/evidence/g3/immutable-drill/grafana-scan.json`: 98 HIGH occurrences across 12 CVE IDs. | Candidate approved replacing Grafana with a private authenticated Prometheus-backed dashboard; the old image and data volume remain documented. | `docs/evidence/g3/dashboard-drill-attempt-4/attempt-4.txt`: all scanned replacement runtime image IDs passed HIGH/CRITICAL. Fresh independent G3 verdict pending. |
 | G3-02 Medium | Earlier dashboard could show zero for an empty retained-job history and mislabel an alert active timestamp as its firing time. | `docs/evidence/g3/independent-dashboard-early-review.md` documents the reviewed implementation. | Filter zero denominators and initial synthetic state, label retained jobs and alert active time accurately. | `docs/evidence/g3/dashboard-promtool-attempt-1.txt` verifies boundary fixtures; `dashboard-drill-attempt-4/alert-firing.png` shows the corrected live output. Fresh independent G3 verdict pending. |
+
+## Phase 5 open verification findings
+
+- **G5-01 High, release gate:** Unmodified full-history secret scan fails on150 historical Trivy report entries; exact matches classified116 public SHA-1 digests and34 public commit URLs. No exception or history rewrite approved. See `docs/evidence/g5/history-secrets-failed.txt` and `history-classification-complete.txt`.
+- **G5-02 High, dependency verification:** Final Prometheus UI audit could not reach GitHub in two attempts; actual post-expiry check and fresh G3 review remain pending.
+- **G5-03 Medium, recovery:** A disposable PostgreSQL dump/restore fixture passed aggregate checks, but full application rollback and previous-image migration compatibility remain unverified.
