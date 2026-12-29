@@ -13,6 +13,8 @@ ready=0
 for _ in {1..60}; do if curl --fail --silent "$TEST_ORIGIN/health/ready" >/dev/null; then ready=1; break; fi; sleep 1; done
 [[ "$ready" == 1 ]] || { echo 'Service readiness failed'; exit 1; }
 node tests/integration/g1.mjs
+sleep 5
+PLAYWRIGHT_MODULE="$PWD/apps/probe/node_modules/playwright" node tests/integration/release-origin.mjs
 node tests/integration/security.mjs
 node tests/integration/edge.mjs
 sleep 5

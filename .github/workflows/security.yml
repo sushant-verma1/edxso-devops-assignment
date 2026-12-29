@@ -23,6 +23,8 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix apps/probe --ignore-scripts --no-audit --no-fund
+          node apps/probe/node_modules/playwright/cli.js install --with-deps chromium
           if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && ! "$BASE_SHA" =~ ^0+$ ]] && git cat-file -e "$BASE_SHA^{commit}"; then
             git diff --check "$BASE_SHA" HEAD -- . ':(exclude)docs/evidence/**'
           else

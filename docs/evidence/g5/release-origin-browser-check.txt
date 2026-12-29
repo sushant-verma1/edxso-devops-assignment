@@ -1,0 +1,24 @@
+Release-origin test: positive and negative runs used the uncommitted working tree later recorded in Git.
+The negative image was verified separately to contain the fictional incorrect http://localhost:8000/api URL. Initial image inspection used an incorrect path and failed; corrected /srv/app/dist/web/assets/*.js inspection passed.
+The bad bundle failed because no generation request was observed within 30 seconds; this demonstrates gate rejection but does not independently establish the precise browser blocking cause.
+Positive:
+TIMESTAMP: 2026-12-29T23:58:13.6048893+05:30
+PROJECT: edxso-test-surface-f442e47cd5; ORIGIN: http://localhost:18441; GROUP: surface; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: node tests/integration/release-origin.mjs
+{"scenario":"release_bundle_generation_same_origin","result":"PASS"}
+COMMAND: node tests/integration/surface.mjs
+{"scenario":"production_bundle_headers_no_sourcemaps_or_direct_private_files","result":"PASS","bundle_count":1}
+{"scenario":"browser_network_same_origin_private_response_allowlists_and_httponly","result":"PASS"}
+{"scenario":"per_account_login_rate_limit","statuses":[401,401,401,401,401,429],"result":"PASS"}
+{"scenario":"private_security_metrics_increment","result":"PASS"}
+GROUP surface PASS
+ENVIRONMENT_RESTORED PASS
+Negative:
+TIMESTAMP: 2026-12-30T00:00:10.1347563+05:30
+PROJECT: edxso-test-surface-ae67ac0c92; ORIGIN: http://localhost:18441; GROUP: surface; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: node tests/integration/release-origin.mjs
+page.waitForRequest: Timeout 30000ms exceeded while waiting for event "request"
+ENVIRONMENT_RESTORED PASS
+     | Test failed: release-origin.mjs
+MISCONFIGURED_BUNDLE_REJECTED=PASS
+PRESERVED_LEGACY_VOLUME=edxso-local_pg_data
