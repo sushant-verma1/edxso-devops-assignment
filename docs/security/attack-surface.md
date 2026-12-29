@@ -20,9 +20,9 @@ Actual findings and retests are recorded in [findings.md](findings.md); candidat
 | Security headers, G2-01 | [Missing CSP/framing/MIME headers](../evidence/g2/headers-before.txt) | [Phase4 browser bundle/header, same-origin and response checks](../evidence/g4/regression-attempt-1.txt) |
 | Origin rate controls, G2-02 | [60 unrestricted local requests](../evidence/g2/edge-before-60.txt) | [Phase4 unchanged edge: 41 HTTP200 and19 HTTP429, challenge and WAF checks](../evidence/g4/regression-attempt-1.txt) |
 | Auth, ownership, RBAC, RLS, private results and session pool isolation | [Findings register and G1/G2 evidence](findings.md) | [Phase4 real HTTP/role/SQLSTATE/browser tests](../evidence/g4/regression-attempt-1.txt) |
-| Monitoring private access and image findings, G3-01/G3-02 | [Original vulnerable Grafana scan](../evidence/g3/immutable-drill/grafana-scan.json) | [Approved replacement incident/image/privacy test](../evidence/g3/dashboard-drill-attempt-4/attempt-4.txt) |
+| Monitoring private access and image findings, G3-01/G3-02 | [Original vulnerable Grafana scan](../evidence/g3/immutable-drill/grafana-scan.json) and [G3 dashboard semantic findings](../evidence/g3/independent-dashboard-early-review.md) | [Approved replacement incident/image/privacy test](../evidence/g3/dashboard-drill-attempt-4/attempt-4.txt) |
 | Queue/credits, replay, crashes and reconciliation | [G1 findings](findings.md) | [Phase4 crashes, outbox windows, idempotency and invariant tests](../evidence/g4/regression-attempt-1.txt) |
-| Minimal logs and secret retention | [G2-05 and early G4 summary finding](findings.md) | [Marker-free edge logs](../evidence/g4/regression-attempt-1.txt), [sanitized summary fields](../evidence/g4/baseline/summary-sanitization.json), [evidence secret scan](../evidence/g4/evidence-secrets-final.txt) |
+| Minimal logs and secret retention | [G2-05](findings.md) and [early G4 summary finding](../evidence/g4/methodology-review.md) | [Marker-free edge logs](../evidence/g4/regression-attempt-1.txt), [sanitized summary fields](../evidence/g4/baseline/summary-sanitization.json), [evidence secret scan](../evidence/g4/evidence-secrets-final.txt) |
 
 ## Local exposure and route inventory
 
