@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+repo="$(git rev-parse --show-toplevel)" || exit 1
 workdir="$(mktemp -d "${TMPDIR:-/tmp}/edxso-prom-ui-audit.XXXXXXXX")" || exit 1
 cleanup() { case "$workdir" in "${TMPDIR:-/tmp}"/edxso-prom-ui-audit.*) rm -rf -- "$workdir";; *) echo 'Unsafe temporary path' >&2; return 1;; esac; }
 trap cleanup EXIT
@@ -7,6 +8,8 @@ git clone --depth 1 --filter=blob:none --sparse --branch v3.17.0 https://github.
 test "$(git -C "$workdir/source" rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939 || exit 1
 git -C "$workdir/source" sparse-checkout set web/ui || exit 1
 ui="$workdir/source/web/ui"
+cp -R "$repo/infra/prometheus/ui-patch/." "$ui/" || exit 1
+node "$ui/retire-age-exception.mjs" || exit 1
 npm exec --yes --package=pnpm@11.11.0 -- pnpm --dir "$ui" audit --audit-level high
 root_status=$?
 npm exec --yes --package=pnpm@11.11.0 -- pnpm --dir "$ui/react-app" audit --audit-level high
