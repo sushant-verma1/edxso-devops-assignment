@@ -1,0 +1,2 @@
+UTC=2026-12-29T15:41:47.2765589+00:00
+{"time":"2026-12-29T15:41:25.390Z","service":"synthetic","event":"journey_succeeded","journeyId":"4950ea43-d5d5-4b0d-908a-dc694b48937e","jobId":"eacedfd7-b49a-45aa-9d16-3eacbb8e096c","requestId":"e55c8352-7b81-43bf-9c4b-19570a7bf438"}

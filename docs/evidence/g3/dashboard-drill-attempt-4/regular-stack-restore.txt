@@ -1,0 +1,504 @@
+ Image edxso-phase2-redis Building 
+ Image edxso-phase2-worker Building 
+ Image edxso-phase2-alert-receiver Building 
+ Image edxso-phase2-synthetic Building 
+ Image edxso-phase2-api Building 
+ Image edxso-phase2-migrate Building 
+ Image edxso-alertmanager:local Building 
+ Image edxso-prometheus:local Building 
+ Image edxso-phase2-db Building 
+ Image edxso-phase2-dashboard Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.80kB done
+#1 DONE 0.0s
+
+#2 [redis internal] load build definition from Dockerfile
+#2 transferring dockerfile: 229B 0.0s done
+#2 DONE 0.1s
+
+#3 [db internal] load build definition from Dockerfile
+#3 transferring dockerfile: 539B 0.0s done
+#3 DONE 0.1s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.10kB 0.0s done
+#4 DONE 0.1s
+
+#5 [alertmanager internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.20kB 0.0s done
+#5 DONE 0.1s
+
+#6 [prometheus internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.77kB done
+#6 DONE 0.1s
+
+#7 [alertmanager internal] load metadata for docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#7 DONE 0.1s
+
+#8 [synthetic internal] load build definition from Dockerfile
+#8 transferring dockerfile: 806B done
+#8 DONE 0.1s
+
+#9 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#9 DONE 0.1s
+
+#10 [migrate internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#10 DONE 0.1s
+
+#11 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#11 DONE 0.1s
+
+#12 [prometheus internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#12 DONE 0.1s
+
+#13 [api internal] load .dockerignore
+#13 transferring context: 180B done
+#13 DONE 0.0s
+
+#14 [dashboard internal] load build context
+#14 DONE 0.0s
+
+#15 [dashboard build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#15 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#15 DONE 0.1s
+
+#13 [synthetic internal] load .dockerignore
+#13 transferring context: 180B done
+#13 DONE 0.0s
+
+#16 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#16 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#16 DONE 0.1s
+
+#17 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#17 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#17 DONE 0.0s
+
+#18 [synthetic internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#18 DONE 0.2s
+
+#19 [synthetic internal] load build context
+#19 ...
+
+#20 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#20 CACHED
+
+#21 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#21 CACHED
+
+#14 [worker internal] load build context
+#14 transferring context: 1.26kB 0.0s done
+#14 DONE 0.0s
+
+#22 [synthetic dependencies 1/4] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#22 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.0s done
+#22 DONE 0.0s
+
+#19 [synthetic internal] load build context
+#19 transferring context: 187B 0.0s done
+#19 DONE 0.2s
+
+#23 [db] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:214d3d162fb283d9d3e00d3cd1c0b537bcc9dcdb2b4b8f9c4a6652dd519ad6e1 done
+#23 exporting config sha256:36d4bd2633f177444c26419fcde9b05b970b4f68c156a1c49c7135455822050f done
+#23 exporting attestation manifest sha256:85ba0b642c7d347fe4d62801ef4f8604fe458e0ae68f4846f38f3def5a7c740b 0.0s done
+#23 exporting manifest list sha256:ef7c7f84700c6200a0354d2f7e17899b5a2c854a20cd88873a7755c4b7c02d53 0.0s done
+#23 naming to docker.io/library/edxso-phase2-db:latest done
+#23 unpacking to docker.io/library/edxso-phase2-db:latest 0.0s done
+#23 DONE 0.1s
+
+#24 [redis] exporting to image
+#24 exporting layers 0.0s done
+#24 ...
+
+#25 [auth] library/node:pull token for registry-1.docker.io
+#25 DONE 0.0s
+
+#26 [auth] library/golang:pull token for registry-1.docker.io
+#26 DONE 0.0s
+
+#27 [prometheus internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#27 ...
+
+#28 [alert-receiver build 6/8] COPY packages/db ./packages/db
+#28 CACHED
+
+#29 [alert-receiver stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#29 CACHED
+
+#30 [alert-receiver build 5/8] COPY apps ./apps
+#30 CACHED
+
+#31 [alert-receiver stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#31 CACHED
+
+#32 [alert-receiver build 3/8] COPY package*.json ./
+#32 CACHED
+
+#33 [alert-receiver stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#33 CACHED
+
+#34 [alert-receiver build 2/8] WORKDIR /srv/app
+#34 CACHED
+
+#35 [alert-receiver stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#35 CACHED
+
+#36 [alert-receiver stage-1 3/9] WORKDIR /srv/app
+#36 CACHED
+
+#37 [alert-receiver build 7/8] RUN npm run build
+#37 CACHED
+
+#38 [alert-receiver build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#38 CACHED
+
+#39 [alert-receiver build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#39 CACHED
+
+#40 [alert-receiver stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#40 CACHED
+
+#41 [alert-receiver stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#41 CACHED
+
+#42 [dashboard stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#42 CACHED
+
+#43 [synthetic dependencies 3/4] COPY apps/probe/package*.json ./
+#43 CACHED
+
+#44 [synthetic stage-1 3/5] WORKDIR /probe
+#44 CACHED
+
+#45 [synthetic stage-1 2/5] RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -qq && apt-get purge -y gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 && apt-get autoremove -y && rm -rf /usr/lib/node_modules/npm /var/lib/apt/lists/*
+#45 CACHED
+
+#46 [synthetic dependencies 2/4] WORKDIR /probe
+#46 CACHED
+
+#47 [synthetic stage-1 4/5] COPY --from=dependencies /probe/node_modules ./node_modules
+#47 CACHED
+
+#48 [synthetic dependencies 4/4] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#48 CACHED
+
+#49 [synthetic stage-1 5/5] COPY apps/probe/package.json apps/probe/probe.mjs ./
+#49 CACHED
+
+#24 [redis] exporting to image
+#24 exporting manifest sha256:8bd0997dfb55135e018894243317b8f1c1abc08110dd5ff3bbfd62897f44244d done
+#24 exporting config sha256:1b2d21dabeac3e9070af7ecd6e1f6673dcd8a41325338b3ff4641fceed6fabac done
+#24 exporting attestation manifest sha256:9d6c4dbf9f96648c2a84690232d77b4efb880a79e3b7f8fad12ffd4c0976718b 0.0s done
+#24 exporting manifest list sha256:a905af7af32006a208f9803b2e7c75c230e4aaa6054b2483dd4a1e6ad0c5a543 0.0s done
+#24 naming to docker.io/library/edxso-phase2-redis:latest done
+#24 unpacking to docker.io/library/edxso-phase2-redis:latest 0.0s done
+#24 DONE 1.4s
+
+#50 [dashboard] exporting to image
+#50 exporting layers 0.0s done
+#50 exporting manifest sha256:0df761de68d9c00c84c6c9b2b65ecb578b8890e33be61d5cf28527c2207027b4 done
+#50 exporting config sha256:3a8b8ae655e7bedbd9eefefa6e011cb24bb78e1c5a82e9c93759cc4114d3fe86 done
+#50 exporting attestation manifest sha256:0a89eddf1383d10b5cd7c26f22e7b45cadc609f2405bda6e3ea0ea3b94c01a08
+#50 exporting attestation manifest sha256:0a89eddf1383d10b5cd7c26f22e7b45cadc609f2405bda6e3ea0ea3b94c01a08 0.2s done
+#50 exporting manifest list sha256:e43aad366e6b715b4b23ef4cd82768b3f1f1e3f85149c48f67886d9dc0b804a2
+#50 ...
+
+#13 [prometheus internal] load .dockerignore
+#13 transferring context: 180B done
+#13 DONE 0.0s
+
+#51 [prometheus internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#51 DONE 1.9s
+
+#27 [prometheus internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#27 DONE 1.9s
+
+#52 [prometheus internal] load build context
+#52 DONE 0.0s
+
+#53 [alertmanager internal] load build context
+#53 DONE 0.0s
+
+#50 [dashboard] exporting to image
+#50 exporting manifest list sha256:e43aad366e6b715b4b23ef4cd82768b3f1f1e3f85149c48f67886d9dc0b804a2 0.1s done
+#50 naming to docker.io/library/edxso-phase2-dashboard:latest 0.0s done
+#50 unpacking to docker.io/library/edxso-phase2-dashboard:latest
+#50 unpacking to docker.io/library/edxso-phase2-dashboard:latest 0.1s done
+#50 DONE 0.6s
+
+#54 [prometheus source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#54 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.1s done
+#54 DONE 0.2s
+
+#55 [prometheus ui 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#55 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.1s done
+#55 DONE 0.2s
+
+#56 [prometheus stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#56 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.1s done
+#56 DONE 0.2s
+
+#57 [alertmanager stage-2 1/3] FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#57 resolve docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 0.1s done
+#57 DONE 0.2s
+
+#58 [worker] exporting to image
+#58 exporting layers 0.0s done
+#58 exporting manifest sha256:15951341d1d897a072b435b1fd865e462694372fcf76c2d17eb6d339327c67d2 done
+#58 exporting config sha256:736a94f9e18c4018993df8346cdbc6cd60770c709a76a4e8e5625b8a883fe5c0 0.0s done
+#58 exporting attestation manifest sha256:c92d3e0a9429bc0d1fc163e79581c0b7b45cdedfee9586b29cb6d93bd5cb2057 0.2s done
+#58 exporting manifest list sha256:f53e84c778dcdd693f34729cdc3c7b02b254a4f1c989e7d9f08afb0ff284d383 0.1s done
+#58 naming to docker.io/library/edxso-phase2-worker:latest 0.0s done
+#58 unpacking to docker.io/library/edxso-phase2-worker:latest 0.1s done
+#58 DONE 0.6s
+
+#59 [alert-receiver] exporting to image
+#59 exporting layers 0.0s done
+#59 exporting manifest sha256:75dde0662ec687b9cf7f4032cb4b0f5d606a26e04cef09577b6d5cb48593c39f done
+#59 exporting config sha256:e72de2124de8300dfc77d07b7207c2acd697c16ff0f836fd4dbb2fa48dc9d217 0.0s done
+#59 exporting attestation manifest sha256:0f75734e23082185504e7000ff41d4f6db0aa2ba834cfe4ae85f399b6e20303d 0.2s done
+#59 exporting manifest list sha256:d4d02c4f36d70729b2d88245df42863f6d27982434115bd4b722ec736e052fa1 0.1s done
+#59 naming to docker.io/library/edxso-phase2-alert-receiver:latest 0.0s done
+#59 unpacking to docker.io/library/edxso-phase2-alert-receiver:latest 0.1s done
+#59 DONE 0.6s
+
+#60 [db] resolving provenance for metadata file
+#60 DONE 0.0s
+
+#61 [migrate] exporting to image
+#61 exporting layers 0.0s done
+#61 exporting manifest sha256:769f5409006cc902dd154130096c044317aafbe4509a1598180d74f0dbe2f6af done
+#61 exporting config sha256:6c64ff41c85b939219c81d3ea0916afe55aa8663b7b496aec5dc304761f19011 0.0s done
+#61 exporting attestation manifest sha256:033409c421534f80e19e6b2f1238331aefa9af9239fb9e08f940f1382dd5b6f9 0.2s done
+#61 exporting manifest list sha256:f84f849f3678081b67c5917603ae3b8727e45487c4b6d8490c79c928e7c60c82 0.1s done
+#61 naming to docker.io/library/edxso-phase2-migrate:latest 0.0s done
+#61 unpacking to docker.io/library/edxso-phase2-migrate:latest 0.1s done
+#61 DONE 0.6s
+
+#62 [api] exporting to image
+#62 exporting layers 0.0s done
+#62 exporting manifest sha256:2889143990bbe0f4f9dc98730a7f8804d002270374995f29a09cb1aefd5063f3 0.0s done
+#62 exporting config sha256:2a205f2313b686515652a6b751251480ff3116518fece2e3ab269eb50d9ce9d7 0.0s done
+#62 exporting attestation manifest sha256:f3d9bfbcf88f53bb431e2ccb0e8ad581c38e89e16a3eab152bff998ff6a882e4 0.1s done
+#62 exporting manifest list sha256:f04ba2c50d118748fabffc59c213915d7efe0b0f757042e8e986475d360756ac 0.1s done
+#62 naming to docker.io/library/edxso-phase2-api:latest 0.0s done
+#62 unpacking to docker.io/library/edxso-phase2-api:latest 0.1s done
+#62 DONE 0.6s
+
+#63 [redis] resolving provenance for metadata file
+#63 DONE 0.0s
+
+#64 [synthetic] exporting to image
+#64 exporting layers 0.0s done
+#64 exporting manifest sha256:61bf14d315ddf705ba89ebd5166b490482116e6c9d07e7ef15fa5dca931d2280 0.1s done
+#64 exporting config sha256:d299dd3bd50444abce232f80ba569cf5b72419d332b87fa9fee1b0d3f7f03962 0.1s done
+#64 exporting attestation manifest sha256:adecfec654c16ce8033fa26bf752c23c75bf9d6c7affe11c80175a2a6a619990 0.1s done
+#64 exporting manifest list sha256:f178824d45c38f785f468b0e446fe6d28c5822a25a42473f928754dd0bc86899 0.1s done
+#64 naming to docker.io/library/edxso-phase2-synthetic:latest 0.0s done
+#64 unpacking to docker.io/library/edxso-phase2-synthetic:latest 0.1s done
+#64 DONE 0.6s
+
+#53 [alertmanager internal] load build context
+#53 transferring context: 927.62kB 0.1s done
+#53 DONE 0.2s
+
+#52 [prometheus internal] load build context
+#52 transferring context: 724.97kB 0.1s done
+#52 DONE 0.2s
+
+#65 [alertmanager source 2/3] RUN apk add --no-cache git
+#65 CACHED
+
+#66 [alertmanager build 3/3] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/alertmanager ./cmd/alertmanager &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/amtool ./cmd/amtool
+#66 CACHED
+
+#67 [alertmanager stage-2 2/3] COPY --from=build /out/alertmanager /bin/alertmanager
+#67 CACHED
+
+#68 [alertmanager source 3/3] RUN git clone --depth 1 --branch v0.35.1 https://github.com/prometheus/alertmanager.git /src && test "$(git -C /src rev-parse HEAD)" = cc2a702d3833dcdb115465827b2820cdef8a0a38
+#68 CACHED
+
+#69 [alertmanager build 1/3] WORKDIR /src
+#69 CACHED
+
+#70 [alertmanager build 2/3] COPY infra/alertmanager/ui-dist /src/ui/app/dist
+#70 CACHED
+
+#71 [alertmanager stage-2 3/3] COPY --from=build /out/amtool /bin/amtool
+#71 CACHED
+
+#72 [synthetic] resolving provenance for metadata file
+#72 DONE 0.0s
+
+#73 [alertmanager] exporting to image
+#73 exporting layers done
+#73 exporting manifest sha256:08e7de71d34c26810875310c2db801786c12e87b7b67692144472c7e05f08329 done
+#73 exporting config sha256:c52416d086072dc53fda956c7d9f30982200c3d2ac37d393b45a05fb977ca9ae done
+#73 exporting attestation manifest sha256:c1703910caca11fe66947b79a6e6172db799a75832b6a4fce51ff125eb6ca0a9 0.0s done
+#73 exporting manifest list sha256:91fa1a4aedb52d39a374a7f74b951695a6855a91191cb423a48a56703205bdc3 0.0s done
+#73 naming to docker.io/library/edxso-alertmanager:local done
+#73 unpacking to docker.io/library/edxso-alertmanager:local
+#73 unpacking to docker.io/library/edxso-alertmanager:local 0.0s done
+#73 DONE 0.1s
+
+#74 [prometheus build 3/4] RUN apk add --no-cache bash gzip && bash scripts/compress_assets.sh
+#74 CACHED
+
+#75 [prometheus ui 2/6] RUN npm install -g pnpm@11.11.0
+#75 CACHED
+
+#76 [prometheus ui 5/6] WORKDIR /ui
+#76 CACHED
+
+#77 [prometheus build 1/4] WORKDIR /src
+#77 CACHED
+
+#78 [prometheus ui 3/6] COPY --from=source /src/web/ui /ui
+#78 CACHED
+
+#79 [prometheus source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#79 CACHED
+
+#80 [prometheus build 4/4] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/prometheus ./cmd/prometheus &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/promtool ./cmd/promtool
+#80 CACHED
+
+#81 [prometheus stage-3 2/3] COPY --from=build /out/prometheus /bin/prometheus
+#81 CACHED
+
+#82 [prometheus ui 4/6] COPY infra/prometheus/ui-patch/ /ui/
+#82 CACHED
+
+#83 [prometheus ui 6/6] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#83 CACHED
+
+#84 [prometheus build 2/4] COPY --from=ui /ui/static /src/web/ui/static
+#84 CACHED
+
+#65 [prometheus source 2/3] RUN apk add --no-cache git
+#65 CACHED
+
+#85 [prometheus stage-3 3/3] COPY --from=build /out/promtool /bin/promtool
+#85 CACHED
+
+#86 [prometheus] exporting to image
+#86 exporting layers 0.0s done
+#86 exporting manifest sha256:13938e07e3d2db19adee7df6bb07390a91a670de0208b0a5f6fdde91bcf007df 0.0s done
+#86 exporting config sha256:c4624020ec74b36fc0973064627db59d20abc9c50392ca4d9f0021048a15e927 0.0s done
+#86 exporting attestation manifest sha256:9e2eafce3b2433cb56cf35a315a5b0009eac4b1d3e93e01988d949458ff49044 0.0s done
+#86 exporting manifest list sha256:b5295d21e129a335551dbf27270d5461ec90d15fd0e1f4f0834a0417c6c0cc64 0.0s done
+#86 naming to docker.io/library/edxso-prometheus:local done
+#86 unpacking to docker.io/library/edxso-prometheus:local
+#86 unpacking to docker.io/library/edxso-prometheus:local 0.0s done
+#86 DONE 0.3s
+
+#87 [alert-receiver] resolving provenance for metadata file
+#87 DONE 0.1s
+
+#88 [api] resolving provenance for metadata file
+#88 ...
+
+#89 [migrate] resolving provenance for metadata file
+#89 DONE 0.2s
+
+#88 [api] resolving provenance for metadata file
+#88 DONE 0.1s
+
+#90 [worker] resolving provenance for metadata file
+#90 DONE 0.1s
+
+#91 [dashboard] resolving provenance for metadata file
+#91 DONE 0.2s
+
+#92 [alertmanager] resolving provenance for metadata file
+#92 DONE 0.0s
+
+#93 [prometheus] resolving provenance for metadata file
+#93 DONE 0.0s
+ Image edxso-phase2-worker Built 
+ Image edxso-phase2-alert-receiver Built 
+ Image edxso-alertmanager:local Built 
+ Image edxso-phase2-redis Built 
+ Image edxso-prometheus:local Built 
+ Image edxso-phase2-migrate Built 
+ Image edxso-phase2-api Built 
+ Image edxso-phase2-synthetic Built 
+ Image edxso-phase2-dashboard Built 
+ Image edxso-phase2-db Built 
+ Network edxso-phase2_origin Creating 
+ Network edxso-phase2_ops Creating 
+ Network edxso-phase2_private Creating 
+ Network edxso-phase2_frontend Creating 
+ Network edxso-phase2_private Creating 
+ Network edxso-phase2_frontend Creating 
+ Network edxso-phase2_monitor Creating 
+ Network edxso-phase2_ops Creating 
+ Network edxso-phase2_origin Creating 
+ Network edxso-phase2_monitor Creating 
+ Network edxso-phase2_monitor Created 
+ Network edxso-phase2_monitor Created 
+ Container edxso-phase2-prometheus-1 Creating 
+ Container edxso-phase2-alertmanager-1 Creating 
+ Container edxso-phase2-alert-receiver-1 Creating 
+ Network edxso-phase2_private Created 
+ Network edxso-phase2_private Created 
+ Container edxso-phase2-db-1 Creating 
+ Container edxso-phase2-redis-1 Creating 
+ Network edxso-phase2_origin Created 
+ Network edxso-phase2_origin Created 
+ Network edxso-phase2_ops Created 
+ Network edxso-phase2_ops Created 
+ Container edxso-phase2-dashboard-1 Creating 
+ Network edxso-phase2_frontend Created 
+ Network edxso-phase2_frontend Created 
+ Container edxso-phase2-prometheus-1 Created 
+ Container edxso-phase2-alert-receiver-1 Created 
+ Container edxso-phase2-alertmanager-1 Created 
+ Container edxso-phase2-db-1 Created 
+ Container edxso-phase2-migrate-1 Creating 
+ Container edxso-phase2-redis-1 Created 
+ Container edxso-phase2-dashboard-1 Created 
+ Container edxso-phase2-migrate-1 Created 
+ Container edxso-phase2-worker-1 Creating 
+ Container edxso-phase2-api-1 Creating 
+ Container edxso-phase2-worker-1 Created 
+ Container edxso-phase2-api-1 Created 
+ Container edxso-phase2-edge-1 Creating 
+ Container edxso-phase2-edge-1 Created 
+ Container edxso-phase2-synthetic-1 Creating 
+ Container edxso-phase2-synthetic-1 Created 
+ Container edxso-phase2-alert-receiver-1 Starting 
+ Container edxso-phase2-alertmanager-1 Starting 
+ Container edxso-phase2-db-1 Starting 
+ Container edxso-phase2-dashboard-1 Starting 
+ Container edxso-phase2-redis-1 Starting 
+ Container edxso-phase2-prometheus-1 Starting 
+ Container edxso-phase2-alert-receiver-1 Started 
+ Container edxso-phase2-alertmanager-1 Started 
+ Container edxso-phase2-db-1 Started 
+ Container edxso-phase2-db-1 Waiting 
+ Container edxso-phase2-dashboard-1 Started 
+ Container edxso-phase2-redis-1 Started 
+ Container edxso-phase2-prometheus-1 Started 
+ Container edxso-phase2-db-1 Healthy 
+ Container edxso-phase2-migrate-1 Starting 
+ Container edxso-phase2-migrate-1 Started 
+ Container edxso-phase2-migrate-1 Waiting 
+ Container edxso-phase2-migrate-1 Waiting 
+ Container edxso-phase2-migrate-1 Exited 
+ Container edxso-phase2-migrate-1 Exited 
+ Container edxso-phase2-api-1 Starting 
+ Container edxso-phase2-worker-1 Starting 
+ Container edxso-phase2-api-1 Started 
+ Container edxso-phase2-api-1 Waiting 
+ Container edxso-phase2-worker-1 Started 
+ Container edxso-phase2-api-1 Healthy 
+ Container edxso-phase2-edge-1 Starting 
+ Container edxso-phase2-edge-1 Started 
+ Container edxso-phase2-edge-1 Waiting 
+ Container edxso-phase2-migrate-1 Waiting 
+ Container edxso-phase2-migrate-1 Exited 
+ Container edxso-phase2-edge-1 Healthy 
+ Container edxso-phase2-synthetic-1 Starting 
+ Container edxso-phase2-synthetic-1 Started 

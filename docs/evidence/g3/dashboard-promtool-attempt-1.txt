@@ -1,0 +1,6 @@
+Processing test file: /etc/prometheus/alerts.test.yml
+  SUCCESS
+
+Processing test file: /etc/prometheus/dashboard-boundaries.test.yml
+  SUCCESS
+
