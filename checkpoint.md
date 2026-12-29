@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 1 — IN PROGRESS; candidate approved G0 and authorized Phase 1  
+**Current phase:** Phase 1 — technical G1 PASS; candidate approved G0 and authorized Phase 1  
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Implement and verify G1 locally, then obtain the required independent GPT-6.3 Astra High review. Candidate independent verification remains pending.
+**Next action:** Candidate independent verification remains pending. Obtain candidate approval before starting Phase 2.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -40,7 +40,7 @@ Never check off a gate because files merely exist, static code appears plausible
 | Gate | Target window | Initial status | Required verified result | Evidence / commit |
 |---|---|---|---|---|
 | G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approved Phase 1 |
-| G1 | 8–24h | IN PROGRESS | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | Pending |
+| G1 | 8–24h | PASS (technical) | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | GPT-6.3 Astra High PASS on `e93424262742ef54253f479fe11064773068ddfe`; human verification pending |
 | G2 | 24–38h | NOT STARTED | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Pending |
 | G3 | 38–48h | NOT STARTED | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | Pending |
 | G4 | 48–64h | NOT STARTED | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
@@ -241,3 +241,9 @@ Candidate approved G0 and explicitly authorized Phase 1. Independent candidate v
 - GPT-6.3 Astra, High reasoning, reviewed `4289e32c12cd6e5d8ac15055683317d441390ca2` and returned **PARTIAL**. No unresolved Critical, High or Low G1 findings. One Medium finding: a single pending key for generation and one for retry could be replaced by an intervening different submission; an A/B/A sequence following a lost A response could create two billable jobs. Reviewer reproduced distinct keys in the actual frontend handlers with mocked transport; a live duplicate debit was not claimed.
 - Codex remediation in source commit `4f9ec50d1b708b24e8fc103016db867369deb521`: retain bounded unresolved keys separately by normalized generation intent and by retry parent plus normalized intent, clear them on session change, and exercise A/B/A using real local HTTP/DB with the first A response intentionally lost.
 - `docs/evidence/g1/round4-core-final.txt` records that revision and a successful isolated core regression, including both A/B/A scenarios, real worker settlement, credit reconciliation, RLS and session security; the test environment was restored. `round4-browser-attempt-1.txt` records the earlier successful browser run with uncommitted changes. `round4-local-demo.txt` records the local demo rebuild and readiness. Fresh independent GPT-6.3 Astra High review is required before G1 PASS. Candidate independent verification remains PENDING; Phase 2 remains unauthorized.
+
+### Fresh independent G1 reassessment — 2026-12-29 IST
+
+- GPT-6.3 Astra with High reasoning independently reviewed `e93424262742ef54253f479fe11064773068ddfe` and returned **PASS for G1 technical criteria**, with no unresolved Critical, High, Medium or Low G1 findings. The reviewer inspected the official assignment, implementation and supporting evidence without modifying files or rerunning disruptive tests. The A/B/A idempotency finding was considered resolved.
+- Evidence limits: browser checks observe reused keys and one reservation before final settlement for each interleaved case; a separate duplicate-delivery test verifies one result, one settlement and the corresponding 90/0 balance. Pending frontend keys live in page memory and are cleared on session changes; they do not survive a reload. Deliberately aged fixtures were used in long-outage checks.
+- Candidate independent verification is **PENDING**. Phase 2, final submission, and external deployment require the candidate's separate approval. Bot protection, CI security scans, full monitoring and alerts, load testing, and later deliverables are not claimed complete.
