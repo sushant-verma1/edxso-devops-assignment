@@ -7,6 +7,8 @@ docker volume create $cache | Out-Null
 try {
  Write-Output "TIMESTAMP: $([DateTimeOffset]::UtcNow.ToString('o'))"
  Write-Output 'COMMAND: git rev-parse HEAD'; git rev-parse HEAD
+ Write-Output 'COMMAND: docker build dashboard runtime'; docker build -t edxso-dashboard:scan . | Out-Null
+ if($LASTEXITCODE -ne 0){throw 'Dashboard image build failed'}
  Write-Output 'COMMAND: docker build probe'; docker build -t edxso-monitoring-probe:scan -f apps/probe/Dockerfile . | Out-Null
  if($LASTEXITCODE -ne 0){throw 'Probe image build failed'}
  Write-Output 'COMMAND: docker build Prometheus'; docker build -t edxso-prometheus:scan -f infra/prometheus/Dockerfile . | Out-Null
@@ -16,7 +18,7 @@ try {
  $targets=@(
   @{Name='probe';Image='edxso-monitoring-probe:scan'},
   @{Name='prometheus';Image='edxso-prometheus:scan'},
-  @{Name='grafana';Image='grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7'},
+  @{Name='dashboard';Image='edxso-dashboard:scan'},
   @{Name='alertmanager';Image='edxso-alertmanager:scan'})
  $failed=$false
  foreach($target in $targets){

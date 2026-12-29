@@ -1,0 +1,2 @@
+system: SVG and PNG rendered
+security: SVG and PNG rendered

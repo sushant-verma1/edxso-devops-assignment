@@ -32,7 +32,7 @@ function Assert-Image([string]$service,[string]$id){
  Write-Output "IMAGE_ASSERT: $service expected=$id actual=$running"
  if($running -cne $id){throw "Running image differs from scanned image for $service"}
 }
-function Assert-MonitoringImages {foreach($s in @('prometheus','alertmanager','grafana','synthetic','worker','alert-receiver','db','redis','edge')){Assert-Image $s $proofImages[$s]}}
+function Assert-MonitoringImages {foreach($s in @('prometheus','alertmanager','dashboard','synthetic','worker','alert-receiver','db','redis','edge')){Assert-Image $s $proofImages[$s]}}
 
 $legacyWasPresent=!!(docker volume ls -q --filter 'name=^edxso-local_pg_data$')
 function New-Secret {$bytes=New-Object byte[] 32;[Security.Cryptography.RandomNumberGenerator]::Fill($bytes);[Convert]::ToHexString($bytes).ToLowerInvariant()}
@@ -65,9 +65,9 @@ try{
  $null=Wait-Series 'synthetic_runs_total > 0 and synthetic_last_run_success == 1' 180
  if(-not (Ready-Host)){throw 'Baseline API not ready'}
  Write-Output 'COMMAND: hash mounted monitoring configuration and receiver source'
- foreach($file in @('infra/prometheus/prometheus.yml','infra/prometheus/alerts.yml','infra/alerting/alertmanager.yml','infra/alerting/receiver.mjs','infra/grafana/provisioning/datasources/prometheus.yml','infra/grafana/dashboards/operations.json')){if(Test-Path -LiteralPath $file){$hash=Get-FileHash -Algorithm SHA256 -LiteralPath $file;Write-Output "MOUNT_SOURCE_SHA256: $file $($hash.Hash)"}else{throw "Missing monitoring mount source $file"}}
+ foreach($file in @('infra/prometheus/prometheus.yml','infra/prometheus/alerts.yml','infra/alerting/alertmanager.yml','infra/alerting/receiver.mjs','infra/dashboard/server.mjs','infra/dashboard/index.html','infra/dashboard/dashboard.js','infra/dashboard/dashboard.css')){if(Test-Path -LiteralPath $file){$hash=Get-FileHash -Algorithm SHA256 -LiteralPath $file;Write-Output "MOUNT_SOURCE_SHA256: $file $($hash.Hash)"}else{throw "Missing monitoring mount source $file"}}
  Write-Output 'COMMAND: scan actual running images by immutable image ID with the unchanged HIGH,CRITICAL failure threshold'
- foreach($s in @('prometheus','alertmanager','grafana','synthetic','worker','alert-receiver','db','redis','edge','api')){
+ foreach($s in @('prometheus','alertmanager','dashboard','synthetic','worker','alert-receiver','db','redis','edge','api')){
   $container=docker compose @argsCompose ps -q $s
   if(!$container){throw "Missing $s container"}
   $id=docker inspect --format '{{.Image}}' $container
@@ -90,10 +90,12 @@ try{
 
  Write-Output 'COMMAND: verify published ports and anonymous endpoint access'
  docker compose @argsCompose ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
- node -e "Promise.all([fetch('http://127.0.0.1:18446/metrics'),fetch('http://127.0.0.1:18447/api/dashboards/uid/edxso-local-ops')]).then(([a,b])=>{console.log('PRIVATE_ACCESS edge_metrics='+a.status+' grafana_anonymous='+b.status);process.exit(a.status===404 && b.status===401?0:1)}).catch(()=>process.exit(1))"
+ node -e "Promise.all([fetch('http://127.0.0.1:18446/metrics'),fetch('http://127.0.0.1:18447/')]).then(([a,b])=>{console.log('PRIVATE_ACCESS edge_metrics='+a.status+' dashboard_anonymous='+b.status);process.exit(a.status===404 && b.status===401?0:1)}).catch(()=>process.exit(1))"
  if($LASTEXITCODE -ne 0){throw 'Monitoring access control verification failed'}
+ node scripts/monitoring/test-prometheus-dashboard.mjs normal
+ if($LASTEXITCODE -ne 0){throw 'Authenticated dashboard verification failed'}
  Write-Output "BASELINE: browser journey succeeded; api_ready=true; timestamp=$([DateTimeOffset]::UtcNow.ToString('o'))"
- node scripts/monitoring/capture-dashboard.mjs "$EvidenceDir/dashboard-baseline.png"
+ node scripts/monitoring/capture-prometheus-dashboard.mjs "$EvidenceDir/dashboard-baseline.png"
  if($LASTEXITCODE -ne 0){throw 'Baseline screenshot failed'}
  $env:FRONTEND_GENERATE_API_BASE='http://localhost:8000/api'
  Write-Output 'COMMAND: build API frontend with fictional incorrect localhost generation URL'
@@ -135,7 +137,7 @@ try{
  Write-Output ('ALERT_DELIVERY: '+($delivery | ConvertTo-Json -Compress)+"; delivery_seconds=$([Math]::Round($deliveryElapsed,2))")
  Write-Output "ALERT_FIRING_OBSERVED: $($fired.ToString('o')); detection_seconds=$([Math]::Round($elapsed,2)); api_ready=true; synthetic_step=generate"
  if($elapsed -gt 300 -or $deliveryElapsed -gt 300){throw 'Firing or local delivery exceeded five minutes'}
- node scripts/monitoring/capture-dashboard.mjs "$EvidenceDir/alert-firing.png"
+ node scripts/monitoring/capture-prometheus-dashboard.mjs "$EvidenceDir/alert-firing.png"
  if($LASTEXITCODE -ne 0){throw 'Firing screenshot failed'}
  $recoveryStart=[DateTimeOffset]::UtcNow
  $env:FRONTEND_GENERATE_API_BASE='/api';Write-Output 'COMMAND: restore the previously scanned baseline API image by immutable ID'
@@ -159,6 +161,13 @@ try{
  foreach($service in @('api','worker')){docker compose @argsCompose logs --no-color --no-log-prefix $service 2>$null | ForEach-Object {try{$_|ConvertFrom-Json}catch{}} | Where-Object {$_.jobId -eq $jobId} | ForEach-Object {Write-Output ('CORRELATED_EVENT: '+($_ | ConvertTo-Json -Compress))}}
  if(!(Ready-Host)){throw 'Recovered API not healthy'}
  Write-Output "RECOVERY: $([DateTimeOffset]::UtcNow.ToString('o')); synthetic_success=true; alert_resolved=true; api_ready=true"
+ Write-Output 'COMMAND: stop isolated worker to verify missing series is not presented as zero'
+ docker compose @argsCompose stop worker;if($LASTEXITCODE -ne 0){throw 'Could not stop worker for missing-data test'}
+ node scripts/monitoring/test-prometheus-dashboard.mjs missing;if($LASTEXITCODE -ne 0){throw 'Missing-data dashboard test failed'}
+ docker compose @argsCompose up -d --no-deps worker;if($LASTEXITCODE -ne 0){throw 'Worker restart failed'}
+ Assert-Image 'worker' $proofImages['worker']
+ $null=Wait-Series 'up{job="worker"} == 1 and queue_jobs >= 0' 120
+ node scripts/monitoring/test-prometheus-dashboard.mjs normal;if($LASTEXITCODE -ne 0){throw 'Dashboard recovery verification failed'}
  Assert-Image 'api' $proofImages['api']; Assert-MonitoringImages
  Write-Output 'INCIDENT DRILL PASS (behavior only; inspect independent scan gate results)'
 }finally{

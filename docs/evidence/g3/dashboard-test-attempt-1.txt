@@ -1,0 +1,1 @@
+{"scenario":"dashboard_auth_live_refresh","result":"PASS","cards":8,"anonymousStatus":401,"postStatus":405,"queueMatchesPrometheus":true,"refresh":true}

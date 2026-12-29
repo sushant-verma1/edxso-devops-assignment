@@ -21,7 +21,7 @@ flowchart LR
   end
   subgraph ops[Private operations boundary]
     SYN[Browser synthetic]
-    MON[Metrics, dashboard and alerts]
+    MON[Private Prometheus, alerts and authenticated loopback dashboard]
     OP[Operator]
   end
   subgraph build[CI boundary]
@@ -43,4 +43,6 @@ flowchart LR
 
 No client is trusted to supply identity, balance, job status or role. RLS is defense in depth against application query mistakes, not protection from a compromised API credential that can set arbitrary identity. The DB, queue, worker, result records and metrics have no public route. CI receives only scoped ephemeral credentials where required; external publishing is separately approved.
 
-Grafana is currently authenticated and loopback-bound but its image scan remains failing. The proposed alternative in `docs/evidence/g3/monitoring-decision.md` would need a tested authenticated operations boundary before adoption; no alternative access path is currently deployed.
+The original Grafana image failed the vulnerability gate and has been replaced by the candidate-approved Prometheus-backed dashboard. Its authenticated loopback operations boundary is under verification.
+
+Candidate approved the proposed Prometheus-backed dashboard access design on 2026-12-29 UTC. Authentication and private access require the pending real-service tests before they are treated as verified.

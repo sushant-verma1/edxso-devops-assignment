@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {docker,sql,client,until} from './helpers.mjs';
+const c=client();await c('/api/csrf');const email=`failure-${crypto.randomBytes(6).toString('hex')}@example.invalid`;
+assert.equal((await c('/api/auth/register',{method:'POST',body:{email,password:`fixture-${crypto.randomBytes(20).toString('hex')}`}})).status,201);
+const created=await c('/api/generate',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:{prompt:'Fictional controlled failure correlation'}});assert.equal(created.status,202);const id=created.data.id;assert.match(id,/^[0-9a-f-]{36}$/i);
+const events=(service)=>docker('logs','--no-color','--no-log-prefix',service).split(/\r?\n/).flatMap(s=>{try{return [JSON.parse(s)]}catch{return []}}).filter(e=>e.jobId===id);
+await until(()=>events('worker').some(e=>e.event==='job_started'),90000);
+const accepted=events('api').find(e=>e.event==='job_accepted');assert.ok(accepted?.requestId);const started=events('worker').find(e=>e.event==='job_started');assert.ok(started);
+sql(`UPDATE app.jobs SET created_at=now()-interval '16 minutes' WHERE id='${id}'`);
+assert.equal(sql(`BEGIN; SET LOCAL ROLE edxso_worker; SELECT app.worker_recover('${id}',1,'age'); COMMIT;`),'t');
+assert.equal(sql(`SELECT state FROM app.jobs WHERE id='${id}'`),'FAILED');assert.equal(sql(`SELECT state FROM app.reservations WHERE job_id='${id}'`),'RELEASED');
+await until(()=>events('worker').some(e=>e.event==='job_delivery_failed'),90000);
+const failed=events('worker').find(e=>e.event==='job_delivery_failed');console.log(JSON.stringify({scenario:'accepted_job_failure_correlation',result:'PASS',accepted,started,failed,terminalState:'FAILED',reservation:'RELEASED',cause:'isolated fixture aged after worker claim'}));

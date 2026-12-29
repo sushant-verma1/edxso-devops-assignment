@@ -1,4 +1,5 @@
 const base = 'http://127.0.0.1:18446';
+const keepAlive = setTimeout(() => {}, 6000);
 try {
   const htmlResponse = await fetch(base, {signal: AbortSignal.timeout(5000)});
   if (!htmlResponse.ok) throw new Error('frontend_status');
@@ -14,4 +15,4 @@ try {
 } catch (error) {
   console.error(JSON.stringify({event:'bundle_verification_failed',reason:error.message}));
   process.exitCode = 1;
-}
+} finally { clearTimeout(keepAlive); }

@@ -57,26 +57,25 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped
-  grafana:
-    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+  dashboard:
+    build: .
+    user: "1000:1000"
+    command: ["/dashboard/server.mjs"]
     environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set up .env.monitoring}
-      GF_AUTH_ANONYMOUS_ENABLED: "false"
-      GF_USERS_ALLOW_SIGN_UP: "false"
-      GF_SERVER_ROOT_URL: http://localhost:${GRAFANA_PORT:-18432}/
+      MONITORING_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set up .env.monitoring}
     volumes:
-      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
-      - grafana_data:/var/lib/grafana
+      - ./infra/dashboard:/dashboard:ro
     ports: ["127.0.0.1:${GRAFANA_PORT:-18432}:3000"]
     networks: [monitor, ops]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
     restart: unless-stopped
+
 networks:
   monitor:
     internal: true
   ops: {}
 volumes:
   prometheus_data:
-  grafana_data:
   alertmanager_data:
