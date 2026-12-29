@@ -1,0 +1,30 @@
+rule_files: []
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'jobs_terminal{state="failed"}'
+        values: '0 1'
+      - series: 'jobs_terminal{state="succeeded"}'
+        values: '0 1'
+      - series: 'synthetic_runs_total{job="synthetic",instance="probe"}'
+        values: '0 1'
+      - series: 'synthetic_last_run_success{job="synthetic",instance="probe"}'
+        values: '0 1'
+    promql_expr_test:
+      - expr: 'sum(jobs_terminal{state="failed"}) / (sum(jobs_terminal) > 0)'
+        eval_time: 0m
+        exp_samples: []
+      - expr: 'sum(jobs_terminal{state="failed"}) / (sum(jobs_terminal) > 0)'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 0.5
+      - expr: 'synthetic_last_run_success and synthetic_runs_total > 0'
+        eval_time: 0m
+        exp_samples: []
+      - expr: 'synthetic_last_run_success and synthetic_runs_total > 0'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{__name__="synthetic_last_run_success",instance="probe",job="synthetic"}'
+            value: 1

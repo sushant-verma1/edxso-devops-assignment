@@ -41,8 +41,10 @@ jobs:
           node --check scripts/monitoring/test-prometheus-ui.mjs
           node tests/integration/verify-monitoring-bundle.mjs
           node tests/integration/prometheus-age-policy.mjs
+          node tests/integration/dashboard-expressions.mjs
           docker build -t edxso-prometheus:ci -f infra/prometheus/Dockerfile .
           docker run --rm -v "$PWD/infra/prometheus:/etc/prometheus:ro" --entrypoint /bin/promtool edxso-prometheus:ci test rules /etc/prometheus/alerts.test.yml
+          docker run --rm -v "$PWD/infra/prometheus:/etc/prometheus:ro" --entrypoint /bin/promtool edxso-prometheus:ci test rules /etc/prometheus/dashboard-boundaries.test.yml
           bash scripts/security/test-release-gates.sh
           npm run build
       - name: Dependency vulnerability gate

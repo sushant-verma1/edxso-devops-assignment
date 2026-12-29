@@ -8,6 +8,8 @@ $created=$false
 $proofCache='edxso-trivy-'+[guid]::NewGuid().ToString('N').Substring(0,12)
 $proofCacheCreated=$false
 $proofImages=@{}
+$mountHashes=@{}
+$scanGateFailed=$false
 $scanner='aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36'
 function Scan-Image([string]$name,[string]$id){
  if($id -notmatch '^sha256:[a-f0-9]{64}$'){throw "Invalid image ID for $name"}
@@ -23,7 +25,7 @@ function Scan-Image([string]$name,[string]$id){
  $findings=@($data.Results | ForEach-Object {$_.Vulnerabilities} | Where-Object {$_})
  Write-Output "SCAN_RESULT: $name IMAGE_ID=$id exit=$code high_critical=$($findings.Count)"
  if($code -notin @(0,1) -or ($code -eq 1 -and $findings.Count -eq 0) -or ($code -eq 0 -and $findings.Count -gt 0)){throw "Inconsistent scan for $name"}
- if($code -ne 0){Write-Output "RELEASE_GATE_FAILURE: $name; drill is evidence only and does not waive the gate"}
+ if($code -ne 0){$script:scanGateFailed=$true;Write-Output "RELEASE_GATE_FAILURE: $name; drill is evidence only and does not waive the gate"}
 }
 function Assert-Image([string]$service,[string]$id){
  $container=docker compose @argsCompose ps -q $service
@@ -65,7 +67,7 @@ try{
  $null=Wait-Series 'synthetic_runs_total > 0 and synthetic_last_run_success == 1' 180
  if(-not (Ready-Host)){throw 'Baseline API not ready'}
  Write-Output 'COMMAND: hash mounted monitoring configuration and receiver source'
- foreach($file in @('infra/prometheus/prometheus.yml','infra/prometheus/alerts.yml','infra/alerting/alertmanager.yml','infra/alerting/receiver.mjs','infra/dashboard/server.mjs','infra/dashboard/index.html','infra/dashboard/dashboard.js','infra/dashboard/dashboard.css')){if(Test-Path -LiteralPath $file){$hash=Get-FileHash -Algorithm SHA256 -LiteralPath $file;Write-Output "MOUNT_SOURCE_SHA256: $file $($hash.Hash)"}else{throw "Missing monitoring mount source $file"}}
+ foreach($file in @('infra/prometheus/prometheus.yml','infra/prometheus/alerts.yml','infra/alerting/alertmanager.yml','infra/alerting/receiver.mjs','infra/dashboard/server.mjs','infra/dashboard/index.html','infra/dashboard/dashboard.js','infra/dashboard/dashboard.css')){if(Test-Path -LiteralPath $file){$hash=Get-FileHash -Algorithm SHA256 -LiteralPath $file;$mountHashes[$file]=$hash.Hash;Write-Output "MOUNT_SOURCE_SHA256: $file $($hash.Hash)"}else{throw "Missing monitoring mount source $file"}}
  Write-Output 'COMMAND: scan actual running images by immutable image ID with the unchanged HIGH,CRITICAL failure threshold'
  foreach($s in @('prometheus','alertmanager','dashboard','synthetic','worker','alert-receiver','db','redis','edge','api')){
   $container=docker compose @argsCompose ps -q $s
@@ -127,7 +129,7 @@ try{
  $logs=@(docker compose @argsCompose logs --no-color --no-log-prefix synthetic 2>$null | ForEach-Object {try{$_|ConvertFrom-Json}catch{}} | Where-Object {$_.event -eq 'journey_failed' -and $_.step -eq 'generate' -and [DateTimeOffset]$_.time -ge $activation})
  if(!$logs){throw 'No generation-step synthetic failure after deployment'}
  if(!$logs[0].journeyId -or $logs[0].journeyId -notmatch '^[0-9a-f-]{36}$'){throw 'Missing synthetic journey correlation ID'}
- $browserFailures=@(docker compose @argsCompose logs --no-color --no-log-prefix synthetic 2>$null | ForEach-Object {try{$_|ConvertFrom-Json}catch{}} | Where-Object {$_.event -eq 'journey_request_failed' -and $_.journeyId -eq $logs[0].journeyId})
+ $browserFailures=@(docker compose @argsCompose logs --no-color --no-log-prefix synthetic 2>$null | ForEach-Object {try{$_|ConvertFrom-Json}catch{}} | Where-Object {$_.event -eq 'journey_request_failed' -and $_.journeyId -eq $logs[0].journeyId -and $_.step -eq 'generate' -and $_.destination -eq 'other_origin' -and [DateTimeOffset]$_.time -ge $activation})
  if(!$browserFailures){throw 'Missing correlated sanitized browser request failure'}
  Write-Output ('SYNTHETIC_BROWSER_FAILURE: '+($browserFailures[0] | ConvertTo-Json -Compress))
  if(!(Ready-Host)){throw 'API not healthy while alert firing'}
@@ -168,8 +170,15 @@ try{
  Assert-Image 'worker' $proofImages['worker']
  $null=Wait-Series 'up{job="worker"} == 1 and queue_jobs >= 0' 120
  node scripts/monitoring/test-prometheus-dashboard.mjs normal;if($LASTEXITCODE -ne 0){throw 'Dashboard recovery verification failed'}
+ Write-Output 'COMMAND: recreate dashboard and recheck authentication and live data'
+ docker compose @argsCompose up -d --no-deps --force-recreate dashboard;if($LASTEXITCODE -ne 0){throw 'Dashboard restart failed'}
+ Assert-Image 'dashboard' $proofImages['dashboard']
+ node scripts/monitoring/test-prometheus-dashboard.mjs normal;if($LASTEXITCODE -ne 0){throw 'Dashboard restart verification failed'}
+ foreach($file in $mountHashes.Keys){$current=(Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash;if($current -cne $mountHashes[$file]){throw "Mounted source changed during drill: $file"};Write-Output "MOUNT_SOURCE_RECHECK: $file $current"}
  Assert-Image 'api' $proofImages['api']; Assert-MonitoringImages
- Write-Output 'INCIDENT DRILL PASS (behavior only; inspect independent scan gate results)'
+ Write-Output 'INCIDENT DRILL PASS (behavior)'
+ if($scanGateFailed){throw 'Image vulnerability release gate failed'}
+ Write-Output 'ALL SCANNED IMAGE GATES PASS'
 }finally{
  try{if($created){Write-Output "COMMAND: docker compose -p $project down --volumes (only disposable drill resources)";docker compose @argsCompose down --volumes}}
  finally{if($proofCacheCreated){docker volume rm $proofCache | Out-Null};foreach($name in $names){if($null -eq $prior[$name]){Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue}else{[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')}};if($legacyWasPresent -and !(docker volume ls -q --filter 'name=^edxso-local_pg_data$')){throw 'Previously present legacy volume missing'};Write-Output "ENVIRONMENT_RESTORED; LEGACY_VOLUME_PRESENT_AT_START=$legacyWasPresent; PRESERVATION_CHECK=PASS"}

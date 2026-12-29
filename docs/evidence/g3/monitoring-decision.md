@@ -1,6 +1,6 @@
 # G3 monitoring decision: Grafana finding and alternative
 
-Status: **proposal; not approved or deployed**. Recorded 2026-12-29 UTC. The assignment Task 3 explicitly accepts "Prometheus/Grafana, Grafana Cloud, Uptime Kuma, Better Stack or similar" and requires the six metric categories, a working dashboard, at least three actionable alerts, an incident alert within five minutes, and correlated JSON logs. The candidate-approved plan and Phase 3 request specifically chose Grafana, so changing that architecture requires candidate approval.
+Status: **candidate approved the replacement** on 2026-12-29 UTC; implementation and verification are in progress. The assignment Task 3 explicitly accepts "Prometheus/Grafana, Grafana Cloud, Uptime Kuma, Better Stack or similar" and requires the six metric categories, a working dashboard, at least three actionable alerts, an incident alert within five minutes, and correlated JSON logs. The candidate-approved plan and Phase 3 request specifically chose Grafana, so changing that architecture requires candidate approval.
 
 ## Findings and exposure
 
@@ -10,7 +10,7 @@ Grafana binds `127.0.0.1:18432`, disables anonymous access and signup, and its P
 
 The scanner lists fixes in Go 1.27.5 and x/net 0.64.0. Those library fixes do **not** supply Grafana's signature: substituting a locally rebuilt datasource binary failed Grafana's integrity check. Official release metadata reports Grafana `v13.4.1` latest, and the official `prometheus` plugin registry lists `13.3.2` latest (`official-source-check.txt`, `plugin-version-recheck.txt`). The first lookup accidentally used the nonexistent `grafana-prometheus-datasource` registry ID and returned an empty list; the recorded recheck uses the correct `prometheus` ID. No compatible patched vendor-signed release was identified in these checks. No claim is made about unexamined releases.
 
-## Proposed alternative: Prometheus's existing multi-query UI
+## Evaluated alternative: Prometheus's existing multi-query UI
 
 Retain the scanned source-rebuilt Prometheus, Alertmanager, alert receiver and synthetic browser. Replace Grafana with the Prometheus built-in UI, served only through a loopback-bound authenticated operations path. Store the six existing PromQL expressions as a version-controlled saved UI link; preserve status-class grouping and avoid substituting zero for missing time series. Show alert status in the Prometheus alert view. Update the diagram, setup and runbook, and scan every resulting image with the existing unmodified HIGH/CRITICAL gate.
 
@@ -38,3 +38,7 @@ flowchart LR
 ```
 
 The current architecture remains `docs/architecture/system.md`; this proposal does not imply the access path has been implemented or verified.
+
+## Approved implementation under verification
+
+The actual replacement is a small version-controlled dashboard served from `infra/dashboard`, querying the same private Prometheus and Alertmanager path. It provides labeled metrics, units, refresh and alert status with a fixed upstream and authenticated loopback access. It is distinct from the exploratory built-in multi-query screenshot above. The old Grafana image is no longer a Compose service; its historical scanner findings and data volume remain recorded. The current gate status and tests are in `checkpoint.md`.

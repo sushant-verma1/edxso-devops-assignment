@@ -1,0 +1,274 @@
+TIMESTAMP=2026-12-29T15:22:33.6135297+00:00 PROJECT=edxso-test-failure-ba41f6a7c2
+REVISION:
+6f08cd2c8fc7e5628b90fb2d1fa99b23dff4b021
+COMMAND: isolated compose up -d --build
+ Image edxso-test-failure-ba41f6a7c2-worker Building 
+ Image edxso-test-failure-ba41f6a7c2-db Building 
+ Image edxso-test-failure-ba41f6a7c2-redis Building 
+ Image edxso-test-failure-ba41f6a7c2-migrate Building 
+ Image edxso-test-failure-ba41f6a7c2-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.58kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.10kB done
+#2 DONE 0.0s
+
+#3 [db internal] load build definition from Dockerfile
+#3 transferring dockerfile: 539B done
+#3 DONE 0.0s
+
+#4 [redis internal] load build definition from Dockerfile
+#4 transferring dockerfile: 229B done
+#4 DONE 0.0s
+
+#5 [worker internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 DONE 0.0s
+
+#6 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#6 DONE 0.0s
+
+#7 [redis internal] load .dockerignore
+#7 transferring context: 180B done
+#7 DONE 0.0s
+
+#8 [api internal] load build context
+#8 DONE 0.0s
+
+#9 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#9 DONE 0.0s
+
+#10 [api build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#10 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#10 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#10 DONE 0.0s
+
+#11 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#11 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#11 DONE 0.0s
+
+#12 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#12 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#12 DONE 0.0s
+
+#13 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#13 CACHED
+
+#14 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#14 CACHED
+
+#8 [migrate internal] load build context
+#8 transferring context: 1.26kB 0.0s done
+#8 DONE 0.0s
+
+#15 [redis] exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:12500a50decbd6af77d73e01795d95cdd30eb4d2216c5c011cfd22eccbb393a9 0.0s done
+#15 exporting config sha256:d80d7f1a5f8708c3effda6a7b6601a166302e62b1a1a0e246f5d319b3c952bba
+#15 ...
+
+#16 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#16 CACHED
+
+#17 [migrate build 3/8] COPY package*.json ./
+#17 CACHED
+
+#18 [migrate build 5/8] COPY apps ./apps
+#18 CACHED
+
+#19 [migrate build 7/8] RUN npm run build
+#19 CACHED
+
+#20 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#20 CACHED
+
+#21 [migrate build 2/8] WORKDIR /srv/app
+#21 CACHED
+
+#22 [migrate stage-1 3/9] WORKDIR /srv/app
+#22 CACHED
+
+#23 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#23 CACHED
+
+#24 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#24 CACHED
+
+#25 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#25 CACHED
+
+#26 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#26 CACHED
+
+#27 [migrate build 6/8] COPY packages/db ./packages/db
+#27 CACHED
+
+#28 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#28 CACHED
+
+#29 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#29 CACHED
+
+#30 [api stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#30 CACHED
+
+#15 [redis] exporting to image
+#15 exporting config sha256:d80d7f1a5f8708c3effda6a7b6601a166302e62b1a1a0e246f5d319b3c952bba 0.0s done
+#15 exporting attestation manifest sha256:79a21a0a72067a3546388704735f4c17ee2e10c559a3649f5c292034b6f9a3b1 0.1s done
+#15 exporting manifest list sha256:be7aaeed3106e6d685e64ea86cbb9040162d26e28ee98dd40364db6b9b829939
+#15 exporting manifest list sha256:be7aaeed3106e6d685e64ea86cbb9040162d26e28ee98dd40364db6b9b829939 0.0s done
+#15 naming to docker.io/library/edxso-test-failure-ba41f6a7c2-redis:latest 0.0s done
+#15 unpacking to docker.io/library/edxso-test-failure-ba41f6a7c2-redis:latest 0.0s done
+#15 DONE 0.3s
+
+#31 [db] exporting to image
+#31 exporting layers 0.0s done
+#31 exporting manifest sha256:74be65cbaa6001f005ce6f795935146cfbd9113227895620df363583379b4326 0.0s done
+#31 exporting config sha256:348055a28812583b7fbc3513f89ae8c907b94a2c49ae93e9bad2153955199486 0.0s done
+#31 exporting attestation manifest sha256:ca75852dc3604d01d2cff620de6bfd11440df01471b423a28fad513d0b10aeb3 0.1s done
+#31 exporting manifest list sha256:7dc44c62e83c5759bfbea9d17beb568f96340c53ec4feefd78a4ad7b620c2421 0.0s done
+#31 naming to docker.io/library/edxso-test-failure-ba41f6a7c2-db:latest 0.0s done
+#31 unpacking to docker.io/library/edxso-test-failure-ba41f6a7c2-db:latest 0.0s done
+#31 DONE 0.3s
+
+#32 [api] exporting to image
+#32 exporting layers 0.0s done
+#32 exporting manifest sha256:c8acc6c5b9da596388ef167a6ee19ea22cc72344e6caff135792282bb016c076 0.0s done
+#32 exporting config sha256:24cbde3339b73144532cecdea21f4ac1ce6880a5fdcef0c85cd58b0c75955d96 0.0s done
+#32 exporting attestation manifest sha256:f8d0b3ddeb5b709daecd0f35ff60ebb211817bc4e76123f813d88df52a1fbea0 0.0s done
+#32 exporting manifest list sha256:7f8fe7252c5204203f325b05398951f784058722c1b08824adaea9a6d56c76e2 0.0s done
+#32 naming to docker.io/library/edxso-test-failure-ba41f6a7c2-api:latest done
+#32 unpacking to docker.io/library/edxso-test-failure-ba41f6a7c2-api:latest 0.0s done
+#32 DONE 0.3s
+
+#33 [worker] exporting to image
+#33 exporting layers 0.0s done
+#33 exporting manifest sha256:c66ad095b853f2e4272293653d01018b8453e9a520b8b40638e35c36aa74f2f7 0.0s done
+#33 exporting config sha256:cf78462f2637f71e32bf9e5edf01cf1d82737b087ab3440f1fa9fe4cb195ff52 0.0s done
+#33 exporting attestation manifest sha256:559bc3a875d2b3ee2c014c53ad75f6b792f89b7227066d6c5ddf8f3df44a1b03 0.0s done
+#33 exporting manifest list sha256:10721c7627f80997346a43b20712ad728521da79189a9ce7c34d62945e0740ca 0.0s done
+#33 naming to docker.io/library/edxso-test-failure-ba41f6a7c2-worker:latest done
+#33 unpacking to docker.io/library/edxso-test-failure-ba41f6a7c2-worker:latest 0.0s done
+#33 DONE 0.3s
+
+#34 [migrate] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:f7a76c85104c93534297d4844dfffb8d6948381c26405fca63989675e8495c2b 0.0s done
+#34 exporting config sha256:b55085640fa92d3bb0aba4f5c75fe4d51ec14dbab37b570a15aaf906a36ed303 0.0s done
+#34 exporting attestation manifest sha256:5bcf8f630c5a0de88903ba8a953b0f6f5dc8f92bc0a17798d54c8d7936ddc1db 0.0s done
+#34 exporting manifest list sha256:a9286a5c4cf591766ab0cebf778f7a297237b1f9ef2adef859bd98aedd5d85fb 0.0s done
+#34 naming to docker.io/library/edxso-test-failure-ba41f6a7c2-migrate:latest 0.0s done
+#34 unpacking to docker.io/library/edxso-test-failure-ba41f6a7c2-migrate:latest 0.0s done
+#34 DONE 0.4s
+
+#35 [db] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [redis] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [api] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#39 [worker] resolving provenance for metadata file
+#39 DONE 0.1s
+ Image edxso-test-failure-ba41f6a7c2-db Built 
+ Image edxso-test-failure-ba41f6a7c2-migrate Built 
+ Image edxso-test-failure-ba41f6a7c2-worker Built 
+ Image edxso-test-failure-ba41f6a7c2-api Built 
+ Image edxso-test-failure-ba41f6a7c2-redis Built 
+ Volume edxso-test-failure-ba41f6a7c2_pg_data Creating 
+ Network edxso-test-failure-ba41f6a7c2_origin Creating 
+ Volume edxso-test-failure-ba41f6a7c2_pg_data Creating 
+ Network edxso-test-failure-ba41f6a7c2_origin Creating 
+ Network edxso-test-failure-ba41f6a7c2_private Creating 
+ Network edxso-test-failure-ba41f6a7c2_private Creating 
+ Network edxso-test-failure-ba41f6a7c2_frontend Creating 
+ Network edxso-test-failure-ba41f6a7c2_frontend Creating 
+ Volume edxso-test-failure-ba41f6a7c2_redis_data Creating 
+ Volume edxso-test-failure-ba41f6a7c2_redis_data Creating 
+ Volume edxso-test-failure-ba41f6a7c2_redis_data Created 
+ Volume edxso-test-failure-ba41f6a7c2_redis_data Created 
+ Volume edxso-test-failure-ba41f6a7c2_pg_data Created 
+ Volume edxso-test-failure-ba41f6a7c2_pg_data Created 
+ Network edxso-test-failure-ba41f6a7c2_origin Created 
+ Network edxso-test-failure-ba41f6a7c2_origin Created 
+ Network edxso-test-failure-ba41f6a7c2_private Created 
+ Network edxso-test-failure-ba41f6a7c2_private Created 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Creating 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Creating 
+ Network edxso-test-failure-ba41f6a7c2_frontend Created 
+ Network edxso-test-failure-ba41f6a7c2_frontend Created 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Created 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Created 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Creating 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Created 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Creating 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Creating 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Created 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Created 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Creating 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Created 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Starting 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Starting 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Started 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Started 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Waiting 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Healthy 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Starting 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Started 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Waiting 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Waiting 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Exited 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Starting 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Exited 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Starting 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Started 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Started 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Waiting 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Healthy 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Starting 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Started 
+EDGE_HEALTHY=true
+COMMAND: failure-correlation.mjs
+{"scenario":"accepted_job_failure_correlation","result":"PASS","accepted":{"time":"2026-12-29T15:22:59.792Z","service":"api","event":"job_accepted","requestId":"6e25c099-e20d-4686-8ecd-43e3dc1cd2e8","jobId":"01096b5c-e369-4bb5-b053-4c230665bf3e"},"started":{"time":"2026-12-29T15:23:00.435Z","service":"worker","event":"job_started","jobId":"01096b5c-e369-4bb5-b053-4c230665bf3e","generation":1,"fence":"1"},"failed":{"time":"2026-12-29T15:23:30.440Z","service":"worker","event":"job_delivery_failed","jobId":"01096b5c-e369-4bb5-b053-4c230665bf3e","code":"LEASE_LOST"},"terminalState":"FAILED","reservation":"RELEASED","cause":"isolated fixture aged after worker claim"}
+COMMAND: docker compose -p edxso-test-failure-ba41f6a7c2 down --volumes (isolated fixture only)
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Stopping 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Stopping 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Stopping 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Stopped 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Removing 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Stopped 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Removing 
+ Container edxso-test-failure-ba41f6a7c2-worker-1 Removed 
+ Container edxso-test-failure-ba41f6a7c2-redis-1 Removed 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Stopped 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Removing 
+ Container edxso-test-failure-ba41f6a7c2-edge-1 Removed 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Stopping 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Stopped 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Removing 
+ Container edxso-test-failure-ba41f6a7c2-api-1 Removed 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Stopping 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Stopped 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Removing 
+ Container edxso-test-failure-ba41f6a7c2-migrate-1 Removed 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Stopping 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Stopped 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Removing 
+ Container edxso-test-failure-ba41f6a7c2-db-1 Removed 
+ Volume edxso-test-failure-ba41f6a7c2_pg_data Removing 
+ Network edxso-test-failure-ba41f6a7c2_origin Removing 
+ Network edxso-test-failure-ba41f6a7c2_frontend Removing 
+ Volume edxso-test-failure-ba41f6a7c2_redis_data Removing 
+ Network edxso-test-failure-ba41f6a7c2_private Removing 
+ Volume edxso-test-failure-ba41f6a7c2_pg_data Removed 
+ Volume edxso-test-failure-ba41f6a7c2_redis_data Removed 
+ Network edxso-test-failure-ba41f6a7c2_origin Removed 
+ Network edxso-test-failure-ba41f6a7c2_frontend Removed 
+ Network edxso-test-failure-ba41f6a7c2_private Removed 
+LEGACY_VOLUME_PRESENT_AT_START=True PRESERVATION_CHECK=PASS

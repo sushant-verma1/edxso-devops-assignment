@@ -1,0 +1,1 @@
+{"scenario":"sanitized_csp_block_detection_fixture","result":"PASS"}
