@@ -303,3 +303,4 @@
 2914a646a8c3bcf28518054c816ad7539a88977b:docs/evidence/g5/gitleaks-exceptions.json:sourcegraph-access-token:1356
 3955bfb9f0b846026f198c0cc0b9cba19f8ec06f:docs/evidence/g5/independent-assessment-6.md:generic-api-key:7
 bcadfc34da410bed9c0056bbf422a7011b7e7c54:docs/evidence/g5/gitleaks-assessment-6-false-positive.txt:generic-api-key:1
+989039f22b13e195e1119a9fe41c62d291982f0c:docs/evidence/g5/independent-assessment-7.md:generic-api-key:7
