@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** TBD by candidate  
 **Submission deadline (IST):** Receipt + 72h, TBD  
-**Current phase:** Phase 4 — provisionally authorized and IN PROGRESS; G3 remains formally BLOCKED pending actual post-expiry verification and fresh review
+**Current phase:** Phase 4 — local technical assessment PASS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action:** Execute isolated 50-user baseline, measure queue/drain and credit correctness, tune from evidence, repeat comparable load and resilience/security regressions. At or after 2026-12-30T18:29:25.212Z perform the actual uncached package-age check and fresh G3 review. G4 cannot pass until G3 resolves and its own GPT-6.3 Astra High review passes; Phase 5 requires candidate approval.
+**Next action:** At or after 2026-12-30T18:29:25.212Z run the actual uncached package-age check and obtain a fresh GPT-6.3 Astra High G3 review. Then reassess the G4 dependency before formal approval. Local G4 measurements/regressions and independent technical review are complete. Candidate verification, hosted CI and branch protection remain pending; Phase 5 requires candidate approval.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -43,7 +43,7 @@ Never check off a gate because files merely exist, static code appears plausible
 | G1 | 8–24h | PASS (technical) | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | GPT-6.3 Astra High PASS on `e93424262742ef54253f479fe11064773068ddfe`; human verification pending |
 | G2 | 24–38h | PASS (technical) | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Independent GPT-6.3 Astra High PASS on `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb`; human verification pending |
 | G3 | 38–48h | BLOCKED (local technical review PASS) | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | GPT-6.3 Astra High local technical PASS on `222418a` plus `d2e7c12`; the reviewer identified an actual post-expiry dependency-policy check still required. Fresh review after that finding remains pending. |
-| G4 | 48–64h | IN PROGRESS (provisional) | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | Pending |
+| G4 | 48–64h | BLOCKED (local technical review PASS) | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | GPT-6.3 Astra High local technical PASS on999317f; formal approval blocked until G3 resolves. |
 | G5 | 64–72h | NOT STARTED | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
 
 ## Verification checklist
@@ -354,3 +354,5 @@ The candidate accepted G3 local technical review and explicitly authorized provi
 - The complete `phase4` regression group passed at concurrency ten with real PostgreSQL/Redis and 30-second work (`docs/evidence/g4/regression-attempt-1.txt`), including credits/concurrency, idempotency, Redis/DB outage, stale lease, repeated crash/release, outbox/duplicate delivery, RBAC/RLS, browser response/network, edge and logging checks. The regular local stack is being restored; independent G4 review remains pending. G3 and G4 remain formally blocked by the outstanding G3 verification condition.
 
 - Independent GPT-6.3 Astra High G4 assessment of55cf9ef returned PARTIAL locally and BLOCKED formally. It confirmed measured results and no retained Critical/High issue, but requested reproducible log-capture commands, analyzer resource extraction, precise hash/label documentation, finite-burst jobs/s and tested attack-surface links. These test/documentation corrections are implemented and existing metrics/resources/events reproduced exactly; a fresh independent reassessment remains required.
+
+- Fresh independent GPT-6.3 Astra High reassessment returned **G4 local technical PASS; formal G4 BLOCKED**, with no unresolved Critical/High/Medium local technical finding. It independently reproduced both comparison sections and verified 47 regression passes; submission p95 regression and original baseline-session evidence limitations remain disclosed. Two Low evidence links were corrected inea8e36e and this next-action record synchronized. A focused independent readback of these records is pending. G3 actual post-expiry verification/review remains mandatory, candidate verification is PENDING, and Phase5/submission remain unauthorized.

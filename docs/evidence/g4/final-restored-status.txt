@@ -1,0 +1,15 @@
+UTC=2026-12-29T16:43:47.2244943+00:00
+SERVICE          STATUS                   PORTS
+alert-receiver   Up 4 minutes             
+alertmanager     Up 4 minutes             9093/tcp
+api              Up 4 minutes (healthy)   
+dashboard        Up 4 minutes             127.0.0.1:18432->3000/tcp
+db               Up 5 minutes (healthy)   5432/tcp
+edge             Up 4 minutes (healthy)   127.0.0.1:18431->8080/tcp
+prometheus       Up 4 minutes             9090/tcp
+redis            Up 4 minutes (healthy)   6379/tcp
+synthetic        Up 4 minutes             
+worker           Up 4 minutes (healthy)   
+{"time":"2026-12-29T16:42:36.520Z","service":"synthetic","event":"journey_succeeded","journeyId":"23323965-d9b7-417e-979f-29168a72a440","jobId":"f6761597-6380-4529-a576-863b5180a443","requestId":"1de432a9-b8d1-4be4-ac21-0edf66d0fdfc"}
+{"time":"2026-12-29T16:43:32.176Z","service":"synthetic","event":"journey_succeeded","journeyId":"ac31eaa0-34a6-47ec-8dc0-728f4fb0a4f7","jobId":"121954f0-8f1d-4c17-bcda-7efd0c87d1fa","requestId":"a07532b3-288f-4165-a7e8-83c955f83030"}
+edxso-local_pg_data
