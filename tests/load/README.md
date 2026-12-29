@@ -15,12 +15,17 @@ Baseline and tuned measured iteration bodies have identical SHA-256 hashes; the 
 Example invocations from the repository root (use a new evidence directory for each run):
 
 ```powershell
-./tests/load/run-load.ps1 -Concurrency 2 -EvidenceDir docs/evidence/private/g4/new-baseline
-./tests/load/run-load.ps1 -Concurrency 10 -EvidenceDir docs/evidence/private/g4/new-tuned
+# PowerShell 7: use fresh directories and retain all command/sample streams.
+New-Item -ItemType Directory -Force docs/evidence/private/g4/new-baseline | Out-Null
+./tests/load/run-load.ps1 -Concurrency 2 -EvidenceDir docs/evidence/private/g4/new-baseline *>&1 | Tee-Object docs/evidence/private/g4/new-baseline/run.txt
+New-Item -ItemType Directory -Force docs/evidence/private/g4/new-tuned | Out-Null
+./tests/load/run-load.ps1 -Concurrency 10 -EvidenceDir docs/evidence/private/g4/new-tuned *>&1 | Tee-Object docs/evidence/private/g4/new-tuned/run.txt
 ./tests/integration/run-isolated.ps1 -Group phase4 -Concurrency 10
 python tests/load/analyze.py docs/evidence/private/g4/new-baseline docs/evidence/private/g4/new-tuned docs/evidence/private/g4/new-report
 ```
 
-The analyzer requires Python with Matplotlib. During the original baseline a separate read-only supplemental collector and sanitized log followers preserved detail before cleanup; `docs/evidence/g4/capture-detail.ps1` records that collector. The updated load runner captures that detail directly, and the tuned run also used the supplemental collector to match diagnostic sampling. The baseline run's `IMAGE api` label was changed to `IMAGE application` in retained output to avoid a false-positive generic-key match on its public image digest; the digest bytes are unchanged.
+The analyzer requires Python with Matplotlib. During the original baseline a separate read-only supplemental collector and sanitized log followers preserved detail before cleanup; `docs/evidence/g4/capture-detail.ps1` records that collector. The updated load runner captures that detail directly, and the tuned run also used the supplemental collector to match diagnostic sampling. Both retained run logs' `IMAGE api` labels was changed to `IMAGE application` in retained output to avoid a false-positive generic-key match on its public image digest; the digest bytes are unchanged.
 
 The scripts keep disposable image tags for provenance but delete only their own containers, networks and volumes. Do not prune unrelated images or remove the preserved legacy database volume. Restore the ordinary monitoring stack using the README command after tests. G4 remains provisional until G3 and the independent G4 review pass.
+
+Verify the original measured job-iteration source equivalence with `python tests/load/verify-equivalence.py f7b41af c89b005`. It loads the two committed workload files, normalizes line endings, extracts the text between `export default function` and `export function handleSummary`, strips surrounding whitespace and compares SHA-256. This is a measured-iteration equality claim, not whole-script equality: setup credentials and summary handling changed. Raw full-file checksums in run.txt retain actual file-byte provenance.

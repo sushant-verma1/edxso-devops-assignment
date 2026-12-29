@@ -1,0 +1,4 @@
+COMMAND: python tests/load/verify-equivalence.py f7b41af c89b005
+RESULT: measured iteration SHA-256 matches
+COMMAND: python tests/load/analyze.py docs/evidence/g4/baseline docs/evidence/g4/tuned docs/evidence/private/g4/reproduced-report
+RESULT: all existing reported metric, resource and event fields reproduced exactly; finite-burst completion rates added.

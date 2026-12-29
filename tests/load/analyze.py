@@ -27,8 +27,11 @@ def load(path):
  codes={}
  for e in requests.values():
   if e.get('route')=='/api/generate':codes[str(e['status'])]=codes.get(str(e['status']),0)+1
+ resources={}
+ for service,cpu,mem,unit in re.findall(r'-(api|worker|db)-1 CPU=([0-9.]+)% MEM=([0-9.]+)(KiB|MiB|GiB)',text):
+  memory=float(mem)*{'KiB':1/1024,'MiB':1,'GiB':1024}[unit];r=resources.setdefault(service,{'sampled_cpu_peak_percent':0,'sampled_memory_peak_mib':0});r['sampled_cpu_peak_percent']=max(r['sampled_cpu_peak_percent'],float(cpu));r['sampled_memory_peak_mib']=max(r['sampled_memory_peak_mib'],memory)
  metrics={k:summary['metrics'][k].get('values',{}) for k in ['submission_ms','completion_ms','accepted_jobs','completed_jobs','http_req_failed','http_reqs','checks']}
- return {'metrics':metrics,'db':detail,'sampled_queue_peak':max(s['queued'] for s in samples),'sampled_running_peak':max(s['running'] for s in samples),'distinct_accepted_jobs':len(accepts),'acceptance_events':sum(e.get('event')=='job_accepted' for e in api),'generate_status_counts':codes,'initial_request_window_seconds':max(e for _,e in intervals)-min(s for s,_ in intervals),'estimated_initial_request_overlap':peak,'acceptance_to_worker_start_max_seconds':max(waits),'samples':samples}
+ return {'sampled_resources':resources,'finite_burst_completion_jobs_per_second':detail['succeeded']/detail['db_drain_seconds'],'metrics':metrics,'db':detail,'sampled_queue_peak':max(s['queued'] for s in samples),'sampled_running_peak':max(s['running'] for s in samples),'distinct_accepted_jobs':len(accepts),'acceptance_events':sum(e.get('event')=='job_accepted' for e in api),'generate_status_counts':codes,'initial_request_window_seconds':max(e for _,e in intervals)-min(s for s,_ in intervals),'estimated_initial_request_overlap':peak,'acceptance_to_worker_start_max_seconds':max(waits),'samples':samples}
 
 if __name__=='__main__':
  import sys

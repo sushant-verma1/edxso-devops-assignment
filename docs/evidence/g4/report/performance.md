@@ -48,3 +48,7 @@ Peaks include fixture setup, including password hashing; they are not steady-sta
 | api | 98.13 | 107.97 | 41.29 | 32.17 |
 | worker | 26.42 | 22.87 | 54.42 | 34.36 |
 | db | 17.50 | 11.38 | 67.36 | 77.26 |
+
+The finite-burst completion rates, calculated as 50 completed jobs divided by the exact DB drain, were 0.0666 jobs/s (two slots) and 0.3323 jobs/s (ten slots). These are average drain rates for this finite workload, not sustained arrival capacity or the mixed HTTP request rate.
+
+Evidence privacy qualification: the sanitization and no-leak claims describe observed agent actions and retained artifacts. Those artifacts cannot independently establish every transient copy or display; the initial private full-summary issue remains disclosed.
