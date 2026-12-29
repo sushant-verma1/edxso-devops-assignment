@@ -38,7 +38,7 @@ flowchart LR
   W --> MON
   SYN --> MON
   OP --> MON
-  CI -. signed-off artifacts .-> app
+  CI -. checks source; no deployment .-> app
 ```
 
 No client is trusted to supply identity, balance, job status or role. RLS is defense in depth against application query mistakes, not protection from a compromised API credential that can set arbitrary identity. The DB, queue, worker, result records and metrics have no public route. CI receives only scoped ephemeral credentials where required; external publishing is separately approved.
