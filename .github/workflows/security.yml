@@ -76,7 +76,7 @@ jobs:
           [[ -n "$TESTED_API_IMAGE_ID" && "$tested_id" == "$TESTED_API_IMAGE_ID" ]] || { echo 'Tested API image changed before scanning'; exit 1; }
           docker tag "$tested_api" edxso-release-candidate:ci
           [[ "$(docker image inspect --format '{{.Id}}' edxso-release-candidate:ci)" == "$tested_id" ]] || { echo 'Scan image differs from tested API image'; exit 1; }
-          echo "SCANNED_API_IMAGE_ID=$tested_id"
+          echo "BOUND_API_IMAGE_ID=$tested_id"
           docker tag edxso-release-candidate:ci edxso-dashboard:ci
           docker build -t edxso-postgres:ci -f infra/postgres/Dockerfile .
           docker build -t edxso-redis:ci -f infra/redis/Dockerfile .
@@ -84,10 +84,11 @@ jobs:
           docker build -t edxso-alertmanager:ci -f infra/alertmanager/Dockerfile .
           docker run --rm -v "$PWD/infra/alerting:/etc/alertmanager:ro" --entrypoint /bin/amtool edxso-alertmanager:ci check-config /etc/alertmanager/alertmanager.yml
           docker pull owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
-          for image in edxso-release-candidate:ci edxso-postgres:ci edxso-redis:ci edxso-probe:ci edxso-prometheus:ci edxso-alertmanager:ci edxso-dashboard:ci owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; do
+          for image in "$TESTED_API_IMAGE_ID" edxso-postgres:ci edxso-redis:ci edxso-probe:ci edxso-prometheus:ci edxso-alertmanager:ci edxso-dashboard:ci owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; do
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/edxso-trivy-cache:/root/.cache/ \
               aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-              image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$image"
+              image --image-src docker --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$image"
+            if [[ "$image" == "$TESTED_API_IMAGE_ID" ]]; then echo "SCANNED_TESTED_API_IMAGE_ID=$image"; fi
           done
   release-gate:
     runs-on: ubuntu-latest

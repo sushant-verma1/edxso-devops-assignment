@@ -8,6 +8,16 @@ const browser = await chromium.launch({headless:true, ...(process.env.BROWSER_EX
 try {
   const page = await browser.newPage();
   const destinations = new Set();
+  page.on('console', message => {
+    if (message.type() === 'error' && /content security policy/i.test(message.text())) {
+      console.error(JSON.stringify({event:'browser_content_security_policy_violation'}));
+    }
+  });
+  page.on('requestfailed', request => {
+    if (new URL(request.url()).pathname === '/api/generate') {
+      console.error(JSON.stringify({event:'generation_request_failed'}));
+    }
+  });
   page.on('request', request => destinations.add(new URL(request.url()).origin));
   await page.goto(base);
   await page.getByLabel('Email').fill(`origin-${crypto.randomBytes(6).toString('hex')}@example.invalid`);

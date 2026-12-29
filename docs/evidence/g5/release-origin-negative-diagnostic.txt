@@ -1,0 +1,12 @@
+Negative fixture invocation: set FRONTEND_GENERATE_API_BASE=http://localhost:8000/api, then run tests/integration/run-isolated.ps1 -Group surface -Concurrency 10 against its disposable project.
+Negative image ID: sha256:bbfcb5602f5675d62258c5f14d7370fb466df3d1ca52df523784f5f9181ed366. A separate image inspection confirmed the deliberately incorrect URL in the built JavaScript.
+Browser diagnostics record CSP violation events without printing URLs or tokens. The generation request was not observed within 30 seconds and the check rejected the bundle. This correlation does not identify the blocked URL from the sanitized diagnostic alone.
+TIMESTAMP: 2026-12-30T00:15:41.5248926+05:30
+PROJECT: edxso-test-surface-c6786618d4; ORIGIN: http://localhost:18441; GROUP: surface; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: node tests/integration/release-origin.mjs
+{"event":"browser_content_security_policy_violation"}
+{"event":"browser_content_security_policy_violation"}
+page.waitForRequest: Timeout 30000ms exceeded while waiting for event "request"
+ENVIRONMENT_RESTORED PASS
+     | Test failed: release-origin.mjs
+MISCONFIGURED_BUNDLE_REJECTED=PASS

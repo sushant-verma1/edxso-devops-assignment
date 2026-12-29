@@ -1,0 +1,4 @@
+2026-12-29T18:40:07Z	INFO	[vulndb] Need to update DB
+2026-12-29T18:40:07Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-29T18:40:07Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-29T18:40:23Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from mirror.gcr.io/aquasec/trivy-db:2: oci download error: download error: failed to download /tmp/trivy-3627602819/oci-download-3210959223/db.tar.gz: write /root/.cache/trivy/db/trivy.db: no space left on device
