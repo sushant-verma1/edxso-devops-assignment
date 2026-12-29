@@ -1,7 +1,9 @@
 name: edxso-local
 services:
   db:
-    image: postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    build:
+      context: .
+      dockerfile: infra/postgres/Dockerfile
     environment:
       POSTGRES_USER: migration_owner
       POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Set DB_OWNER_PASSWORD in .env}
@@ -15,7 +17,9 @@ services:
       timeout: 3s
       retries: 20
   redis:
-    image: redis:8.2.13-bookworm@sha256:af882a19a8c1a631440473ac3442aa399d0c3440a8f2634e74f3e8926d8038a8
+    build:
+      context: .
+      dockerfile: infra/redis/Dockerfile
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     networks: [private]
     volumes:
@@ -58,7 +62,7 @@ services:
       timeout: 5s
       retries: 3
   edge:
-    image: owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts@sha256:c304e1dcd7f64a910090df174f05cac7db7ecdd53d7571d4d59589353f8e3f0f
+    image: owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
     environment:
       BACKEND: http://api:8080
       MODSEC_RULE_ENGINE: "On"

@@ -1,0 +1,270 @@
+TIMESTAMP: 2026-12-29T17:02:16.5566008+05:30
+PROJECT: edxso-test-surface-fbeaed6dc2; ORIGIN: http://localhost:18441; GROUP: surface; SIMULATION_SECONDS=30; WORKER_CONCURRENCY=10
+COMMAND: git rev-parse HEAD
+014df020905c6c011798f7cdc0d10473847469dd
+COMMAND: git status --short
+?? docs/evidence/g2/core-final.txt
+?? docs/evidence/g2/durable-final.txt
+?? docs/evidence/g2/edge-final.txt
+?? docs/evidence/g2/gitleaks-history-final.txt
+?? docs/evidence/g2/image-postgres-scan.json
+?? docs/evidence/g2/image-redis-scan.json
+?? docs/evidence/g2/image-waf-scan.json
+?? docs/evidence/g2/surface-final.txt
+?? docs/evidence/g2/trivy-final.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: docker compose -p edxso-test-surface-fbeaed6dc2 up -d --build
+ Image edxso-test-surface-fbeaed6dc2-worker Building 
+ Image edxso-test-surface-fbeaed6dc2-migrate Building 
+ Image edxso-test-surface-fbeaed6dc2-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#3 DONE 0.0s
+
+#4 [api internal] load .dockerignore
+#4 transferring context: 180B 0.0s done
+#4 DONE 0.0s
+
+#5 [worker build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 906B 0.0s done
+#6 DONE 0.0s
+
+#7 [worker build 2/8] WORKDIR /srv/app
+#7 CACHED
+
+#8 [worker stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#8 CACHED
+
+#9 [worker build 3/8] COPY package*.json ./
+#9 CACHED
+
+#10 [worker stage-1 3/9] WORKDIR /srv/app
+#10 CACHED
+
+#11 [worker build 5/8] COPY apps ./apps
+#11 CACHED
+
+#12 [worker stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#12 CACHED
+
+#13 [worker build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#13 CACHED
+
+#14 [worker stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#14 CACHED
+
+#15 [worker stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#15 CACHED
+
+#16 [worker build 7/8] RUN npm run build
+#16 CACHED
+
+#17 [worker stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#17 CACHED
+
+#18 [worker build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#18 CACHED
+
+#19 [worker stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#19 CACHED
+
+#20 [worker build 6/8] COPY packages/db ./packages/db
+#20 CACHED
+
+#21 [worker stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#21 CACHED
+
+#8 [migrate stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#8 CACHED
+
+#14 [migrate stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#14 CACHED
+
+#12 [migrate stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#12 CACHED
+
+#11 [migrate build 5/8] COPY apps ./apps
+#11 CACHED
+
+#16 [migrate build 7/8] RUN npm run build
+#16 CACHED
+
+#13 [migrate build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#13 CACHED
+
+#20 [migrate build 6/8] COPY packages/db ./packages/db
+#20 CACHED
+
+#10 [migrate stage-1 3/9] WORKDIR /srv/app
+#10 CACHED
+
+#17 [migrate stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#17 CACHED
+
+#9 [migrate build 3/8] COPY package*.json ./
+#9 CACHED
+
+#7 [migrate build 2/8] WORKDIR /srv/app
+#7 CACHED
+
+#19 [migrate stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#19 CACHED
+
+#15 [migrate stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#15 CACHED
+
+#18 [migrate build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#18 CACHED
+
+#22 [worker] exporting to image
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:fd63a8fcee93aba523b599e16f2f74a664e20ece0c4cd86947c3738cb11ba7f6 0.0s done
+#22 exporting config sha256:44dc52e1e99351c3822568c06a396dc12a3cf8e1c14eb9f2993a76da6e8772c5 0.1s done
+#22 exporting attestation manifest sha256:9731a601ad31e34f94e1308d249910297c13855d76b5bc3c9ce434d50cf5c31b 0.1s done
+#22 exporting manifest list sha256:aeefdd1b29ae7161f3384ccb35cdc4facde9636286f04ba0ed6e4de4f415080a
+#22 exporting manifest list sha256:aeefdd1b29ae7161f3384ccb35cdc4facde9636286f04ba0ed6e4de4f415080a 0.0s done
+#22 naming to docker.io/library/edxso-test-surface-fbeaed6dc2-worker:latest 0.0s done
+#22 unpacking to docker.io/library/edxso-test-surface-fbeaed6dc2-worker:latest 0.0s done
+#22 DONE 0.4s
+
+#23 [api] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:9b9319b1991df37bc91bfd13fadf70108015431939359aeccc7e48685600ddf3 0.0s done
+#23 exporting config sha256:70203bc7af463519257037d73346545163ed0dbc73b44b0b8255a0515324d955 0.1s done
+#23 exporting attestation manifest sha256:57eb2bdbc7c921c20d49a9d9aa56b946fd90821d1ea1de7c70615a58289f4120 0.1s done
+#23 exporting manifest list sha256:eb8bc82d824c7e2c425d879cae53cea9723c8d829e864a3b97a1f2a2308f2320 0.0s done
+#23 naming to docker.io/library/edxso-test-surface-fbeaed6dc2-api:latest done
+#23 unpacking to docker.io/library/edxso-test-surface-fbeaed6dc2-api:latest 0.0s done
+#23 DONE 0.4s
+
+#24 [migrate] exporting to image
+#24 exporting layers 0.0s done
+#24 exporting manifest sha256:d3e002fcf390f4844040ad332ab742abbac640045e5392ce06b385abdd26e737 0.0s done
+#24 exporting config sha256:9ae15d6cf6c16a89a0d7565f0c4ddf098680571b2e35bf00ae887a03afa5040e 0.1s done
+#24 exporting attestation manifest sha256:b06233d0e2de34e696f6e5c9926730e4380aeeca925f7c7d23df42a4dcdea754 0.1s done
+#24 exporting manifest list sha256:fd47766ade5b4ea61a73b234561e2a9cad113c1ebdcb838323bc092a9e4a40f4 0.0s done
+#24 naming to docker.io/library/edxso-test-surface-fbeaed6dc2-migrate:latest 0.0s done
+#24 unpacking to docker.io/library/edxso-test-surface-fbeaed6dc2-migrate:latest 0.0s done
+#24 DONE 0.4s
+
+#25 [worker] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [api] resolving provenance for metadata file
+#26 DONE 0.1s
+
+#27 [migrate] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image edxso-test-surface-fbeaed6dc2-api Built 
+ Image edxso-test-surface-fbeaed6dc2-migrate Built 
+ Image edxso-test-surface-fbeaed6dc2-worker Built 
+ Network edxso-test-surface-fbeaed6dc2_frontend Creating 
+ Network edxso-test-surface-fbeaed6dc2_origin Creating 
+ Network edxso-test-surface-fbeaed6dc2_origin Creating 
+ Network edxso-test-surface-fbeaed6dc2_frontend Creating 
+ Network edxso-test-surface-fbeaed6dc2_private Creating 
+ Network edxso-test-surface-fbeaed6dc2_private Creating 
+ Volume edxso-test-surface-fbeaed6dc2_pg_data Creating 
+ Volume edxso-test-surface-fbeaed6dc2_pg_data Creating 
+ Volume edxso-test-surface-fbeaed6dc2_redis_data Creating 
+ Volume edxso-test-surface-fbeaed6dc2_redis_data Creating 
+ Volume edxso-test-surface-fbeaed6dc2_pg_data Created 
+ Volume edxso-test-surface-fbeaed6dc2_pg_data Created 
+ Volume edxso-test-surface-fbeaed6dc2_redis_data Created 
+ Volume edxso-test-surface-fbeaed6dc2_redis_data Created 
+ Network edxso-test-surface-fbeaed6dc2_origin Created 
+ Network edxso-test-surface-fbeaed6dc2_origin Created 
+ Network edxso-test-surface-fbeaed6dc2_frontend Created 
+ Network edxso-test-surface-fbeaed6dc2_frontend Created 
+ Network edxso-test-surface-fbeaed6dc2_private Created 
+ Network edxso-test-surface-fbeaed6dc2_private Created 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Creating 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Creating 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Created 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Created 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Creating 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Created 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Creating 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Creating 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Created 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Created 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Creating 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Created 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Starting 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Starting 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Started 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Waiting 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Started 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Healthy 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Starting 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Started 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Waiting 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Waiting 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Exited 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Starting 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Exited 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Starting 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Started 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Started 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Waiting 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Healthy 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Starting 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Started 
+COMMAND: node tests/integration/surface.mjs
+{"scenario":"production_bundle_headers_no_sourcemaps_or_direct_private_files","result":"PASS","bundle_count":1}
+{"scenario":"browser_network_same_origin_session_cookie_httponly","result":"PASS"}
+{"scenario":"per_account_login_rate_limit","statuses":[401,401,401,401,401,429],"result":"PASS"}
+{"scenario":"private_security_metrics_increment","result":"PASS"}
+GROUP surface PASS
+COMMAND: docker compose -p edxso-test-surface-fbeaed6dc2 down --volumes (only resources created by this run)
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Stopping 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Stopping 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Stopping 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Stopped 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Removing 
+ Container edxso-test-surface-fbeaed6dc2-redis-1 Removed 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Stopped 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Removing 
+ Container edxso-test-surface-fbeaed6dc2-edge-1 Removed 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Stopping 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Stopped 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Removing 
+ Container edxso-test-surface-fbeaed6dc2-worker-1 Removed 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Stopped 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Removing 
+ Container edxso-test-surface-fbeaed6dc2-api-1 Removed 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Stopping 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Stopped 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Removing 
+ Container edxso-test-surface-fbeaed6dc2-migrate-1 Removed 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Stopping 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Stopped 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Removing 
+ Container edxso-test-surface-fbeaed6dc2-db-1 Removed 
+ Network edxso-test-surface-fbeaed6dc2_frontend Removing 
+ Volume edxso-test-surface-fbeaed6dc2_redis_data Removing 
+ Volume edxso-test-surface-fbeaed6dc2_pg_data Removing 
+ Network edxso-test-surface-fbeaed6dc2_origin Removing 
+ Network edxso-test-surface-fbeaed6dc2_private Removing 
+ Volume edxso-test-surface-fbeaed6dc2_redis_data Removed 
+ Volume edxso-test-surface-fbeaed6dc2_pg_data Removed 
+ Network edxso-test-surface-fbeaed6dc2_origin Removed 
+ Network edxso-test-surface-fbeaed6dc2_frontend Removed 
+ Network edxso-test-surface-fbeaed6dc2_private Removed 
+ENVIRONMENT_RESTORED PASS

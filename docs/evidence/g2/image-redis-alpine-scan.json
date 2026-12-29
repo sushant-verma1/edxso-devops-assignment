@@ -1,0 +1,80 @@
+{
+  "target": "redis-alpine",
+  "exit": 1,
+  "count": 9,
+  "fixed": 9,
+  "findings": [
+    {
+      "id": "CVE-2026-124747",
+      "package": "busybox",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r24"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "package": "busybox",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r21"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "package": "busybox",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r22"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "package": "busybox-binsh",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r24"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "package": "busybox-binsh",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r21"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "package": "busybox-binsh",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r22"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "package": "ssl_client",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r24"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "package": "ssl_client",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r21"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "package": "ssl_client",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "1.37.0-r20",
+      "fixed": "1.37.0-r22"
+    }
+  ]
+}

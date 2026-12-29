@@ -1,0 +1,7 @@
+{
+  "target": "waf-alpine",
+  "exit": 0,
+  "count": 0,
+  "fixed": 0,
+  "findings": []
+}

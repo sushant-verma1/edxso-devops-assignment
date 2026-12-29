@@ -36,13 +36,17 @@ jobs:
         env:
           EDXSO_TEST_PROJECT: edxso-test-ci-${{ github.run_id }}-${{ github.run_attempt }}
         run: bash scripts/security/ci-integration.sh
-      - name: Build runtime image
-        run: docker build -t edxso-release-candidate:ci .
-      - name: Container vulnerability gate
-        run: >-
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
-          aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
-          image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 edxso-release-candidate:ci
+      - name: Build and scan all runtime images
+        run: |
+          docker build -t edxso-release-candidate:ci .
+          docker build -t edxso-postgres:ci -f infra/postgres/Dockerfile .
+          docker build -t edxso-redis:ci -f infra/redis/Dockerfile .
+          docker pull owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+          for image in edxso-release-candidate:ci edxso-postgres:ci edxso-redis:ci owasp/modsecurity-crs:4.25.3-nginx-alpine-202612220412-lts@sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /tmp/edxso-trivy-cache:/root/.cache/ \
+              aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+              image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$image"
+          done
   release-gate:
     runs-on: ubuntu-latest
     needs: checks

@@ -1,0 +1,88 @@
+ Image edxso-local-redis Building 
+ Image edxso-local-db Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 994B done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 458B 0.0s done
+#2 DONE 0.0s
+
+#3 [redis internal] load build definition from Dockerfile
+#3 transferring dockerfile: 229B 0.0s done
+#3 DONE 0.1s
+
+#4 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#4 DONE 0.1s
+
+#5 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#5 DONE 0.1s
+
+#6 [db internal] load .dockerignore
+#6 transferring context: 180B done
+#6 DONE 0.0s
+
+#7 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#7 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.0s done
+#7 DONE 0.3s
+
+#8 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#8 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.0s done
+#8 DONE 0.4s
+
+#9 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && rm /usr/local/bin/gosu  && ln -s /sbin/su-exec /usr/local/bin/gosu
+#9 1.355 (1/4) Upgrading busybox (1.38.0-r9 -> 1.38.0-r13)
+#9 1.401   Executing busybox-1.38.0-r13.post-upgrade
+#9 1.436 (2/4) Upgrading ssl_client (1.38.0-r9 -> 1.38.0-r13)
+#9 1.443 (3/4) Upgrading busybox-binsh (1.38.0-r9 -> 1.38.0-r13)
+#9 1.451 (4/4) Installing su-exec (0.3-r0)
+#9 1.461 Executing busybox-1.38.0-r13.trigger
+#9 1.469 OK: 237.0 MiB in 46 packages
+#9 DONE 1.5s
+
+#10 [db] exporting to image
+#10 exporting layers
+#10 exporting layers 0.2s done
+#10 ...
+
+#11 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#11 0.476 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#11 0.834 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#11 1.517 (1/3) Upgrading busybox (1.37.0-r20 -> 1.37.0-r24)
+#11 1.580 Executing busybox-1.37.0-r24.post-upgrade
+#11 1.636 (2/3) Upgrading ssl_client (1.37.0-r20 -> 1.37.0-r24)
+#11 1.653 (3/3) Upgrading busybox-binsh (1.37.0-r20 -> 1.37.0-r24)
+#11 1.665 Executing busybox-1.37.0-r24.trigger
+#11 1.670 OK: 11 MiB in 22 packages
+#11 DONE 1.8s
+
+#10 [db] exporting to image
+#10 exporting manifest sha256:ece8df6fa3e79f115f9b76863217587006fd29b69772c77f19f2e4781b73f99d 0.0s done
+#10 exporting config sha256:7913f98717925377c2050f3081ae7434f24679d2ee724ae4478f73906fc8e8c2 0.0s done
+#10 exporting attestation manifest sha256:5c4741bb1ae6fcdc8902bce8808886f397578dd3307fbfd45df99fec202aaf45 0.0s done
+#10 exporting manifest list sha256:333744e7e17a8c12894c54838ce403ef6e521f44736ab6b0c64c2bf491d85e79 0.0s done
+#10 naming to docker.io/library/edxso-local-db:latest
+#10 naming to docker.io/library/edxso-local-db:latest done
+#10 unpacking to docker.io/library/edxso-local-db:latest 0.1s done
+#10 DONE 0.4s
+
+#12 [redis] exporting to image
+#12 exporting layers 0.4s done
+#12 exporting manifest sha256:e00b0df571b7ad88b1463db1878545794cf8bf71f07bfb2d818d7b74ff9ffb1f 0.1s done
+#12 exporting config sha256:9b9b03ef7b322f068178f104fbf79fb405a3886fcadf2ea3335365b6ad4acf7a
+#12 exporting config sha256:9b9b03ef7b322f068178f104fbf79fb405a3886fcadf2ea3335365b6ad4acf7a 0.1s done
+#12 exporting attestation manifest sha256:6427ba673fa4f876ac276d64d9f5b052dafaa5a9560d1e785b9dad84db710b9f
+#12 exporting attestation manifest sha256:6427ba673fa4f876ac276d64d9f5b052dafaa5a9560d1e785b9dad84db710b9f 0.0s done
+#12 exporting manifest list sha256:a17accb15e4ffaaf0496479389b83958aa5e0e8921d83e873c26fabdbbaa7988 0.1s done
+#12 naming to docker.io/library/edxso-local-redis:latest
+#12 naming to docker.io/library/edxso-local-redis:latest done
+#12 unpacking to docker.io/library/edxso-local-redis:latest 0.1s done
+#12 DONE 1.0s
+
+#13 [db] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [redis] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image edxso-local-db Built 
+ Image edxso-local-redis Built 

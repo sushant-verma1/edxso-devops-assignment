@@ -1,0 +1,1088 @@
+{
+  "target": "postgres",
+  "exit": 1,
+  "count": 135,
+  "fixed": 30,
+  "findings": [
+    {
+      "id": "CVE-2026-91094",
+      "package": "dpkg",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "1.21.23",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-41992",
+      "package": "gzip",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "1.12-1",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-54369",
+      "package": "libacl1",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.3.1-3",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-146838",
+      "package": "libc-bin",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "2.36-9+deb12u15",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-146838",
+      "package": "libc-l10n",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "2.36-9+deb12u15",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-146838",
+      "package": "libc6",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "2.36-9+deb12u15",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-154197",
+      "package": "libcryptsetup12",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2:2.6.1-4~deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-107364",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112315",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112316",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112317",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112318",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112319",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112320",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112321",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112322",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112323",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-118380",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119079",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-137717",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144713",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144715",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71199",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71200",
+      "package": "libgssapi-krb5-2",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-107364",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112315",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112316",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112317",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112318",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112319",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112320",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112321",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112322",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112323",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-118380",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119079",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-137717",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144713",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144715",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71199",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71200",
+      "package": "libk5crypto3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-107364",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112315",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112316",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112317",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112318",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112319",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112320",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112321",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112322",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112323",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-118380",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119079",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-137717",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144713",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144715",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71199",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71200",
+      "package": "libkrb5-3",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-107364",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112315",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112316",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112317",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112318",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112319",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112320",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112321",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112322",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-112323",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-118380",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119079",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-137717",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144713",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-144715",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71199",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-71200",
+      "package": "libkrb5support0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "1.20.1-2+deb12u5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2023-2953",
+      "package": "libldap-2.5-0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "2.5.13+dfsg-5",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "libncursesw6",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "6.4-4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "libperl5.36",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "5.36.0-7+deb12u4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2025-7458",
+      "package": "libsqlite3-0",
+      "severity": "CRITICAL",
+      "status": "affected",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-11822",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-11824",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119373",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119379",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-119586",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-154739",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-154740",
+      "package": "libsqlite3-0",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "3.40.1-2+deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-16742",
+      "package": "libsystemd-shared",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "252.39-1~deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-16742",
+      "package": "libsystemd0",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "252.39-1~deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "libtinfo6",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "6.4-4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-16742",
+      "package": "libudev1",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "252.39-1~deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-6653",
+      "package": "libxml2",
+      "severity": "CRITICAL",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-74860",
+      "package": "libxml2",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-86138",
+      "package": "libxml2",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-86140",
+      "package": "libxml2",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-86142",
+      "package": "libxml2",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-86143",
+      "package": "libxml2",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-86144",
+      "package": "libxml2",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "2.9.14+dfsg-1.3~deb12u6",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-146838",
+      "package": "locales",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "2.36-9+deb12u15",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "ncurses-base",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "6.4-4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "ncurses-bin",
+      "severity": "HIGH",
+      "status": "affected",
+      "installed": "6.4-4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "5.36.0-7+deb12u4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-base",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "5.36.0-7+deb12u4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-modules-5.36",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "5.36.0-7+deb12u4",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2026-16742",
+      "package": "systemd",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "installed": "252.39-1~deb12u2",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2023-45853",
+      "package": "zlib1g",
+      "severity": "CRITICAL",
+      "status": "will_not_fix",
+      "installed": "1:1.2.13.dfsg-1+deb12u1",
+      "fixed": null
+    },
+    {
+      "id": "CVE-2025-68121",
+      "package": "stdlib",
+      "severity": "CRITICAL",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3"
+    },
+    {
+      "id": "CVE-2025-61726",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.24.12, 1.25.6"
+    },
+    {
+      "id": "CVE-2025-61729",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.24.11, 1.25.5"
+    },
+    {
+      "id": "CVE-2026-111943",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.10, 1.27.3"
+    },
+    {
+      "id": "CVE-2026-25679",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.8, 1.26.1"
+    },
+    {
+      "id": "CVE-2026-27145",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.11, 1.26.4"
+    },
+    {
+      "id": "CVE-2026-32280",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.9, 1.26.2"
+    },
+    {
+      "id": "CVE-2026-32281",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.9, 1.26.2"
+    },
+    {
+      "id": "CVE-2026-32283",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.9, 1.26.2"
+    },
+    {
+      "id": "CVE-2026-33811",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.10, 1.26.3"
+    },
+    {
+      "id": "CVE-2026-33814",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.10, 1.26.3"
+    },
+    {
+      "id": "CVE-2026-33818",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-39820",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.10, 1.26.3"
+    },
+    {
+      "id": "CVE-2026-39821",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-39822",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.12, 1.26.5, 1.27.0-rc.2"
+    },
+    {
+      "id": "CVE-2026-39836",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.10, 1.26.3"
+    },
+    {
+      "id": "CVE-2026-42499",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.10, 1.26.3"
+    },
+    {
+      "id": "CVE-2026-42504",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.11, 1.26.4"
+    },
+    {
+      "id": "CVE-2026-56853",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-56858",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-56859",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-56860",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-56862",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.25.13, 1.26.6, 1.27.0-rc.3"
+    },
+    {
+      "id": "CVE-2026-78667",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.9, 1.27.2"
+    },
+    {
+      "id": "CVE-2026-78669",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.9, 1.27.2"
+    },
+    {
+      "id": "CVE-2026-97031",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.9, 1.27.2"
+    },
+    {
+      "id": "CVE-2026-97044",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.12, 1.27.5"
+    },
+    {
+      "id": "CVE-2026-97048",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.12, 1.27.5"
+    },
+    {
+      "id": "CVE-2026-97049",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.12, 1.27.5"
+    },
+    {
+      "id": "CVE-2026-97053",
+      "package": "stdlib",
+      "severity": "HIGH",
+      "status": "fixed",
+      "installed": "v1.24.6",
+      "fixed": "1.26.12, 1.27.5"
+    }
+  ]
+}
