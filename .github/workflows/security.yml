@@ -33,6 +33,8 @@ jobs:
           node --check apps/probe/probe.mjs
           node --check infra/alerting/receiver.mjs
           node --check scripts/monitoring/capture-dashboard.mjs
+          node --check scripts/monitoring/verify-bundle.mjs
+          node tests/integration/verify-monitoring-bundle.mjs
           docker run --rm -v "$PWD/infra/prometheus:/etc/prometheus:ro" --entrypoint /bin/promtool prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c test rules /etc/prometheus/alerts.test.yml
           bash scripts/security/test-release-gates.sh
           npm run build

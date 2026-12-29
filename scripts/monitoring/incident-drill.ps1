@@ -53,7 +53,7 @@ try{
  docker compose @argsCompose up -d --no-deps --force-recreate edge
  if($LASTEXITCODE -ne 0){throw 'Edge restart failed'}
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(90);while(!(Ready-Host)){if([DateTimeOffset]::UtcNow -gt $deadline){throw 'API did not return healthy during fault'};Start-Sleep -Seconds 2}
- $bundleCheck=node -e "(async()=>{const base='http://127.0.0.1:18446';const h=await (await fetch(base)).text();const m=h.match(/src=\x22([^\x22]+\.js)\x22/);if(!m)throw Error('bundle missing');const js=await (await fetch(new URL(m[1],base))).text();const present=js.includes('http://localhost:8000/api');console.log('SERVED_BAD_GENERATION_URL_PRESENT='+present);if(!present)process.exitCode=1})().catch(()=>process.exitCode=1)"
+ $bundleCheck=node scripts/monitoring/verify-bundle.mjs
  if($LASTEXITCODE -ne 0 -or $bundleCheck -cne 'SERVED_BAD_GENERATION_URL_PRESENT=true'){throw 'Bad URL not verified in served frontend bundle'}
  Write-Output $bundleCheck
  $null=Wait-Series 'ALERTS{alertname="SyntheticJourneyFailed",alertstate="firing"}' 300
