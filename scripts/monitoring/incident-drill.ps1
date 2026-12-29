@@ -53,8 +53,9 @@ try{
  docker compose @argsCompose up -d --no-deps --force-recreate edge
  if($LASTEXITCODE -ne 0){throw 'Edge restart failed'}
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(90);while(!(Ready-Host)){if([DateTimeOffset]::UtcNow -gt $deadline){throw 'API did not return healthy during fault'};Start-Sleep -Seconds 2}
- node -e "(async()=>{const base='http://127.0.0.1:18446';const h=await (await fetch(base)).text();const m=h.match(/src=\x22([^\x22]+\.js)\x22/);if(!m)throw Error('bundle missing');const js=await (await fetch(new URL(m[1],base))).text();const present=js.includes('http://localhost:8000/api');console.log('SERVED_BAD_GENERATION_URL_PRESENT='+present);if(!present)process.exit(1)})().catch(()=>process.exit(1))"
- if($LASTEXITCODE -ne 0){throw 'Bad URL not verified in served frontend bundle'}
+ $bundleCheck=node -e "(async()=>{const base='http://127.0.0.1:18446';const h=await (await fetch(base)).text();const m=h.match(/src=\x22([^\x22]+\.js)\x22/);if(!m)throw Error('bundle missing');const js=await (await fetch(new URL(m[1],base))).text();const present=js.includes('http://localhost:8000/api');console.log('SERVED_BAD_GENERATION_URL_PRESENT='+present);if(!present)process.exitCode=1})().catch(()=>process.exitCode=1)"
+ if($LASTEXITCODE -ne 0 -or $bundleCheck -cne 'SERVED_BAD_GENERATION_URL_PRESENT=true'){throw 'Bad URL not verified in served frontend bundle'}
+ Write-Output $bundleCheck
  $null=Wait-Series 'ALERTS{alertname="SyntheticJourneyFailed",alertstate="firing"}' 300
  $fired=[DateTimeOffset]::UtcNow;$elapsed=($fired-$activation).TotalSeconds
  $logs=@(docker compose @argsCompose logs --no-color --no-log-prefix synthetic 2>$null | ForEach-Object {try{$_|ConvertFrom-Json}catch{}} | Where-Object {$_.event -eq 'journey_failed' -and $_.step -eq 'generate' -and [DateTimeOffset]$_.time -ge $activation})
