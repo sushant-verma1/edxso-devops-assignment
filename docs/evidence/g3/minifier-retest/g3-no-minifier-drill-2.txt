@@ -1,0 +1,863 @@
+UTC_START=2026-12-30T22:36:20.7917904+00:00
+TIMESTAMP: 2026-12-31T04:06:21.4571158+05:30; PROJECT: edxso-test-monitoring-4b2ac404c1; SIMULATION_SECONDS=30
+COMMAND: git rev-parse HEAD
+56ba16082ed63be0d9793e1d38db998481c89af9
+COMMAND: git status --short
+ M README.md
+ M checkpoint.md
+ M docs/ai-disclosure-records.md
+ M docs/findings-register.md
+ M docs/reports/publication-readiness.md
+ M docs/reports/submission-index.md
+?? docs/evidence/g3/g3-post-expiry-prometheus-ui-audit-attempt-1.txt
+?? docs/evidence/g3/g3-post-expiry-ui-build-attempt-1.txt
+?? docs/evidence/g3/minifier-npm-advisories.json
+?? docs/evidence/g3/minifier-publications.json
+?? docs/evidence/g3/minifier-retest/
+?? docs/evidence/g3/post-expiry-age-proof.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: isolated monitoring compose up -d --build
+ Image edxso-test-monitoring-4b2ac404c1-db Building
+ Image edxso-test-monitoring-4b2ac404c1-dashboard Building
+ Image edxso-prometheus:local Building
+ Image edxso-alertmanager:local Building
+ Image edxso-test-monitoring-4b2ac404c1-synthetic Building
+ Image edxso-test-monitoring-4b2ac404c1-worker Building
+ Image edxso-test-monitoring-4b2ac404c1-api Building
+ Image edxso-test-monitoring-4b2ac404c1-migrate Building
+ Image edxso-test-monitoring-4b2ac404c1-alert-receiver Building
+ Image edxso-test-monitoring-4b2ac404c1-redis Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.16kB done
+#1 DONE 0.0s
+
+#2 [prometheus internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.89kB done
+#2 DONE 0.0s
+
+#3 [synthetic internal] load build definition from Dockerfile
+#3 transferring dockerfile: 806B done
+#3 DONE 0.1s
+
+#4 [alert-receiver internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.10kB done
+#4 DONE 0.1s
+
+#5 [alertmanager internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.20kB done
+#5 DONE 0.1s
+
+#6 [dashboard internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 ...
+
+#7 [db internal] load build definition from Dockerfile
+#7 transferring dockerfile: 539B done
+#7 DONE 0.1s
+
+#8 [redis internal] load build definition from Dockerfile
+#8 transferring dockerfile: 229B done
+#8 DONE 0.1s
+
+#9 [prometheus internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#9 DONE 0.2s
+
+#10 [prometheus internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#10 DONE 0.2s
+
+#11 [alertmanager internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#11 DONE 0.2s
+
+#12 [synthetic internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#12 DONE 0.2s
+
+#13 [redis internal] load .dockerignore
+#13 transferring context: 180B done
+#13 DONE 0.0s
+
+#6 [api internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#6 DONE 0.2s
+
+#14 [alert-receiver internal] load build context
+#14 DONE 0.0s
+
+#15 [alertmanager internal] load metadata for docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#15 DONE 0.2s
+
+#16 [prometheus internal] load build context
+#16 DONE 0.0s
+
+#17 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#17 DONE 0.2s
+
+#18 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#18 DONE 0.2s
+
+#19 [alertmanager internal] load build context
+#19 DONE 0.0s
+
+#20 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#20 ...
+
+#21 [synthetic internal] load build context
+#21 transferring context: 14.06kB 0.0s done
+#21 DONE 0.0s
+
+#20 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#20 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#20 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.2s done
+#20 DONE 0.2s
+
+#22 [prometheus ui 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#22 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.2s done
+#22 DONE 0.2s
+
+#23 [prometheus stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#23 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.2s done
+#23 DONE 0.2s
+
+#24 [prometheus source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#24 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.2s done
+#24 DONE 0.2s
+
+#25 [worker build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#25 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.2s done
+#25 DONE 0.3s
+
+#26 [synthetic dependencies 1/4] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#26 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.2s done
+#26 DONE 0.3s
+
+#27 [alertmanager stage-2 1/3] FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#27 resolve docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 0.2s done
+#27 DONE 0.2s
+
+#28 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#28 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.2s done
+#28 DONE 0.2s
+
+#29 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#29 CACHED
+
+#30 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#30 CACHED
+
+#31 [synthetic dependencies 2/4] WORKDIR /probe
+#31 CACHED
+
+#32 [synthetic dependencies 4/4] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#32 CACHED
+
+#33 [synthetic stage-1 4/5] COPY --from=dependencies /probe/node_modules ./node_modules
+#33 CACHED
+
+#34 [synthetic stage-1 2/5] RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -qq && apt-get purge -y gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 && apt-get autoremove -y && rm -rf /usr/lib/node_modules/npm /var/lib/apt/lists/*
+#34 CACHED
+
+#35 [synthetic stage-1 3/5] WORKDIR /probe
+#35 CACHED
+
+#36 [synthetic dependencies 3/4] COPY apps/probe/package*.json ./
+#36 CACHED
+
+#37 [synthetic stage-1 5/5] COPY apps/probe/package.json apps/probe/probe.mjs ./
+#37 CACHED
+
+#14 [api internal] load build context
+#14 transferring context: 1.26kB 0.1s done
+#14 DONE 0.1s
+
+#16 [prometheus internal] load build context
+#16 transferring context: 724.07kB 0.1s done
+#16 DONE 0.2s
+
+#19 [alertmanager internal] load build context
+#19 transferring context: 927.62kB 0.1s done
+#19 DONE 0.2s
+
+#38 [synthetic] exporting to image
+#38 exporting layers 0.0s done
+#38 exporting manifest sha256:9f246ea5a128f9c10501b08ceb0981c350e9921b5b4776c19ceb3c54eeb4550f
+#38 exporting manifest sha256:9f246ea5a128f9c10501b08ceb0981c350e9921b5b4776c19ceb3c54eeb4550f 0.1s done
+#38 exporting config sha256:a6e82d25e56c6141aa84678636e91e2b5c6247fb80bd7a508c301d1744fe3f62
+#38 ...
+
+#39 [alertmanager build 2/3] COPY infra/alertmanager/ui-dist /src/ui/app/dist
+#39 CACHED
+
+#40 [alertmanager build 3/3] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/alertmanager ./cmd/alertmanager &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/amtool ./cmd/amtool
+#40 CACHED
+
+#41 [alertmanager source 3/3] RUN git clone --depth 1 --branch v0.35.1 https://github.com/prometheus/alertmanager.git /src && test "$(git -C /src rev-parse HEAD)" = cc2a702d3833dcdb115465827b2820cdef8a0a38
+#41 CACHED
+
+#42 [alertmanager build 1/3] WORKDIR /src
+#42 CACHED
+
+#43 [alertmanager stage-2 2/3] COPY --from=build /out/alertmanager /bin/alertmanager
+#43 CACHED
+
+#44 [alertmanager stage-2 3/3] COPY --from=build /out/amtool /bin/amtool
+#44 CACHED
+
+#45 [alert-receiver stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#45 CACHED
+
+#46 [alert-receiver build 5/8] COPY apps ./apps
+#46 CACHED
+
+#47 [alert-receiver stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#47 CACHED
+
+#48 [alert-receiver build 3/8] COPY package*.json ./
+#48 CACHED
+
+#49 [alert-receiver build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#49 CACHED
+
+#50 [alert-receiver stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#50 CACHED
+
+#51 [alert-receiver build 6/8] COPY packages/db ./packages/db
+#51 CACHED
+
+#52 [alert-receiver build 2/8] WORKDIR /srv/app
+#52 CACHED
+
+#53 [alert-receiver stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#53 CACHED
+
+#54 [alert-receiver stage-1 3/9] WORKDIR /srv/app
+#54 CACHED
+
+#55 [alert-receiver build 7/8] RUN npm run build
+#55 CACHED
+
+#56 [alert-receiver stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#56 CACHED
+
+#57 [alert-receiver stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#57 CACHED
+
+#58 [alert-receiver build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#58 CACHED
+
+#59 [prometheus build 1/4] WORKDIR /src
+#59 CACHED
+
+#60 [prometheus source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#60 CACHED
+
+#61 [prometheus ui 7/7] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     node verify-minifier-removed.mjs && pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#61 CACHED
+
+#62 [prometheus ui 4/7] RUN mv /ui/react-app/config-overrides.js /ui/react-app/config-overrides.upstream.js
+#62 CACHED
+
+#63 [prometheus ui 5/7] COPY infra/prometheus/ui-patch/ /ui/
+#63 CACHED
+
+#64 [prometheus stage-3 2/3] COPY --from=build /out/prometheus /bin/prometheus
+#64 CACHED
+
+#65 [prometheus source 2/3] RUN apk add --no-cache git
+#65 CACHED
+
+#66 [prometheus ui 6/7] WORKDIR /ui
+#66 CACHED
+
+#67 [prometheus ui 2/7] RUN npm install -g pnpm@11.11.0
+#67 CACHED
+
+#68 [prometheus build 4/4] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/prometheus ./cmd/prometheus &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/promtool ./cmd/promtool
+#68 CACHED
+
+#69 [prometheus build 2/4] COPY --from=ui /ui/static /src/web/ui/static
+#69 CACHED
+
+#70 [prometheus ui 3/7] COPY --from=source /src/web/ui /ui
+#70 CACHED
+
+#71 [prometheus build 3/4] RUN apk add --no-cache bash gzip && bash scripts/compress_assets.sh
+#71 CACHED
+
+#72 [prometheus stage-3 3/3] COPY --from=build /out/promtool /bin/promtool
+#72 CACHED
+
+#38 [synthetic] exporting to image
+#38 exporting config sha256:a6e82d25e56c6141aa84678636e91e2b5c6247fb80bd7a508c301d1744fe3f62 0.1s done
+#38 exporting attestation manifest sha256:3268214721fea132cc24d9d31e16711f5168c9b7d942e9629c4835de5b9ddb7f
+#38 ...
+
+#73 [alert-receiver stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#73 CACHED
+
+#38 [synthetic] exporting to image
+#38 exporting attestation manifest sha256:3268214721fea132cc24d9d31e16711f5168c9b7d942e9629c4835de5b9ddb7f 0.2s done
+#38 exporting manifest list sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e
+#38 exporting manifest list sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e 0.2s done
+#38 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-synthetic:latest
+#38 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-synthetic:latest 0.2s done
+#38 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-synthetic:latest
+#38 ...
+
+#74 [db] exporting to image
+#74 exporting layers 0.0s done
+#74 exporting manifest sha256:ffc491cd79f505a04c086577c69af49facf4859f644d99f305dc8748d0d3055a 0.1s done
+#74 exporting config sha256:8d069eac79de1d95e2846f343e556ad2f210706bd5f17b1706a02def54a612ee 0.1s done
+#74 exporting attestation manifest sha256:4c0de5a7b01b9fbe5a42608862de2d50146b7744b60ada7a88cb753e75ad53c5 0.1s done
+#74 exporting manifest list sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c 0.1s done
+#74 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-db:latest 0.2s done
+#74 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-db:latest 0.2s done
+#74 DONE 0.9s
+
+#75 [redis] exporting to image
+#75 exporting layers 0.0s done
+#75 exporting manifest sha256:bc0143a6998072104d6d0830d9e1cad1eaec8b7517ddb55c9e1ec2bdd1b5ccd5 0.1s done
+#75 exporting config sha256:783021a55237bccb7e8627fa06ba74e9fab4d02bc995f7dbda75d2aecb0462a1 0.1s done
+#75 exporting attestation manifest sha256:bec1aed05ab86561936f2848dcc679681eb86dd6f82e5aae6b7d65bea174c8a7 0.1s done
+#75 exporting manifest list sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301 0.1s done
+#75 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-redis:latest 0.2s done
+#75 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-redis:latest 0.2s done
+#75 DONE 1.0s
+
+#38 [synthetic] exporting to image
+#38 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-synthetic:latest 0.2s done
+#38 DONE 1.1s
+
+#76 [alertmanager] exporting to image
+#76 exporting layers done
+#76 exporting manifest sha256:ffae314dd60fe567155fb44743a967d7c942f27f8d33eef54f0fa06517c650fe 0.1s done
+#76 exporting config sha256:56614256b2fdc6aecc260996c1d6e21a52159ef3ff0e9ea2742075d9a862c595 0.2s done
+#76 exporting attestation manifest sha256:ab998d12debf7035c79c9be88650275f11cad438bc5ad348def2214a453fde10 0.3s done
+#76 exporting manifest list sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec
+#76 exporting manifest list sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec 0.2s done
+#76 naming to docker.io/library/edxso-alertmanager:local
+#76 naming to docker.io/library/edxso-alertmanager:local 0.1s done
+#76 unpacking to docker.io/library/edxso-alertmanager:local
+#76 unpacking to docker.io/library/edxso-alertmanager:local 0.1s done
+#76 DONE 1.4s
+
+#77 [prometheus] exporting to image
+#77 exporting layers 0.0s done
+#77 exporting manifest sha256:b83462c1f57e81817f2aebf358ac876ee8e8e477f273600112e6450ee6e1933b 0.2s done
+#77 exporting config sha256:b2a4babffb4d5317dafa64942efe02797c4f1a02e1460c948573faec3c392082 0.2s done
+#77 exporting attestation manifest sha256:06f260aee477bc35bf26277e84271f281f4bc186b8f27e9250e8c3daf8fbb654 0.3s done
+#77 exporting manifest list sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa 0.2s done
+#77 naming to docker.io/library/edxso-prometheus:local 0.1s done
+#77 unpacking to docker.io/library/edxso-prometheus:local 0.1s done
+#77 DONE 1.4s
+
+#78 [migrate] exporting to image
+#78 exporting layers 0.0s done
+#78 exporting manifest sha256:7d79d6fdba8fe73c195f02b5117d3aabadb53aec949b660832cd2511e9d4a014 0.2s done
+#78 exporting config sha256:4e44f51e98852bcfd9ca66e2c79eb9ad27ebbf4c76e29f2c42150e3358b34c14 0.1s done
+#78 exporting attestation manifest sha256:2102f76ba6ec87b667d398b67351bf042bc99e9fabe9a5c374cf52711c875e75 0.3s done
+#78 exporting manifest list sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611 0.2s done
+#78 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-migrate:latest 0.1s done
+#78 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-migrate:latest 0.1s done
+#78 DONE 1.3s
+
+#79 [alert-receiver] exporting to image
+#79 exporting layers done
+#79 exporting manifest sha256:702e8b0f5077adb00013cd980be1459a9b12f8e8a9b4fce9f3888da843568631 0.2s done
+#79 exporting config sha256:4433dd1eefe2dd3b2c455c35840bff3c0557d5f9068b4640c30487e2f9988c74 0.2s done
+#79 exporting attestation manifest sha256:33407ffc004b2062f7a0dec9c11be1298e8ba4f6ba47ba07faf685b9bb950886 0.3s done
+#79 exporting manifest list sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423 0.2s done
+#79 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-alert-receiver:latest 0.1s done
+#79 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-alert-receiver:latest 0.1s done
+#79 DONE 1.4s
+
+#80 [worker] exporting to image
+#80 exporting layers 0.0s done
+#80 exporting manifest sha256:d252efd4328b429dd6225f354a182a422090c6e1297d8902d7826ca260482e6e 0.2s done
+#80 exporting config sha256:2f81fbb56e443f304363229cac4d5089dbe4e5a91a043e20425f7e644f511073 0.2s done
+#80 exporting attestation manifest sha256:cc40539375a2721f83c319f5471a6e9df4a424402dee9271f971160540f9fed7 0.3s done
+#80 exporting manifest list sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2 0.2s done
+#80 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-worker:latest 0.1s done
+#80 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-worker:latest 0.1s done
+#80 DONE 1.4s
+
+#81 [api] exporting to image
+#81 exporting layers 0.0s done
+#81 exporting manifest sha256:94737f48f0c1e57c08555ab5a0981e872885e80fe9d766c4428de416f9cc17e3 0.2s done
+#81 exporting config sha256:d60d6f7a7844ef05a4faa17c04ec67c87b1079cef5572b60078282f9b7aa2750 0.2s done
+#81 exporting attestation manifest sha256:17712a3bec03878686d57e476addcbdc8f214a95be540c3d823f382ce9a93bc5 0.3s done
+#81 exporting manifest list sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1 0.2s done
+#81 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-api:latest 0.1s done
+#81 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-api:latest 0.1s done
+#81 DONE 1.4s
+
+#82 [dashboard] exporting to image
+#82 exporting layers 0.0s done
+#82 exporting manifest sha256:3695c8741610ee5aeb8badebeb999feecd084c05c5c01e543641b3d5b8b5f2d2 0.2s done
+#82 exporting config sha256:c70ff68d9e29fde8a3b3ac341f058c867a0aa7115c3f2d75a764cd5f45caebdd 0.2s done
+#82 exporting attestation manifest sha256:ea4f6f2426cd899c2dcb911c134d9c9cacb9d1b2b20023660bce111c9b3e3473 0.3s done
+#82 exporting manifest list sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6 0.2s done
+#82 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-dashboard:latest 0.1s done
+#82 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-dashboard:latest 0.1s done
+#82 DONE 1.4s
+
+#83 [migrate] resolving provenance for metadata file
+#83 ...
+
+#84 [redis] resolving provenance for metadata file
+#84 DONE 0.3s
+
+#85 [alertmanager] resolving provenance for metadata file
+#85 DONE 0.3s
+
+#86 [db] resolving provenance for metadata file
+#86 DONE 0.4s
+
+#87 [synthetic] resolving provenance for metadata file
+#87 DONE 0.4s
+
+#83 [migrate] resolving provenance for metadata file
+#83 DONE 0.4s
+
+#88 [worker] resolving provenance for metadata file
+#88 DONE 0.2s
+
+#89 [prometheus] resolving provenance for metadata file
+#89 DONE 0.3s
+
+#90 [api] resolving provenance for metadata file
+#90 DONE 0.1s
+
+#91 [dashboard] resolving provenance for metadata file
+#91 DONE 0.3s
+
+#92 [alert-receiver] resolving provenance for metadata file
+#92 DONE 0.0s
+ Image edxso-test-monitoring-4b2ac404c1-alert-receiver Built
+ Image edxso-test-monitoring-4b2ac404c1-worker Built
+ Image edxso-test-monitoring-4b2ac404c1-migrate Built
+ Image edxso-test-monitoring-4b2ac404c1-api Built
+ Image edxso-test-monitoring-4b2ac404c1-redis Built
+ Image edxso-alertmanager:local Built
+ Image edxso-test-monitoring-4b2ac404c1-dashboard Built
+ Image edxso-prometheus:local Built
+ Image edxso-test-monitoring-4b2ac404c1-db Built
+ Image edxso-test-monitoring-4b2ac404c1-synthetic Built
+ Network edxso-test-monitoring-4b2ac404c1_origin Creating
+ Network edxso-test-monitoring-4b2ac404c1_private Creating
+ Volume edxso-test-monitoring-4b2ac404c1_alertmanager_data Creating
+ Network edxso-test-monitoring-4b2ac404c1_private Creating
+ Volume edxso-test-monitoring-4b2ac404c1_pg_data Creating
+ Volume edxso-test-monitoring-4b2ac404c1_alertmanager_data Creating
+ Volume edxso-test-monitoring-4b2ac404c1_prometheus_data Creating
+ Volume edxso-test-monitoring-4b2ac404c1_pg_data Creating
+ Network edxso-test-monitoring-4b2ac404c1_frontend Creating
+ Network edxso-test-monitoring-4b2ac404c1_frontend Creating
+ Network edxso-test-monitoring-4b2ac404c1_monitor Creating
+ Network edxso-test-monitoring-4b2ac404c1_monitor Creating
+ Volume edxso-test-monitoring-4b2ac404c1_redis_data Creating
+ Network edxso-test-monitoring-4b2ac404c1_origin Creating
+ Network edxso-test-monitoring-4b2ac404c1_ops Creating
+ Volume edxso-test-monitoring-4b2ac404c1_prometheus_data Creating
+ Volume edxso-test-monitoring-4b2ac404c1_redis_data Creating
+ Network edxso-test-monitoring-4b2ac404c1_ops Creating
+ Volume edxso-test-monitoring-4b2ac404c1_prometheus_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_prometheus_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_redis_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_redis_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_alertmanager_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_alertmanager_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_pg_data Created
+ Volume edxso-test-monitoring-4b2ac404c1_pg_data Created
+ Network edxso-test-monitoring-4b2ac404c1_ops Created
+ Network edxso-test-monitoring-4b2ac404c1_ops Created
+ Network edxso-test-monitoring-4b2ac404c1_frontend Created
+ Network edxso-test-monitoring-4b2ac404c1_frontend Created
+ Network edxso-test-monitoring-4b2ac404c1_private Created
+ Network edxso-test-monitoring-4b2ac404c1_private Created
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Creating
+ Network edxso-test-monitoring-4b2ac404c1_origin Created
+ Network edxso-test-monitoring-4b2ac404c1_origin Created
+ Network edxso-test-monitoring-4b2ac404c1_monitor Created
+ Network edxso-test-monitoring-4b2ac404c1_monitor Created
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Creating
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Created
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Waiting
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Healthy
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Waiting
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Waiting
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Exited
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Exited
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Waiting
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Healthy
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Started
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Waiting
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Waiting
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Exited
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Healthy
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Started
+COMMAND: hash mounted monitoring configuration and receiver source
+MOUNT_SOURCE_SHA256: infra/edge/default.conf.template F4AFEB5C5C7C6FC00C2E48236C6BC215AEE7128795F4A7D1D4CDC1F7A4C5B5FA
+MOUNT_SOURCE_SHA256: infra/prometheus/prometheus.yml BE21538747DB92F4F1B727264164A5AD8DEBD5E87EC2C112AC18C184914CB0F0
+MOUNT_SOURCE_SHA256: infra/prometheus/alerts.yml 89BCE09F4B394A0CADE9D78EDFDD24CDBC7B00769C9E3A596B60B0E531AA2C0E
+MOUNT_SOURCE_SHA256: infra/alerting/alertmanager.yml 94D06010D33B952119E16149B0433293EEBB7C8DCEB6574A7C64B898E80BAE3F
+MOUNT_SOURCE_SHA256: infra/alerting/receiver.mjs F7C4F5495DA8B136DFACE05281665B260E0DED609E38504B7CFC35AF71EA80F9
+MOUNT_SOURCE_SHA256: infra/dashboard/server.mjs 414CB583D8FE9E3DDED9E1E3C2992D8E8D61B91AEF6B2C20EE7BDEAD7F636B8A
+MOUNT_SOURCE_SHA256: infra/dashboard/index.html 892F51FE3ED396DB965AF30E73B077A663F6423F5053290E6C1B783A7F5DD6D1
+MOUNT_SOURCE_SHA256: infra/dashboard/dashboard.js C21F31A0220341BBFEE29002151159568098AB1FD7E8A09CD30F89B35DE2A3E8
+MOUNT_SOURCE_SHA256: infra/dashboard/dashboard.css D8174382E116FF6ED54A5C1E5DD5F3906278336FAB175F85445B1AF8C12CF554
+COMMAND: scan actual running images by immutable image ID with the unchanged HIGH,CRITICAL failure threshold
+SCAN_TARGET: prometheus IMAGE_ID=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:37:40Z	INFO	[vulndb] Need to update DB
+2026-12-30T22:37:40Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-30T22:37:40Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-30T22:38:00Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-30T22:38:00Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:38:11Z	INFO	Number of language-specific files	num=2
+2026-12-30T22:38:11Z	INFO	[gobinary] Detecting vulnerabilities...
+SCAN_RESULT: prometheus IMAGE_ID=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa exit=0 high_critical=0
+IMAGE_ASSERT: prometheus expected=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa actual=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa
+SCAN_TARGET: alertmanager IMAGE_ID=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:38:13Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:38:17Z	INFO	Number of language-specific files	num=2
+2026-12-30T22:38:17Z	INFO	[gobinary] Detecting vulnerabilities...
+SCAN_RESULT: alertmanager IMAGE_ID=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec exit=0 high_critical=0
+IMAGE_ASSERT: alertmanager expected=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec actual=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec
+SCAN_TARGET: dashboard IMAGE_ID=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:38:19Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:38:23Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:38:23Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:38:23Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=19
+2026-12-30T22:38:23Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:38:23Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: dashboard IMAGE_ID=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6 exit=0 high_critical=0
+IMAGE_ASSERT: dashboard expected=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6 actual=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6
+SCAN_TARGET: synthetic IMAGE_ID=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:38:24Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:23Z	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-30T22:39:23Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=453
+2026-12-30T22:39:23Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:39:23Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: synthetic IMAGE_ID=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e exit=0 high_critical=0
+IMAGE_ASSERT: synthetic expected=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e actual=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e
+SCAN_TARGET: worker IMAGE_ID=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:26Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:26Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:39:26Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:39:26Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=19
+2026-12-30T22:39:26Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:39:26Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: worker IMAGE_ID=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2 exit=0 high_critical=0
+IMAGE_ASSERT: worker expected=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2 actual=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2
+SCAN_TARGET: alert-receiver IMAGE_ID=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:29Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:29Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:39:29Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:39:29Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=19
+2026-12-30T22:39:29Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:39:29Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: alert-receiver IMAGE_ID=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423 exit=0 high_critical=0
+IMAGE_ASSERT: alert-receiver expected=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423 actual=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423
+SCAN_TARGET: db IMAGE_ID=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:31Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:40Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:39:40Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:39:40Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=46
+2026-12-30T22:39:40Z	INFO	Number of language-specific files	num=0
+2026-12-30T22:39:40Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+SCAN_RESULT: db IMAGE_ID=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c exit=0 high_critical=0
+IMAGE_ASSERT: db expected=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c actual=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c
+SCAN_TARGET: redis IMAGE_ID=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:41Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:44Z	INFO	Detected OS	family="alpine" version="3.22.8"
+2026-12-30T22:39:44Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.22" repository="3.22" pkg_num=22
+2026-12-30T22:39:44Z	INFO	Number of language-specific files	num=0
+SCAN_RESULT: redis IMAGE_ID=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301 exit=0 high_critical=0
+IMAGE_ASSERT: redis expected=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301 actual=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301
+SCAN_TARGET: edge IMAGE_ID=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:46Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:50Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-30T22:39:50Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=90
+2026-12-30T22:39:50Z	INFO	Number of language-specific files	num=0
+SCAN_RESULT: edge IMAGE_ID=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44 exit=0 high_critical=0
+IMAGE_ASSERT: edge expected=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44 actual=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+SCAN_TARGET: api IMAGE_ID=sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:52Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:52Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:39:52Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:39:52Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=19
+2026-12-30T22:39:52Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:39:52Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: api IMAGE_ID=sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1 exit=0 high_critical=0
+IMAGE_ASSERT: api expected=sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1 actual=sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1
+SCAN_TARGET: migrate IMAGE_ID=sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:39:54Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:39:55Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:39:55Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:39:55Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=19
+2026-12-30T22:39:55Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:39:55Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: migrate IMAGE_ID=sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611 exit=0 high_critical=0
+MIGRATION_IMAGE_ASSERT: scanned=sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611 actual=sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-30 19:15:57.495455196 +0000 UTC
+  NextUpdate: 2026-12-31 19:15:57.495454946 +0000 UTC
+  DownloadedAt: 2026-12-30 22:38:00.460982668 +0000 UTC
+IMAGE_ASSERT: prometheus expected=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa actual=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa
+IMAGE_ASSERT: alertmanager expected=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec actual=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec
+IMAGE_ASSERT: dashboard expected=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6 actual=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6
+IMAGE_ASSERT: synthetic expected=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e actual=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e
+IMAGE_ASSERT: worker expected=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2 actual=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2
+IMAGE_ASSERT: alert-receiver expected=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423 actual=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423
+IMAGE_ASSERT: db expected=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c actual=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c
+IMAGE_ASSERT: redis expected=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301 actual=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301
+IMAGE_ASSERT: edge expected=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44 actual=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+COMMAND: verify published ports and anonymous endpoint access
+SERVICE          STATUS                   PORTS
+alert-receiver   Up 3 minutes
+alertmanager     Up 3 minutes             9093/tcp
+api              Up 3 minutes (healthy)
+dashboard        Up 3 minutes             127.0.0.1:18447->3000/tcp
+db               Up 3 minutes (healthy)   5432/tcp
+edge             Up 3 minutes (healthy)   127.0.0.1:18446->8080/tcp
+prometheus       Up 3 minutes             9090/tcp
+redis            Up 3 minutes (healthy)   6379/tcp
+synthetic        Up 3 minutes
+worker           Up 3 minutes (healthy)
+PRIVATE_ACCESS edge_metrics=404 dashboard_anonymous=401
+{"scenario":"dashboard_auth_live_refresh","result":"PASS","cards":8,"anonymousStatus":401,"postStatus":405,"allDisplayedMetricsAndAlertsMatchConsumedResponses":true,"refresh":true}
+BASELINE: browser journey succeeded; api_ready=true; timestamp=2026-12-30T22:40:13.8103424+00:00
+{"scenario":"prometheus_dashboard_screenshot","timestamp":"2026-12-30T22:40:15.684Z","output":"docs/evidence/private/minifier-drill-2/dashboard-baseline.png","result":"CAPTURED"}
+COMMAND: build API frontend with fictional incorrect localhost generation URL
+ Image edxso-test-monitoring-4b2ac404c1-api Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.60kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.10kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#5 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 183.81kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build 7/8] RUN npm run build
+#7 CACHED
+
+#8 [build 3/8] COPY package*.json ./
+#8 CACHED
+
+#9 [stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#9 CACHED
+
+#10 [build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#10 CACHED
+
+#11 [stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#11 CACHED
+
+#12 [stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#12 CACHED
+
+#13 [stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#13 CACHED
+
+#14 [stage-1 3/9] WORKDIR /srv/app
+#14 CACHED
+
+#15 [stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#15 CACHED
+
+#16 [build 6/8] COPY packages/db ./packages/db
+#16 CACHED
+
+#17 [build 5/8] COPY apps ./apps
+#17 CACHED
+
+#18 [build 2/8] WORKDIR /srv/app
+#18 CACHED
+
+#19 [build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#19 CACHED
+
+#20 [stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#20 CACHED
+
+#21 [stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:c86c56612cd200b65545a2cdedf23ed95d3d34f18e33d6242ed9063622c2e727 0.0s done
+#22 exporting config sha256:3c104820071c15ced23642809592739fdf5c8fe20661d687f32d0ed6d5ab54f6 done
+#22 exporting attestation manifest sha256:304e3dd551f37e4c7d803730857bdaad80e1ed5c728972bf2ba21a062ca22093 0.0s done
+#22 exporting manifest list sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f 0.0s done
+#22 naming to docker.io/library/edxso-test-monitoring-4b2ac404c1-api:latest done
+#22 unpacking to docker.io/library/edxso-test-monitoring-4b2ac404c1-api:latest 0.0s done
+#22 DONE 0.1s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.0s
+ Image edxso-test-monitoring-4b2ac404c1-api Built
+SCAN_TARGET: api-fault IMAGE_ID=sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f; severity=HIGH,CRITICAL; exit-code=1
+2026-12-30T22:40:18Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-30T22:40:22Z	INFO	Detected OS	family="alpine" version="3.25.1"
+2026-12-30T22:40:22Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.25"
+2026-12-30T22:40:22Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=19
+2026-12-30T22:40:22Z	INFO	Number of language-specific files	num=1
+2026-12-30T22:40:22Z	INFO	[node-pkg] Detecting vulnerabilities...
+SCAN_RESULT: api-fault IMAGE_ID=sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f exit=0 high_critical=0
+IMAGE_ASSERT: prometheus expected=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa actual=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa
+IMAGE_ASSERT: alertmanager expected=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec actual=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec
+IMAGE_ASSERT: dashboard expected=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6 actual=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6
+IMAGE_ASSERT: synthetic expected=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e actual=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e
+IMAGE_ASSERT: worker expected=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2 actual=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2
+IMAGE_ASSERT: alert-receiver expected=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423 actual=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423
+IMAGE_ASSERT: db expected=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c actual=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c
+IMAGE_ASSERT: redis expected=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301 actual=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301
+IMAGE_ASSERT: edge expected=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44 actual=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+INCIDENT_ACTIVATION: 2026-12-30T22:40:26.3746589+00:00; starting isolated wrong-frontend deployment
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Recreate
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Recreated
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Started
+IMAGE_ASSERT: api expected=sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f actual=sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f
+IMAGE_ASSERT: prometheus expected=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa actual=sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa
+IMAGE_ASSERT: alertmanager expected=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec actual=sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec
+IMAGE_ASSERT: dashboard expected=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6 actual=sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6
+IMAGE_ASSERT: synthetic expected=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e actual=sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e
+IMAGE_ASSERT: worker expected=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2 actual=sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2
+IMAGE_ASSERT: alert-receiver expected=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423 actual=sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423
+IMAGE_ASSERT: db expected=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c actual=sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c
+IMAGE_ASSERT: redis expected=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301 actual=sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301
+IMAGE_ASSERT: edge expected=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44 actual=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Recreate
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Recreated
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Starting
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Started
+IMAGE_ASSERT: edge expected=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44 actual=sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44
+{"event":"bundle_verification_failed","reason":"The operation was aborted due to timeout"}
+COMMAND: docker compose -p edxso-test-monitoring-4b2ac404c1 down --volumes (only disposable drill resources)
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-prometheus-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-alertmanager-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-worker-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-redis-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-alert-receiver-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-dashboard-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-synthetic-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-edge-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-api-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-migrate-1 Removed
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Stopping
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Stopped
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Removing
+ Container edxso-test-monitoring-4b2ac404c1-db-1 Removed
+ Network edxso-test-monitoring-4b2ac404c1_monitor Removing
+ Network edxso-test-monitoring-4b2ac404c1_frontend Removing
+ Network edxso-test-monitoring-4b2ac404c1_ops Removing
+ Network edxso-test-monitoring-4b2ac404c1_private Removing
+ Volume edxso-test-monitoring-4b2ac404c1_pg_data Removing
+ Volume edxso-test-monitoring-4b2ac404c1_redis_data Removing
+ Volume edxso-test-monitoring-4b2ac404c1_alertmanager_data Removing
+ Network edxso-test-monitoring-4b2ac404c1_origin Removing
+ Volume edxso-test-monitoring-4b2ac404c1_prometheus_data Removing
+ Volume edxso-test-monitoring-4b2ac404c1_redis_data Removed
+ Volume edxso-test-monitoring-4b2ac404c1_pg_data Removed
+ Volume edxso-test-monitoring-4b2ac404c1_prometheus_data Removed
+ Volume edxso-test-monitoring-4b2ac404c1_alertmanager_data Removed
+ Network edxso-test-monitoring-4b2ac404c1_frontend Removed
+ Network edxso-test-monitoring-4b2ac404c1_private Removed
+ Network edxso-test-monitoring-4b2ac404c1_ops Removed
+ Network edxso-test-monitoring-4b2ac404c1_monitor Removed
+ Network edxso-test-monitoring-4b2ac404c1_origin Removed
+ENVIRONMENT_RESTORED; LEGACY_VOLUME_PRESENT_AT_START=True; PRESERVATION_CHECK=PASS
+Exception: <REPOSITORY>\docs\evidence\private\drill-subnets.ps1:125
+Line |
+ 125 |  … RESENT=true'){throw 'Bad URL not verified in served frontend bundle'}
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Bad URL not verified in served frontend bundle
+UTC_END=2026-12-30T22:40:50.3699759+00:00 EXIT=1

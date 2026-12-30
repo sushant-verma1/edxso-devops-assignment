@@ -1,0 +1,497 @@
+UTC_START=2026-12-30T22:35:29.1501379+00:00
+TIMESTAMP: 2026-12-31T04:05:30.4297561+05:30; PROJECT: edxso-test-monitoring-04e5e07cfc; SIMULATION_SECONDS=30
+COMMAND: git rev-parse HEAD
+56ba16082ed63be0d9793e1d38db998481c89af9
+COMMAND: git status --short
+ M README.md
+ M checkpoint.md
+ M docs/ai-disclosure-records.md
+ M docs/findings-register.md
+ M docs/reports/publication-readiness.md
+ M docs/reports/submission-index.md
+?? docs/evidence/g3/g3-post-expiry-prometheus-ui-audit-attempt-1.txt
+?? docs/evidence/g3/g3-post-expiry-ui-build-attempt-1.txt
+?? docs/evidence/g3/minifier-npm-advisories.json
+?? docs/evidence/g3/minifier-publications.json
+?? docs/evidence/g3/minifier-retest/
+?? docs/evidence/g3/post-expiry-age-proof.txt
+COMMAND: node --version
+v22.14.0
+COMMAND: docker version --format server
+29.7.2 linux/amd64
+COMMAND: docker compose version
+Docker Compose version v5.5.1
+COMMAND: isolated monitoring compose up -d --build
+ Image edxso-test-monitoring-04e5e07cfc-worker Building
+ Image edxso-test-monitoring-04e5e07cfc-api Building
+ Image edxso-test-monitoring-04e5e07cfc-redis Building
+ Image edxso-test-monitoring-04e5e07cfc-synthetic Building
+ Image edxso-prometheus:local Building
+ Image edxso-test-monitoring-04e5e07cfc-alert-receiver Building
+ Image edxso-test-monitoring-04e5e07cfc-db Building
+ Image edxso-alertmanager:local Building
+ Image edxso-test-monitoring-04e5e07cfc-dashboard Building
+ Image edxso-test-monitoring-04e5e07cfc-migrate Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.16kB done
+#1 DONE 0.0s
+
+#2 [db internal] load build definition from Dockerfile
+#2 transferring dockerfile: 539B 0.0s done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.10kB 0.0s done
+#3 DONE 0.1s
+
+#4 [synthetic internal] load build definition from Dockerfile
+#4 transferring dockerfile: 806B 0.0s done
+#4 DONE 0.1s
+
+#5 [prometheus internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.89kB done
+#5 DONE 0.1s
+
+#6 [alertmanager internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.20kB 0.0s done
+#6 DONE 0.1s
+
+#7 [redis internal] load build definition from Dockerfile
+#7 transferring dockerfile: 229B 0.0s done
+#7 DONE 0.1s
+
+#8 [api internal] load metadata for docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#8 DONE 0.1s
+
+#9 [redis internal] load .dockerignore
+#9 transferring context: 180B done
+#9 DONE 0.0s
+
+#10 [db internal] load metadata for docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#10 DONE 0.1s
+
+#11 [prometheus internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#11 DONE 0.1s
+
+#12 [prometheus internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#12 DONE 0.1s
+
+#13 [api internal] load build context
+#13 DONE 0.0s
+
+#14 [alertmanager internal] load metadata for docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#14 DONE 0.1s
+
+#15 [prometheus internal] load metadata for docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#15 DONE 0.1s
+
+#16 [alertmanager internal] load build context
+#16 DONE 0.0s
+
+#17 [prometheus internal] load build context
+#17 DONE 0.0s
+
+#18 [redis internal] load metadata for docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#18 DONE 0.1s
+
+#19 [api build 1/8] FROM docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#19 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+#19 resolve docker.io/library/node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.1s done
+#19 DONE 0.1s
+
+#9 [synthetic internal] load .dockerignore
+#9 transferring context: 180B done
+#9 DONE 0.0s
+
+#20 [db 1/2] FROM docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+#20 resolve docker.io/library/postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 0.1s done
+#20 DONE 0.1s
+
+#21 [synthetic internal] load metadata for mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#21 DONE 0.2s
+
+#22 [alertmanager stage-2 1/3] FROM docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+#22 resolve docker.io/prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 0.1s done
+#22 DONE 0.1s
+
+#23 [alertmanager source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#23 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.1s done
+#23 DONE 0.1s
+
+#24 [prometheus stage-3 1/3] FROM docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+#24 resolve docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c 0.1s done
+#24 DONE 0.1s
+
+#25 [prometheus ui 1/7] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#25 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.1s done
+#25 DONE 0.1s
+
+#26 [redis 1/2] FROM docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3
+#26 resolve docker.io/library/redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 0.1s done
+#26 DONE 0.1s
+
+#27 [db 2/2] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 su-exec=0.3-r0  && sed -i 's/exec gosu postgres/exec su-exec postgres/' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh  && rm /usr/local/bin/gosu
+#27 CACHED
+
+#28 [redis 2/2] RUN apk add --no-cache busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24
+#28 CACHED
+
+#17 [prometheus internal] load build context
+#17 transferring context: 1.03kB 0.0s done
+#17 DONE 0.0s
+
+#13 [worker internal] load build context
+#13 transferring context: 197.68kB 0.2s done
+#13 DONE 0.2s
+
+#29 [synthetic internal] load build context
+#29 transferring context: 14.06kB 0.1s done
+#29 DONE 0.1s
+
+#30 [synthetic dependencies 1/4] FROM mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+#30 resolve mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e 0.2s done
+#30 DONE 0.2s
+
+#31 [prometheus ui 4/7] RUN mv /ui/react-app/config-overrides.js /ui/react-app/config-overrides.upstream.js
+#31 CACHED
+
+#32 [prometheus build 3/4] RUN apk add --no-cache bash gzip && bash scripts/compress_assets.sh
+#32 CACHED
+
+#33 [prometheus source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#33 CACHED
+
+#34 [prometheus ui 3/7] COPY --from=source /src/web/ui /ui
+#34 CACHED
+
+#35 [prometheus source 2/3] RUN apk add --no-cache git
+#35 CACHED
+
+#36 [prometheus build 1/4] WORKDIR /src
+#36 CACHED
+
+#37 [prometheus stage-3 2/3] COPY --from=build /out/prometheus /bin/prometheus
+#37 CACHED
+
+#38 [prometheus ui 5/7] COPY infra/prometheus/ui-patch/ /ui/
+#38 CACHED
+
+#39 [prometheus ui 6/7] WORKDIR /ui
+#39 CACHED
+
+#40 [prometheus ui 7/7] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     node verify-minifier-removed.mjs && pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#40 CACHED
+
+#41 [prometheus build 4/4] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/prometheus ./cmd/prometheus &&     GOWORK=off CGO_ENABLED=0 go build -tags=netgo,builtinassets -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=3.17.0 -X github.com/prometheus/common/version.Revision=09044a3c117f4690a75518ae0ef591a9c7181939-security-rebuild' -o /out/promtool ./cmd/promtool
+#41 CACHED
+
+#42 [prometheus build 2/4] COPY --from=ui /ui/static /src/web/ui/static
+#42 CACHED
+
+#43 [prometheus ui 2/7] RUN npm install -g pnpm@11.11.0
+#43 CACHED
+
+#16 [alertmanager internal] load build context
+#16 transferring context: 927.62kB 0.2s done
+#16 DONE 0.2s
+
+#44 [prometheus stage-3 3/3] COPY --from=build /out/promtool /bin/promtool
+#44 CACHED
+
+#45 [db] exporting to image
+#45 exporting layers 0.0s done
+#45 exporting manifest sha256:62d53eb2f1bdffd905467ed81e3d7039be79ebb2284f0a3b6ce0cd90cc67a468 0.0s done
+#45 exporting config sha256:eca79000bc79f3a56b14cf9baf2fc5e09c08874f47ef2543bfbe555ea0a3627a 0.0s done
+#45 exporting attestation manifest sha256:737f751b203736c8f1fccc61b9035b2db8d351334186ec46e4151ebf7461eb89 0.1s done
+#45 exporting manifest list sha256:fdacbfa6e6f3631f333bfba9303000077f2aa457fb55f0b98fd7f626c939e16d 0.0s done
+#45 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-db:latest done
+#45 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-db:latest 0.0s done
+#45 DONE 0.5s
+
+#46 [alertmanager build 1/3] WORKDIR /src
+#46 CACHED
+
+#35 [alertmanager source 2/3] RUN apk add --no-cache git
+#35 CACHED
+
+#47 [alertmanager source 3/3] RUN git clone --depth 1 --branch v0.35.1 https://github.com/prometheus/alertmanager.git /src && test "$(git -C /src rev-parse HEAD)" = cc2a702d3833dcdb115465827b2820cdef8a0a38
+#47 CACHED
+
+#48 [alertmanager stage-2 2/3] COPY --from=build /out/alertmanager /bin/alertmanager
+#48 CACHED
+
+#49 [alertmanager build 3/3] RUN GOWORK=off go get golang.org/x/net@v0.64.0 &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/alertmanager ./cmd/alertmanager &&     GOWORK=off CGO_ENABLED=0 go build -mod=mod -ldflags='-X github.com/prometheus/common/version.Version=0.35.1 -X github.com/prometheus/common/version.Revision=cc2a702d3833dcdb115465827b2820cdef8a0a38-security-rebuild' -o /out/amtool ./cmd/amtool
+#49 CACHED
+
+#50 [alertmanager build 2/3] COPY infra/alertmanager/ui-dist /src/ui/app/dist
+#50 CACHED
+
+#51 [alertmanager stage-2 3/3] COPY --from=build /out/amtool /bin/amtool
+#51 CACHED
+
+#52 [synthetic stage-1 3/5] WORKDIR /probe
+#52 CACHED
+
+#53 [synthetic dependencies 2/4] WORKDIR /probe
+#53 CACHED
+
+#54 [synthetic dependencies 3/4] COPY apps/probe/package*.json ./
+#54 CACHED
+
+#55 [synthetic dependencies 4/4] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+#55 CACHED
+
+#56 [synthetic stage-1 2/5] RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -qq && apt-get purge -y gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 && apt-get autoremove -y && rm -rf /usr/lib/node_modules/npm /var/lib/apt/lists/*
+#56 CACHED
+
+#57 [synthetic stage-1 4/5] COPY --from=dependencies /probe/node_modules ./node_modules
+#57 CACHED
+
+#58 [redis] exporting to image
+#58 exporting layers 0.0s done
+#58 exporting manifest sha256:0e94b71ba84acec578778e98fddbbf45f27034313b621c8d7535ec4128bd9555 0.1s done
+#58 exporting config sha256:5b2f20e4f2883baa66147c5dfccb2673eebd27737ee1e0641b1c68cf20812c83 0.1s done
+#58 exporting attestation manifest sha256:493a546323ebcd34e96304becf80901050c276ad8fb163d7fa617938e4b41848 0.0s done
+#58 exporting manifest list sha256:4b4c6b5452ea4fb4cb390818889ac8d340bef62818759b22e79fc5e0dedd1fe0 0.0s done
+#58 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-redis:latest done
+#58 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-redis:latest 0.2s done
+#58 DONE 0.5s
+
+#59 [synthetic stage-1 5/5] COPY apps/probe/package.json apps/probe/probe.mjs ./
+#59 CACHED
+
+#60 [synthetic] exporting to image
+#60 exporting layers 0.0s done
+#60 exporting manifest sha256:5d2c56214bf9f4eda11586b7929b6c5dfc95046b822b4f5d491e5053785393d0
+#60 ...
+
+#61 [worker build 4/8] RUN npm ci --ignore-scripts --no-audit --no-fund
+#61 CACHED
+
+#62 [worker build 6/8] COPY packages/db ./packages/db
+#62 CACHED
+
+#63 [worker stage-1 6/9] COPY --from=build /srv/app/apps/api ./apps/api
+#63 CACHED
+
+#64 [worker stage-1 2/9] RUN apk add --no-cache busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13  && rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#64 CACHED
+
+#65 [worker build 7/8] RUN npm run build
+#65 CACHED
+
+#66 [worker stage-1 3/9] WORKDIR /srv/app
+#66 CACHED
+
+#67 [worker stage-1 5/9] COPY --from=build /srv/app/node_modules ./node_modules
+#67 CACHED
+
+#68 [worker build 5/8] COPY apps ./apps
+#68 CACHED
+
+#69 [worker build 8/8] RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+#69 CACHED
+
+#70 [worker build 2/8] WORKDIR /srv/app
+#70 CACHED
+
+#71 [worker stage-1 4/9] COPY --from=build /srv/app/package.json ./package.json
+#71 CACHED
+
+#72 [worker stage-1 7/9] COPY --from=build /srv/app/apps/worker ./apps/worker
+#72 CACHED
+
+#73 [worker stage-1 8/9] COPY --from=build /srv/app/packages/db ./packages/db
+#73 CACHED
+
+#74 [worker build 3/8] COPY package*.json ./
+#74 CACHED
+
+#75 [worker stage-1 9/9] COPY --from=build /srv/app/dist ./dist
+#75 CACHED
+
+#60 [synthetic] exporting to image
+#60 exporting manifest sha256:5d2c56214bf9f4eda11586b7929b6c5dfc95046b822b4f5d491e5053785393d0 0.5s done
+#60 exporting config sha256:9b8ee66642afb5bee4befecf850e470bac389c97892681f8201bf96d830f4d18
+#60 exporting config sha256:9b8ee66642afb5bee4befecf850e470bac389c97892681f8201bf96d830f4d18 0.3s done
+#60 exporting attestation manifest sha256:0d70ba5318185e1bab3fa5cc8423317224c9bc67fab1cce73ac4285493b4a4b4
+#60 ...
+
+#76 [prometheus] exporting to image
+#76 exporting layers 0.0s done
+#76 exporting manifest sha256:73805ffa7881eedc11e4979419658c3fd600f22a5609df05b757d0b68c3cd1de 0.2s done
+#76 exporting config sha256:a34a16fab2bf455a589df1bcd1bc2d80a6fb1f317bde58438076bcf8f6b5cf4c 0.0s done
+#76 exporting attestation manifest sha256:027f6c5e231c045ca9583d8845be12df88afffce81a27d85cef95e898492ff80 0.1s done
+#76 exporting manifest list sha256:9420a5d1e7ec54ce377603087d9fc2823fc12fae6ff73600116d1e4ba93e2747 0.4s done
+#76 naming to docker.io/library/edxso-prometheus:local 0.2s done
+#76 unpacking to docker.io/library/edxso-prometheus:local 0.3s done
+#76 DONE 1.5s
+
+#60 [synthetic] exporting to image
+#60 exporting attestation manifest sha256:0d70ba5318185e1bab3fa5cc8423317224c9bc67fab1cce73ac4285493b4a4b4 0.3s done
+#60 exporting manifest list sha256:46d30fcce0e3dd702cde03d056f5f725b73337b597b36435d96f9dc5c5d899ca
+#60 exporting manifest list sha256:46d30fcce0e3dd702cde03d056f5f725b73337b597b36435d96f9dc5c5d899ca 0.2s done
+#60 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-synthetic:latest
+#60 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-synthetic:latest 0.1s done
+#60 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-synthetic:latest
+#60 ...
+
+#77 [alertmanager] exporting to image
+#77 exporting layers 0.0s done
+#77 exporting manifest sha256:4f02dfdbd5f3f1c0f0b5e5dc86487e0ba7e22d009de44d72ec0f9b6040f566be 0.4s done
+#77 exporting config sha256:f8136432487ea422b7a77a775f3b5f29ee2393bcbc2afde27770a9922dfe4a20 0.2s done
+#77 exporting attestation manifest sha256:202a6f174652c62a642bfea62293a3b461541db6c43c131955eff96d9d63c35e 0.3s done
+#77 exporting manifest list sha256:42bde2edb45045f9c54a275ae79f10be7943ab1078e80f4fd1de455c7ea5203b 0.2s done
+#77 naming to docker.io/library/edxso-alertmanager:local 0.1s done
+#77 unpacking to docker.io/library/edxso-alertmanager:local 0.1s done
+#77 DONE 1.7s
+
+#60 [synthetic] exporting to image
+#60 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-synthetic:latest 0.1s done
+#60 DONE 1.9s
+
+#78 [api] exporting to image
+#78 exporting layers 0.0s done
+#78 exporting manifest sha256:0c4a8cfd810ed0cbbdfe3eab4bd0b84c63d901dddd213f9d9720b1596c2a0b59 0.2s done
+#78 exporting config sha256:d7f2db411ae0048a4ce74be5639d23009d3ab584cac9d5c3364df42c6a3b0a0a 0.2s done
+#78 exporting attestation manifest sha256:da2dcb31765542e393be5a72a8d2ef2a7cf9401e0c9caace52206baa22bedb28 0.3s done
+#78 exporting manifest list sha256:ffd647d128ff00d2c399327af8cbf846ad146f559c708ec4656fbaac9e41b33c 0.1s done
+#78 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-api:latest 0.0s done
+#78 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-api:latest 0.1s done
+#78 DONE 1.3s
+
+#79 [worker] exporting to image
+#79 exporting layers 0.0s done
+#79 exporting manifest sha256:0bad6c7d37556ae0aa148cf1d1baf695094aa847da51e8faf62488292be64c6e 0.2s done
+#79 exporting config sha256:c51285aae1d49a55cb1d0a78e5a3c5aafc5ea9b6c5e50f8e8c1f03b471fcdf56 0.2s done
+#79 exporting attestation manifest sha256:0b2a8dec95b59469857edbfbd5a4b5aa0df8fdbdb64bcfc1ccf657dd385966b3 0.3s done
+#79 exporting manifest list sha256:264c6bb8a89756d423f618bf4dcc2e065b5f22b0b32af1b39cdbeaa0f725bd23 0.1s done
+#79 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-worker:latest 0.1s done
+#79 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-worker:latest 0.1s done
+#79 DONE 1.3s
+
+#80 [dashboard] exporting to image
+#80 exporting layers 0.0s done
+#80 exporting manifest sha256:e8fe58439fe57e3e420b6befae14ab2b39f5141c5969c9d21890e4c5b5b9f33a 0.2s done
+#80 exporting config sha256:acaabc9dd1e0b660a6206273fbc0f374e6df7ae14b8fc1f54baa6873c96dfd92 0.2s done
+#80 exporting attestation manifest sha256:71e3180d6e8ed96c5d3c578f8aaf1be5e4ac79caf7f927ea518abea0a1b46e03 0.3s done
+#80 exporting manifest list sha256:99e02b0e3f610ae53a379eadb689cc6fe8ee0799f1d63ce3c5a1aff79c72117a 0.1s done
+#80 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-dashboard:latest 0.1s done
+#80 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-dashboard:latest 0.1s done
+#80 DONE 1.3s
+
+#81 [migrate] exporting to image
+#81 exporting layers 0.0s done
+#81 exporting manifest sha256:a1f5a99a7bbe15cad9f3e71fb766e49db7e3944c7a9cb2f72f5127910199e997 0.2s done
+#81 exporting config sha256:9d563938305385599c99949ce9a19ac1779c76389cbda7b8929057fb10c5e5b0 0.2s done
+#81 exporting attestation manifest sha256:da90808b63943ce777bad50fd2bd1a8816e846dadb9dba8cab10ecedee55a4f2 0.3s done
+#81 exporting manifest list sha256:1d3aa3e74895dae57d5a96f5391805d5aa0462bf7481e01df75ca42dfb9f5b22 0.1s done
+#81 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-migrate:latest 0.1s done
+#81 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-migrate:latest 0.1s done
+#81 DONE 1.3s
+
+#82 [alert-receiver] exporting to image
+#82 exporting layers 0.0s done
+#82 exporting manifest sha256:b93270094f3dc02b1276f442a701f7a67d0c7a1437045aa4525d72589d5e2c03 0.2s done
+#82 exporting config sha256:91d461d65c9099d47ce67ae73009958251f1adbbb0d4d1985beb54b0afd575af 0.2s done
+#82 exporting attestation manifest sha256:fa34e8add581e98188d865dff9e1075b945425660fe0b0e7f681f99568157c87 0.3s done
+#82 exporting manifest list sha256:1695de0c6e68a9ade9eccacd084565dd02ac70eae25182cbb3aacd070dcf2c7b 0.1s done
+#82 naming to docker.io/library/edxso-test-monitoring-04e5e07cfc-alert-receiver:latest 0.1s done
+#82 unpacking to docker.io/library/edxso-test-monitoring-04e5e07cfc-alert-receiver:latest 0.1s done
+#82 DONE 1.3s
+
+#83 [db] resolving provenance for metadata file
+#83 DONE 0.2s
+
+#84 [alertmanager] resolving provenance for metadata file
+#84 DONE 0.2s
+
+#85 [prometheus] resolving provenance for metadata file
+#85 DONE 0.1s
+
+#86 [redis] resolving provenance for metadata file
+#86 DONE 0.2s
+
+#87 [synthetic] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [worker] resolving provenance for metadata file
+#88 DONE 0.4s
+
+#89 [dashboard] resolving provenance for metadata file
+#89 DONE 0.5s
+
+#90 [migrate] resolving provenance for metadata file
+#90 DONE 0.2s
+
+#91 [alert-receiver] resolving provenance for metadata file
+#91 DONE 0.1s
+
+#92 [api] resolving provenance for metadata file
+#92 DONE 0.0s
+ Image edxso-test-monitoring-04e5e07cfc-api Built
+ Image edxso-prometheus:local Built
+ Image edxso-alertmanager:local Built
+ Image edxso-test-monitoring-04e5e07cfc-alert-receiver Built
+ Image edxso-test-monitoring-04e5e07cfc-migrate Built
+ Image edxso-test-monitoring-04e5e07cfc-worker Built
+ Image edxso-test-monitoring-04e5e07cfc-dashboard Built
+ Image edxso-test-monitoring-04e5e07cfc-redis Built
+ Image edxso-test-monitoring-04e5e07cfc-synthetic Built
+ Image edxso-test-monitoring-04e5e07cfc-db Built
+ Network edxso-test-monitoring-04e5e07cfc_private Creating
+ Network edxso-test-monitoring-04e5e07cfc_monitor Creating
+ Volume edxso-test-monitoring-04e5e07cfc_redis_data Creating
+ Volume edxso-test-monitoring-04e5e07cfc_pg_data Creating
+ Network edxso-test-monitoring-04e5e07cfc_origin Creating
+ Network edxso-test-monitoring-04e5e07cfc_frontend Creating
+ Network edxso-test-monitoring-04e5e07cfc_frontend Creating
+ Network edxso-test-monitoring-04e5e07cfc_ops Creating
+ Volume edxso-test-monitoring-04e5e07cfc_alertmanager_data Creating
+ Volume edxso-test-monitoring-04e5e07cfc_alertmanager_data Creating
+ Network edxso-test-monitoring-04e5e07cfc_ops Creating
+ Network edxso-test-monitoring-04e5e07cfc_origin Creating
+ Network edxso-test-monitoring-04e5e07cfc_monitor Creating
+ Network edxso-test-monitoring-04e5e07cfc_private Creating
+ Volume edxso-test-monitoring-04e5e07cfc_pg_data Creating
+ Volume edxso-test-monitoring-04e5e07cfc_prometheus_data Creating
+ Volume edxso-test-monitoring-04e5e07cfc_prometheus_data Creating
+ Volume edxso-test-monitoring-04e5e07cfc_redis_data Creating
+ Volume edxso-test-monitoring-04e5e07cfc_alertmanager_data Created
+ Volume edxso-test-monitoring-04e5e07cfc_alertmanager_data Created
+ Volume edxso-test-monitoring-04e5e07cfc_redis_data Created
+ Volume edxso-test-monitoring-04e5e07cfc_redis_data Created
+ Volume edxso-test-monitoring-04e5e07cfc_pg_data Created
+ Volume edxso-test-monitoring-04e5e07cfc_pg_data Created
+ Network edxso-test-monitoring-04e5e07cfc_private Error Error response from daemon: all predefined address pools have been fully subnetted
+ network:private failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-04e5e07cfc_origin Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-04e5e07cfc_frontend Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume edxso-test-monitoring-04e5e07cfc_prometheus_data Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/volumes/create": failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-04e5e07cfc_monitor Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+ Network edxso-test-monitoring-04e5e07cfc_ops Error error during connect: Post "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.55/networks/create": failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+failed to create network edxso-test-monitoring-04e5e07cfc_private: Error response from daemon: all predefined address pools have been fully subnetted
+COMMAND: docker compose -p edxso-test-monitoring-04e5e07cfc down --volumes (only disposable drill resources)
+ Network edxso-test-monitoring-04e5e07cfc_ops Removing
+ Network edxso-test-monitoring-04e5e07cfc_monitor Removing
+ Network edxso-test-monitoring-04e5e07cfc_frontend Removing
+ Network edxso-test-monitoring-04e5e07cfc_origin Removing
+ Volume edxso-test-monitoring-04e5e07cfc_prometheus_data Removing
+ Volume edxso-test-monitoring-04e5e07cfc_redis_data Removing
+ Volume edxso-test-monitoring-04e5e07cfc_alertmanager_data Removing
+ Volume edxso-test-monitoring-04e5e07cfc_pg_data Removing
+ Volume edxso-test-monitoring-04e5e07cfc_redis_data Removed
+ Volume edxso-test-monitoring-04e5e07cfc_pg_data Removed
+ Volume edxso-test-monitoring-04e5e07cfc_alertmanager_data Removed
+ Volume edxso-test-monitoring-04e5e07cfc_prometheus_data Removed
+ Network edxso-test-monitoring-04e5e07cfc_monitor Removed
+ Network edxso-test-monitoring-04e5e07cfc_origin Removed
+ Network edxso-test-monitoring-04e5e07cfc_frontend Removed
+ Network edxso-test-monitoring-04e5e07cfc_ops Removed
+ENVIRONMENT_RESTORED; LEGACY_VOLUME_PRESENT_AT_START=True; PRESERVATION_CHECK=PASS
+Exception: <REPOSITORY>\scripts\monitoring\incident-drill-immutable.ps1:66
+Line |
+  66 |   if($LASTEXITCODE -ne 0){throw 'Monitoring stack startup failed'}
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Monitoring stack startup failed
+UTC_END=2026-12-30T22:35:43.0839172+00:00 EXIT=1

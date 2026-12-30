@@ -1,0 +1,4 @@
+{"fixture":"timeout_then_ok","calls":3,"exit":0,"result":"PASS"}
+{"fixture":"timeout_twice","calls":2,"exit":1,"result":"PASS"}
+{"fixture":"different_origin","calls":1,"exit":1,"result":"PASS"}
+{"fixture":"wrong_bundle","calls":2,"exit":1,"result":"PASS"}

@@ -1,0 +1,152 @@
+{
+  "retrievedUTC": "2026-12-30T22:27:41.8507310+00:00",
+  "source": "https://registry.npmjs.org/{package}",
+  "records": [
+    {
+      "package": "html-webpack-plugin",
+      "version": "5.6.7",
+      "latest": "5.6.8",
+      "publishedUTC": "2026-04-17T14:37:42.5250000Z",
+      "eligibleUTC": "2026-04-20T14:37:42.5250000Z",
+      "dependencies": {
+        "lodash": "^4.17.21",
+        "tapable": "^2.0.0",
+        "pretty-error": "^4.0.0",
+        "html-minifier-terser": "^6.0.2",
+        "@types/html-minifier-terser": "^6.0.0"
+      },
+      "main": "index.js",
+      "type": null
+    },
+    {
+      "package": "html-webpack-plugin",
+      "version": "5.6.8",
+      "latest": "5.6.8",
+      "publishedUTC": "2026-07-25T11:19:58.3900000Z",
+      "eligibleUTC": "2026-07-28T11:19:58.3900000Z",
+      "dependencies": {
+        "lodash": "^4.17.21",
+        "tapable": "^2.0.0",
+        "pretty-error": "^4.0.0",
+        "html-minifier-terser": "^6.0.2",
+        "@types/html-minifier-terser": "^6.0.0"
+      },
+      "main": "index.js",
+      "type": null
+    },
+    {
+      "package": "html-minifier-terser",
+      "version": "6.1.0",
+      "latest": "8.0.0",
+      "publishedUTC": "2021-11-22T09:08:47.4450000Z",
+      "eligibleUTC": "2021-11-25T09:08:47.4450000Z",
+      "dependencies": null,
+      "main": "src/htmlminifier.js",
+      "type": null
+    },
+    {
+      "package": "html-minifier-terser",
+      "version": "8.0.0",
+      "latest": "8.0.0",
+      "publishedUTC": "2026-12-26T10:52:17.7130000Z",
+      "eligibleUTC": "2026-12-29T10:52:17.7130000Z",
+      "dependencies": null,
+      "main": "./dist/htmlminifier.cjs",
+      "type": "module"
+    },
+    {
+      "package": "html-minifier-terser",
+      "version": "8.0.1",
+      "latest": "8.0.0",
+      "publishedUTC": null,
+      "eligibleUTC": null,
+      "dependencies": null,
+      "main": null,
+      "type": null
+    },
+    {
+      "package": "html-minifier",
+      "version": "5.6.1",
+      "latest": "5.8.3",
+      "publishedUTC": "2026-12-22T18:32:15.3510000Z",
+      "eligibleUTC": "2026-12-25T18:32:15.3510000Z",
+      "dependencies": null,
+      "main": null,
+      "type": "module"
+    },
+    {
+      "package": "html-minifier",
+      "version": "5.6.3",
+      "latest": "5.8.3",
+      "publishedUTC": "2026-12-27T20:20:59.2510000Z",
+      "eligibleUTC": "2026-12-30T20:20:59.2510000Z",
+      "dependencies": null,
+      "main": null,
+      "type": "module"
+    },
+    {
+      "package": "html-minifier",
+      "version": "5.6.4",
+      "latest": "5.8.3",
+      "publishedUTC": "2026-12-28T12:50:47.8420000Z",
+      "eligibleUTC": "2026-12-31T12:50:47.8420000Z",
+      "dependencies": {
+        "svgo": "^4.1.0",
+        "acorn": "^8.19.2",
+        "terser": "^5.51.4",
+        "entities": "^9.0.0",
+        "commander": "^15.1.0",
+        "lightningcss": "^1.33.0"
+      },
+      "main": null,
+      "type": "module"
+    },
+    {
+      "package": "html-minifier",
+      "version": "5.6.5",
+      "latest": "5.8.3",
+      "publishedUTC": "2026-12-28T19:24:50.2050000Z",
+      "eligibleUTC": "2026-12-31T19:24:50.2050000Z",
+      "dependencies": {
+        "svgo": "^4.1.0",
+        "acorn": "^8.19.2",
+        "terser": "^5.51.4",
+        "entities": "^9.0.0",
+        "commander": "^15.1.0",
+        "lightningcss": "^1.33.0"
+      },
+      "main": null,
+      "type": "module"
+    },
+    {
+      "package": "html-minifier",
+      "version": "5.7.0",
+      "latest": "5.8.3",
+      "publishedUTC": "2026-12-29T11:23:57.4380000Z",
+      "eligibleUTC": "2027-01-01T11:23:57.4380000Z",
+      "dependencies": null,
+      "main": null,
+      "type": "module"
+    },
+    {
+      "package": "html-minifier",
+      "version": "5.8.3",
+      "latest": "5.8.3",
+      "publishedUTC": "2026-12-30T19:36:03.6390000Z",
+      "eligibleUTC": "2027-01-02T19:36:03.6390000Z",
+      "dependencies": null,
+      "main": null,
+      "type": "module"
+    },
+    {
+      "package": "html-minifier-next",
+      "version": "9.1.4",
+      "latest": "9.1.4",
+      "publishedUTC": "2026-12-09T11:08:52.1740000Z",
+      "eligibleUTC": "2026-12-12T11:08:52.1740000Z",
+      "dependencies": null,
+      "main": null,
+      "type": "module"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+UTC_START=2026-12-30T18:38:47.0140514+00:00
+SOURCE_REVISION=f06235c6bd38aab777432a89037333fb5c79a3f8
+COMMAND=Git Bash scripts/security/audit-prometheus-ui.sh
+Cloning into '<LOCAL_TEMP>/edxso-prom-ui-audit.XHkAkEnO/source'...
+warning: refs/tags/v3.17.0 c3595012a690631cef3726ae3fdd013cf934991c is not a commit!
+Note: switching to '09044a3c117f4690a75518ae0ef591a9c7181939'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  35% (10/28)
+Updating files:  39% (11/28)
+Updating files:  42% (12/28)
+Updating files:  46% (13/28)
+Updating files:  50% (14/28)
+Updating files:  53% (15/28)
+Updating files:  57% (16/28)
+Updating files:  60% (17/28)
+Updating files:  64% (18/28)
+Updating files:  67% (19/28)
+Updating files:  71% (20/28)
+Updating files:  75% (21/28)
+Updating files:  78% (22/28)
+Updating files:  82% (23/28)
+Updating files:  85% (24/28)
+Updating files:  89% (25/28)
+Updating files:  92% (26/28)
+Updating files:  96% (27/28)
+Updating files: 100% (28/28)
+Updating files: 100% (28/28), done.
+NODE_FORGE_AGE_EXCEPTION_RETIRED
+11 vulnerabilities found
+Severity: 1 low | 10 moderate
+┌─────────────────────┬────────────────────────────────────────────────────────┐
+│ high                │ HTML Minifier: Denial of service through quadratic     │
+│                     │ processing time on crafted input                       │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Package             │ html-minifier-terser                                   │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Vulnerable versions │ <=8.0.0                                                │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Patched versions    │ >=8.0.1                                                │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Paths               │ .>react-app-rewired>react-scripts>html-webpack-        │
+│                     │ plugin>html-minifier-terser                            │
+│                     │                                                        │
+│                     │ .>react-scripts>html-webpack-plugin>html-minifier-     │
+│                     │ terser                                                 │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ More info           │ https://github.com/advisories/GHSA-8hjf-fpv2-qp3w      │
+└─────────────────────┴────────────────────────────────────────────────────────┘
+┌─────────────────────┬────────────────────────────────────────────────────────┐
+│ high                │ HTML Minifier: Template injection through escaped      │
+│                     │ template delimiters that minification decodes          │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Package             │ html-minifier-terser                                   │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Vulnerable versions │ <=8.0.0                                                │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Patched versions    │ >=8.0.1                                                │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Paths               │ .>react-app-rewired>react-scripts>html-webpack-        │
+│                     │ plugin>html-minifier-terser                            │
+│                     │                                                        │
+│                     │ .>react-scripts>html-webpack-plugin>html-minifier-     │
+│                     │ terser                                                 │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ More info           │ https://github.com/advisories/GHSA-fqqw-8w82-9whr      │
+└─────────────────────┴────────────────────────────────────────────────────────┘
+36 vulnerabilities found
+Severity: 3 low | 31 moderate | 2 high
+Prometheus UI dependency gate failed: root=0 react=1
+UTC_END=2026-12-30T18:39:14.4475509+00:00 EXIT=1

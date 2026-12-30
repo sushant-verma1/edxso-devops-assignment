@@ -1,0 +1,122 @@
+[
+  {
+    "service": "alert-receiver",
+    "created": "2026-12-30T22:39:29.627653667Z",
+    "image": "sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "506b478123511aeab57bf782bbe6f0e8e35f4dbad1575839bb3ba23a352b66f8",
+    "highCritical": 0
+  },
+  {
+    "service": "alertmanager",
+    "created": "2026-12-30T22:38:17.678689023Z",
+    "image": "sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "230f1b7de772f448355b21523367c2a60498396f3e84baa94ffe779bc9dcbd93",
+    "highCritical": 0
+  },
+  {
+    "service": "api-fault",
+    "created": "2026-12-30T22:40:22.269890975Z",
+    "image": "sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "beabe50b3d347807378fda0686e1502aef474e124917c697cb3e35fb12144a30",
+    "highCritical": 0
+  },
+  {
+    "service": "api",
+    "created": "2026-12-30T22:39:52.463365001Z",
+    "image": "sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "d680279c61db5fe0f551ceec95184e507fb3e6acb0c43a367e0741be0dbd6d25",
+    "highCritical": 0
+  },
+  {
+    "service": "dashboard",
+    "created": "2026-12-30T22:38:23.516900555Z",
+    "image": "sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "874f22cfe5fc135c14b36df88ff9d0d1d07c98fd945b2a10b6a05c5f22b20480",
+    "highCritical": 0
+  },
+  {
+    "service": "db",
+    "created": "2026-12-30T22:39:40.428821767Z",
+    "image": "sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "adbf4cf37c16c6e5ec95964bf354102142e76453edb176911cc839604bf24f1a",
+    "highCritical": 0
+  },
+  {
+    "service": "edge",
+    "created": "2026-12-30T22:39:50.508896142Z",
+    "image": "sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "819b7d19234a9883f435c2198f7c31f4acf22518555f58510db58a24b89343f6",
+    "highCritical": 0
+  },
+  {
+    "service": "migrate",
+    "created": "2026-12-30T22:39:55.039365709Z",
+    "image": "sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "98f9546ffb046706cbdbb4927f72cff1118ad2523233c0df2a73e9150522970d",
+    "highCritical": 0
+  },
+  {
+    "service": "prometheus",
+    "created": "2026-12-30T22:38:11.420891201Z",
+    "image": "sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "e57baa78493cde4b77a7fc6f76d581ff6a9b7be963c1f5fc118c119b6c697937",
+    "highCritical": 0
+  },
+  {
+    "service": "redis",
+    "created": "2026-12-30T22:39:44.481881666Z",
+    "image": "sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "9152070ce08d274846aeaf64f566d6f18554248e4fadba68c159d7b0550fbc1c",
+    "highCritical": 0
+  },
+  {
+    "service": "synthetic",
+    "created": "2026-12-30T22:39:23.82416993Z",
+    "image": "sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "ab6e9280f03887a11cb383fb6328801eae8a1b620d81088c89a891ef945c667f",
+    "highCritical": 0
+  },
+  {
+    "service": "worker",
+    "created": "2026-12-30T22:39:27.010567478Z",
+    "image": "sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2",
+    "scanner": {
+      "Version": "0.77.0"
+    },
+    "reportSha256": "8f4f8cb9f5dc8afbe89f461b442309f863a40822c749d61980e2aa9486f53f0e",
+    "highCritical": 0
+  }
+]

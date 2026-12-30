@@ -1,0 +1,13 @@
+UTC_START=2026-12-30T22:35:27.4993653+00:00
+IMAGE_ID=sha256:0b36326ee9e075d15d6849d071039ce7f9e91d491d9642014c77dad8050c9c21
+Processing test file: /etc/prometheus/alerts.test.yml
+  SUCCESS
+
+Processing test file: /etc/prometheus/dashboard-boundaries.test.yml
+  SUCCESS
+
+MODE=current legacy_marker=False
+{"scenario":"prometheus_browser_query","mode":"current","expression":"vector(7)","value":7,"result":"PASS"}
+MODE=legacy legacy_marker=True
+{"scenario":"prometheus_browser_query","mode":"legacy","expression":"vector(7)","value":7,"result":"PASS"}
+UTC_END=2026-12-30T22:35:45.6582970+00:00 EXIT=0

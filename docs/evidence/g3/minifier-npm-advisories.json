@@ -1,0 +1,122 @@
+{
+  "html-minifier-terser": [
+    {
+      "id": 1255112,
+      "url": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v",
+      "title": "HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements",
+      "severity": "moderate",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-79",
+        "CWE-116"
+      ],
+      "cvss": {
+        "score": 6.1,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+    },
+    {
+      "id": 1255115,
+      "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+      "title": "HTML Minifier: Denial of service through quadratic processing time on crafted input",
+      "severity": "high",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-407",
+        "CWE-1333"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      }
+    },
+    {
+      "id": 1255118,
+      "url": "https://github.com/advisories/GHSA-64vc-xmc6-68xc",
+      "title": "HTML Minifier: `minifyURLs` origin confusion: same-origin URLs rewritten to `javascript:` (XSS) or cross-origin hosts",
+      "severity": "moderate",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-79",
+        "CWE-601"
+      ],
+      "cvss": {
+        "score": 4.7,
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+    },
+    {
+      "id": 1255121,
+      "url": "https://github.com/advisories/GHSA-w94h-pxwq-2r67",
+      "title": "HTML Minifier: XSS through `processScripts` templates when `decodeEntities` or `minifyCSS` is enabled",
+      "severity": "moderate",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-79",
+        "CWE-116"
+      ],
+      "cvss": {
+        "score": 6.1,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+    },
+    {
+      "id": 1255142,
+      "url": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg",
+      "title": "HTML Minifier: XSS through malformed markup read differently than in browsers",
+      "severity": "moderate",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-79",
+        "CWE-116"
+      ],
+      "cvss": {
+        "score": 6.1,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+    },
+    {
+      "id": 1255145,
+      "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+      "title": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
+      "severity": "high",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-116",
+        "CWE-1336"
+      ],
+      "cvss": {
+        "score": 8.1,
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      }
+    },
+    {
+      "id": 1255148,
+      "url": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
+      "title": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
+      "severity": "moderate",
+      "vulnerable_versions": "<=8.0.0",
+      "cwe": [
+        "CWE-79"
+      ],
+      "cvss": {
+        "score": 4.7,
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+    },
+    {
+      "id": 1255159,
+      "url": "https://github.com/advisories/GHSA-xwg2-h89f-j6f4",
+      "title": "HTML Minifier: Default `ignoreCustomFragment`s allows XSS by matching text in separate values as one template block",
+      "severity": "moderate",
+      "vulnerable_versions": ">=5.0.0 <=8.0.0",
+      "cwe": [
+        "CWE-79"
+      ],
+      "cvss": {
+        "score": 6.1,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+    }
+  ]
+}

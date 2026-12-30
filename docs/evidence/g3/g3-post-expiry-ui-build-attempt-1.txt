@@ -1,0 +1,346 @@
+UTC_START=2026-12-30T18:38:26.0476183+00:00
+SOURCE_REVISION=f06235c6bd38aab777432a89037333fb5c79a3f8
+COMMAND=docker build --no-cache --target ui --progress plain -t edxso-post-expiry-ui:verification -f infra/prometheus/Dockerfile .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.77kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#2 ...
+
+#3 [auth] library/golang:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 ...
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#2 DONE 2.2s
+
+#5 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#5 DONE 2.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 180B 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [ui 1/6] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#8 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#8 CACHED
+
+#9 [source 1/3] FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+#9 resolve docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa 0.0s done
+#9 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 724.97kB 0.2s done
+#7 DONE 0.2s
+
+#10 [ui 2/6] RUN npm install -g pnpm@11.11.0
+#10 ...
+
+#11 [source 2/3] RUN apk add --no-cache git
+#11 2.330 ( 1/12) Installing brotli-libs (1.2.1-r0)
+#11 2.394 ( 2/12) Installing c-ares (1.34.9-r0)
+#11 2.415 ( 3/12) Installing libunistring (1.4.2-r0)
+#11 2.495 ( 4/12) Installing libidn2 (2.3.8-r0)
+#11 2.521 ( 5/12) Installing nghttp2-libs (1.71.0-r0)
+#11 2.544 ( 6/12) Installing libpsl (0.21.5-r3)
+#11 2.567 ( 7/12) Installing zstd-libs (1.6.0-r1)
+#11 2.607 ( 8/12) Installing libcurl (8.24.0-r0)
+#11 2.654 ( 9/12) Installing libexpat (2.11.0-r0)
+#11 2.680 (10/12) Installing pcre2 (10.49-r0)
+#11 2.723 (11/12) Installing git (2.56.1-r0)
+#11 3.131 (12/12) Installing git-init-template (2.56.1-r0)
+#11 3.149 Executing busybox-1.38.0-r9.trigger
+#11 3.177 OK: 21.0 MiB in 29 packages
+#11 DONE 3.5s
+
+#12 [source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#12 0.422 Cloning into '/src'...
+#12 ...
+
+#10 [ui 2/6] RUN npm install -g pnpm@11.11.0
+#10 5.636
+#10 5.636 added 1 package in 4s
+#10 5.643 npm notice
+#10 5.643 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#10 5.643 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#10 5.643 npm notice To update run: npm install -g npm@12.2.3
+#10 5.643 npm notice
+#10 DONE 5.8s
+
+#12 [source 3/3] RUN git clone --depth 1 --branch v3.17.0 https://github.com/prometheus/prometheus.git /src && test "$(git -C /src rev-parse HEAD)" = 09044a3c117f4690a75518ae0ef591a9c7181939
+#12 2.828 warning: refs/tags/v3.17.0 c3595012a690631cef3726ae3fdd013cf934991c is not a commit!
+#12 2.830 Note: switching to '09044a3c117f4690a75518ae0ef591a9c7181939'.
+#12 2.830
+#12 2.830 You are in 'detached HEAD' state. You can look around, make experimental
+#12 2.830 changes and commit them, and you can discard any commits you make in this
+#12 2.830 state without impacting any branches by switching back to a branch.
+#12 2.830
+#12 2.830 If you want to create a new branch to retain commits you create, you may
+#12 2.830 do so (now or later) by using -c with the switch command. Example:
+#12 2.830
+#12 2.830   git switch -c <new-branch-name>
+#12 2.830
+#12 2.830 Or undo this operation with:
+#12 2.830
+#12 2.830   git switch -
+#12 2.830
+#12 2.830 Turn off this advice by setting config variable advice.detachedHead to false
+#12 2.830
+#12 DONE 3.5s
+
+#13 [ui 3/6] COPY --from=source /src/web/ui /ui
+#13 DONE 0.2s
+
+#14 [ui 4/6] COPY infra/prometheus/ui-patch/ /ui/
+#14 DONE 0.1s
+
+#15 [ui 5/6] WORKDIR /ui
+#15 DONE 0.0s
+
+#16 [ui 6/6] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+#16 0.257 NODE_FORGE_AGE_EXCEPTION_RETIRED
+#16 1.495 Scope: all 4 workspace projects
+#16 1.720 ? Verifying lockfile against supply-chain policies (725 entries)...
+#16 1.741 Lockfile is up to date, resolution step is skipped
+#16 2.018 Progress: resolved 1, reused 0, downloaded 0, added 0
+#16 2.214 Packages: +620
+#16 2.214 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#16 3.025 Progress: resolved 620, reused 0, downloaded 0, added 0
+#16 4.095 Progress: resolved 620, reused 0, downloaded 83, added 4
+#16 5.162 Progress: resolved 620, reused 0, downloaded 186, added 15
+#16 6.211 Progress: resolved 620, reused 0, downloaded 271, added 24
+#16 7.245 Progress: resolved 620, reused 0, downloaded 365, added 39
+#16 8.312 Progress: resolved 620, reused 0, downloaded 444, added 63
+#16 9.365 Progress: resolved 620, reused 0, downloaded 504, added 79
+#16 10.43 Progress: resolved 620, reused 0, downloaded 542, added 84
+#16 11.41 Progress: resolved 620, reused 0, downloaded 594, added 90
+#16 12.43 Progress: resolved 620, reused 0, downloaded 613, added 141
+#16 13.44 Progress: resolved 620, reused 0, downloaded 615, added 271
+#16 14.46 Progress: resolved 620, reused 0, downloaded 615, added 413
+#16 14.76 [WARN] Request took 13254ms: https://registry.npmjs.org/pnpm
+#16 14.80
+#16 14.80    ╭──────────────────────────────────────────╮
+#16 14.80    │                                          │
+#16 14.80    │   Update available! 11.11.0 → 12.31.0.   │
+#16 14.80    │   Changelog: https://pnpm.io/v/12.31.0   │
+#16 14.80    │     To update, run: pnpm add -g pnpm     │
+#16 14.80    │                                          │
+#16 14.80    ╰──────────────────────────────────────────╯
+#16 14.80
+#16 15.47 Progress: resolved 620, reused 0, downloaded 616, added 541
+#16 16.52 Progress: resolved 620, reused 0, downloaded 618, added 617
+#16 17.28 Progress: resolved 620, reused 0, downloaded 618, added 620, done
+#16 18.15 ✓ Lockfile passes supply-chain policies (725 entries in 16.4s)
+#16 18.35 .../node_modules/unrs-resolver postinstall$ node postinstall.js
+#16 18.60 .../node_modules/unrs-resolver postinstall: Done
+#16 18.97
+#16 18.97 devDependencies:
+#16 18.97 + @types/jest 30.0.0
+#16 18.97 + @typescript-eslint/eslint-plugin 8.71.2
+#16 18.97 + @typescript-eslint/parser 8.71.2
+#16 18.97 + @typescript/native <- typescript 7.0.2
+#16 18.97 + eslint-config-prettier 10.1.8
+#16 18.97 + prettier 3.9.10
+#16 18.97 + ts-jest 29.4.15
+#16 18.97 + typescript <- @typescript/typescript6 6.0.2
+#16 18.97 + vite 8.4.6
+#16 18.97
+#16 19.16 Done in 18.8s using pnpm v11.11.0
+#16 21.20 ? Verifying lockfile against supply-chain policies (1393 entries)...
+#16 21.23 Lockfile is up to date, resolution step is skipped
+#16 21.61 Progress: resolved 1, reused 0, downloaded 0, added 0
+#16 22.16 Packages: +1382
+#16 22.16 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#16 22.73 Progress: resolved 1382, reused 28, downloaded 0, added 0
+#16 23.73 Progress: resolved 1382, reused 262, downloaded 0, added 0
+#16 24.84 Progress: resolved 1382, reused 356, downloaded 57, added 0
+#16 25.86 Progress: resolved 1382, reused 356, downloaded 146, added 4
+#16 26.87 Progress: resolved 1382, reused 356, downloaded 242, added 12
+#16 27.90 Progress: resolved 1382, reused 356, downloaded 358, added 24
+#16 28.93 Progress: resolved 1382, reused 356, downloaded 477, added 34
+#16 31.07 Progress: resolved 1382, reused 356, downloaded 589, added 48
+#16 31.94 Progress: resolved 1382, reused 356, downloaded 627, added 52
+#16 33.18 Progress: resolved 1382, reused 356, downloaded 667, added 56
+#16 34.32 Progress: resolved 1382, reused 356, downloaded 705, added 60
+#16 35.34 Progress: resolved 1382, reused 356, downloaded 798, added 70
+#16 36.34 Progress: resolved 1382, reused 356, downloaded 912, added 82
+#16 37.34 Progress: resolved 1382, reused 356, downloaded 1024, added 189
+#16 38.36 Progress: resolved 1382, reused 356, downloaded 1024, added 550
+#16 39.36 Progress: resolved 1382, reused 356, downloaded 1024, added 853
+#16 39.79 [WARN] Request took 10728ms: https://registry.npmjs.org/@typescript-eslint%2Fexperimental-utils
+#16 40.37 Progress: resolved 1382, reused 356, downloaded 1024, added 1381
+#16 40.77 Progress: resolved 1382, reused 356, downloaded 1024, added 1382, done
+#16 41.31 ✓ Lockfile passes supply-chain policies (1393 entries in 20.1s)
+#16 41.50 .../node_modules/core-js-pure postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+#16 41.50 .../core-js@3.49.0/node_modules/core-js postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+#16 41.50 .../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: The project needs your help! Please consider supporting core-js:
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: > https://opencollective.com/core-js
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: > https://patreon.com/zloirock
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: > https://boosty.to/zloirock
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: > bitcoin: bc1qlea7544qtsmj2rayg0lthvza9fau63ux0fstcz
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: I highly recommend reading this: https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md
+#16 41.63 .../node_modules/core-js-pure postinstall: Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+#16 41.63 .../node_modules/core-js-pure postinstall: The project needs your help! Please consider supporting core-js:
+#16 41.63 .../node_modules/core-js-pure postinstall: > https://opencollective.com/core-js
+#16 41.63 .../node_modules/core-js-pure postinstall: > https://patreon.com/zloirock
+#16 41.63 .../node_modules/core-js-pure postinstall: > https://boosty.to/zloirock
+#16 41.63 .../node_modules/core-js-pure postinstall: > bitcoin: bc1qlea7544qtsmj2rayg0lthvza9fau63ux0fstcz
+#16 41.63 .../node_modules/core-js-pure postinstall: I highly recommend reading this: https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md
+#16 41.63 .../node_modules/@parcel/watcher install: Done
+#16 41.63 .../core-js@3.49.0/node_modules/core-js postinstall: Done
+#16 41.63 .../node_modules/core-js-pure postinstall: Done
+#16 42.03
+#16 42.03 dependencies:
+#16 42.03 + @codemirror/autocomplete 6.20.3
+#16 42.03 + @codemirror/commands 6.11.1
+#16 42.03 + @codemirror/language 6.13.1
+#16 42.03 + @codemirror/lint 6.9.7
+#16 42.03 + @codemirror/search 6.7.2
+#16 42.03 + @codemirror/state 6.7.6
+#16 42.03 + @codemirror/view 6.43.14
+#16 42.03 + @forevolve/bootstrap-dark 4.0.2
+#16 42.03 + @fortawesome/fontawesome-common-types 6.7.2
+#16 42.03 + @fortawesome/fontawesome-svg-core 6.7.2
+#16 42.03 + @fortawesome/free-solid-svg-icons 6.7.2
+#16 42.03 + @fortawesome/react-fontawesome 3.5.0
+#16 42.03 + @lezer/common 1.5.3
+#16 42.03 + @lezer/highlight 1.2.5
+#16 42.03 + @lezer/lr 1.4.11
+#16 42.03 + @nexucis/fuzzy 0.5.1
+#16 42.03 + @nexucis/kvsearch 0.9.1
+#16 42.03 + @prometheus-io/codemirror-promql 0.317.0 <- ../module/codemirror-promql
+#16 42.03 + bootstrap 4.6.2
+#16 42.03 + css.escape 1.5.1
+#16 42.03 + downshift 9.4.0
+#16 42.03 + http-proxy-middleware 4.2.2
+#16 42.03 + jquery 3.7.1
+#16 42.03 + jquery.flot.tooltip 0.9.0
+#16 42.03 + moment 2.31.0
+#16 42.03 + moment-timezone 0.6.5
+#16 42.03 + popper.js 1.16.1
+#16 42.03 + react 18.3.1
+#16 42.03 + react-copy-to-clipboard 5.1.1
+#16 42.03 + react-dom 18.3.1
+#16 42.03 + react-infinite-scroll-component 6.1.1
+#16 42.03 + react-resize-detector 9.1.1
+#16 42.03 + react-router-dom 7.18.4
+#16 42.03 + reactstrap 8.10.1
+#16 42.03 + sanitize-html 2.18.1
+#16 42.03 + sass 1.105.2
+#16 42.03 + tempusdominus-bootstrap-4 5.39.2
+#16 42.03 + tempusdominus-core 5.19.3
+#16 42.03
+#16 42.03 devDependencies:
+#16 42.03 + @babel/plugin-proposal-private-property-in-object 7.21.11
+#16 42.03 + @eslint/compat 2.1.1
+#16 42.03 + @testing-library/dom 10.4.2
+#16 42.03 + @testing-library/react 16.3.3
+#16 42.03 + @types/flot 0.0.36
+#16 42.03 + @types/jest 30.0.0
+#16 42.03 + @types/jquery 3.5.34
+#16 42.03 + @types/node 24.19.2
+#16 42.03 + @types/react 18.3.31
+#16 42.03 + @types/react-copy-to-clipboard 5.0.7
+#16 42.03 + @types/react-dom 18.3.7
+#16 42.03 + @types/sanitize-html 2.16.2
+#16 42.03 + @typescript-eslint/eslint-plugin 8.71.2
+#16 42.03 + @typescript-eslint/parser 8.71.2
+#16 42.03 + confusing-browser-globals 1.0.11
+#16 42.03 + eslint 10.13.0
+#16 42.03 + eslint-config-prettier 10.1.8
+#16 42.03 + eslint-plugin-import 2.32.0
+#16 42.03 + eslint-plugin-jsx-a11y 6.10.2
+#16 42.03 + eslint-plugin-prettier 5.5.7
+#16 42.03 + eslint-plugin-react 7.37.5
+#16 42.03 + eslint-plugin-react-hooks 7.1.1
+#16 42.03 + eslint-webpack-plugin 6.0.0
+#16 42.03 + globals 17.13.0
+#16 42.03 + identity-obj-proxy 3.0.0
+#16 42.03 + jest-canvas-mock 2.5.8
+#16 42.03 + jest-fetch-mock 4.2.0
+#16 42.03 + mutationobserver-shim 0.3.7
+#16 42.03 + prettier 3.9.10
+#16 42.03 + react-app-rewired 2.2.1
+#16 42.03 + react-router 7.18.8
+#16 42.03 + react-scripts 5.0.1
+#16 42.03 + typescript 4.9.5
+#16 42.03
+#16 42.14 Done in 22.5s using pnpm v11.11.0
+#16 43.38 11 vulnerabilities found
+#16 43.38 Severity: 1 low | 10 moderate
+#16 44.75 ┌─────────────────────┬────────────────────────────────────────────────────────┐
+#16 44.75 │ high                │ HTML Minifier: Denial of service through quadratic     │
+#16 44.75 │                     │ processing time on crafted input                       │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Package             │ html-minifier-terser                                   │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Vulnerable versions │ <=8.0.0                                                │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Patched versions    │ >=8.0.1                                                │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Paths               │ .>react-app-rewired>react-scripts>html-webpack-        │
+#16 44.75 │                     │ plugin>html-minifier-terser                            │
+#16 44.75 │                     │                                                        │
+#16 44.75 │                     │ .>react-scripts>html-webpack-plugin>html-minifier-     │
+#16 44.75 │                     │ terser                                                 │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ More info           │ https://github.com/advisories/GHSA-8hjf-fpv2-qp3w      │
+#16 44.75 └─────────────────────┴────────────────────────────────────────────────────────┘
+#16 44.75 ┌─────────────────────┬────────────────────────────────────────────────────────┐
+#16 44.75 │ high                │ HTML Minifier: Template injection through escaped      │
+#16 44.75 │                     │ template delimiters that minification decodes          │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Package             │ html-minifier-terser                                   │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Vulnerable versions │ <=8.0.0                                                │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Patched versions    │ >=8.0.1                                                │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ Paths               │ .>react-app-rewired>react-scripts>html-webpack-        │
+#16 44.75 │                     │ plugin>html-minifier-terser                            │
+#16 44.75 │                     │                                                        │
+#16 44.75 │                     │ .>react-scripts>html-webpack-plugin>html-minifier-     │
+#16 44.75 │                     │ terser                                                 │
+#16 44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+#16 44.75 │ More info           │ https://github.com/advisories/GHSA-fqqw-8w82-9whr      │
+#16 44.75 └─────────────────────┴────────────────────────────────────────────────────────┘
+#16 44.75 36 vulnerabilities found
+#16 44.75 Severity: 3 low | 31 moderate | 2 high
+#16 ERROR: process "/bin/sh -c node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all" did not complete successfully: exit code: 1
+------
+ > [ui 6/6] RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all:
+44.75 │ Paths               │ .>react-app-rewired>react-scripts>html-webpack-        │
+44.75 │                     │ plugin>html-minifier-terser                            │
+44.75 │                     │                                                        │
+44.75 │                     │ .>react-scripts>html-webpack-plugin>html-minifier-     │
+44.75 │                     │ terser                                                 │
+44.75 ├─────────────────────┼────────────────────────────────────────────────────────┤
+44.75 │ More info           │ https://github.com/advisories/GHSA-fqqw-8w82-9whr      │
+44.75 └─────────────────────┴────────────────────────────────────────────────────────┘
+44.75 36 vulnerabilities found
+44.75 Severity: 3 low | 31 moderate | 2 high
+------
+Dockerfile:9
+--------------------
+   8 |     WORKDIR /ui
+   9 | >>> RUN node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile && \
+  10 | >>>     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all
+  11 |     FROM source AS build
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c node retire-age-exception.mjs && pnpm install --frozen-lockfile && pnpm --dir react-app install --frozen-lockfile &&     pnpm audit --audit-level high && pnpm --dir react-app audit --audit-level high && bash build_ui.sh --all" did not complete successfully: exit code: 1
+
+View build details: <LOCAL_BUILD_LINK>
+UTC_END=2026-12-30T18:39:24.0159519+00:00 EXIT=1

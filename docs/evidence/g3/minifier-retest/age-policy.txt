@@ -1,0 +1,12 @@
+Uncached UI image built from the f06235c working tree plus the associated remediation.
+Image config sha256:b4953bcaf3169cd358b4b1c35d390d62c2079d817e38d9acbb30ff64585a22cf
+Command
+docker run --rm --network none --entrypoint node edxso-minifier-free-ui:verification -e "const fs=require('fs'),assert=require('assert/strict'),s=fs.readFileSync('/ui/react-app/pnpm-workspace.yaml','utf8'); assert(!s.includes('minimumReleaseAgeExclude') && !s.includes('node-forge@1.5.0'));assert(/^minimumReleaseAge: 4320\s*$/m.test(s) && /^minimumReleaseAgeStrict: true\s*$/m.test(s));console.log(new Date().toISOString(),'REACT_TEMPORARY_CONFIG_EXCLUSION_ABSENT=PASS STRICT_4320_MINUTES=PASS'); import('./verify-minifier-removed.mjs')"
+Output
+2026-12-30T22:33:05.722Z REACT_TEMPORARY_CONFIG_EXCLUSION_ABSENT=PASS STRICT_4320_MINUTES=PASS
+HTML_MINIFIER_TERSER_ABSENT=PASS
+
+Command
+node tests/integration/prometheus-age-policy.mjs
+Output
+{"scenario":"prometheus_age_exception_expiry","result":"PASS"}

@@ -1,0 +1,3 @@
+UTC_START=2026-12-30T22:42:29.8786542+00:00
+{"event":"bundle_verification_failed","step":"bundle","reason":"incorrect_url_absent"}
+UTC_END=2026-12-30T22:42:30.0957700+00:00 EXIT=1

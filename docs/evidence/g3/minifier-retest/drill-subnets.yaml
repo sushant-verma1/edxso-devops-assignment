@@ -1,0 +1,11 @@
+networks:
+  private:
+    ipam: {config: [{subnet: 10.231.210.0/24}]}
+  origin:
+    ipam: {config: [{subnet: 10.231.211.0/24}]}
+  frontend:
+    ipam: {config: [{subnet: 10.231.212.0/24}]}
+  monitor:
+    ipam: {config: [{subnet: 10.231.213.0/24}]}
+  ops:
+    ipam: {config: [{subnet: 10.231.214.0/24}]}
