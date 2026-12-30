@@ -78,4 +78,4 @@ notepad './checkpoint.md'
 
 Expected: the postmortem is two pages, both diagrams are readable, and the performance report discloses the measured submission-p95 increase. Check the linked alert and security retest evidence. Record the date, revision, commands, observed results and any failures you personally saw; tell the agent what you verified before the disclosure is changed.
 
-G3 remains blocked until the actual post-expiry check at or after `2026-12-30T18:29:25.212Z` and an appropriate independent review. The scheduled follow-up is not proof that either occurred. Prometheus UI audits, hosted GitHub Actions and branch protection remain unverified. Publication and submission require your explicit approval.
+See the [post-expiry retest](../evidence/g3/minifier-retest/README.md) and [current findings](../findings-register.md). The repository is public. The branch was unprotected when checked. Submission requires separate approval.

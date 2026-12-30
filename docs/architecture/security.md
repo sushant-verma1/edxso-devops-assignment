@@ -45,6 +45,6 @@ No client is trusted to supply identity, balance, job status or role. RLS is def
 
 The original Grafana image failed the vulnerability gate and has been replaced by the candidate-approved Prometheus-backed dashboard. Local tests verified its authenticated loopback operations boundary, including anonymous denial; see `docs/evidence/g3/dashboard-drill-attempt-4/attempt-4.txt`.
 
-The candidate approved the dashboard access design on 2026-12-29 UTC; the G3 independent gate assessment remains pending.
+The candidate approved the dashboard access design on 2026-12-29 UTC. The [independent G3 follow-up](../evidence/g3/minifier-retest/recovery-review.md) passed.
 
 The GET /api/demo-content proof-of-work challenge runs in Express and applies to that endpoint; the edge independently provides WAF and rate limits.

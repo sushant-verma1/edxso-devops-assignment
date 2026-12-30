@@ -4,9 +4,9 @@
 **Initial status:** NOT STARTED. Planning documents drafted; no implementation, tests, scans, deployment, or assignment evidence verified.  
 **Receipt timestamp (IST):** 2026-12-29 02:00, provided by candidate; year and IST inferred from current system context  
 **Submission deadline (IST)** January 1, 2027 at 02:00 (December 31, 2026 at 20:30 UTC), confirmed by the candidate.
-**Current phase:** Phase 5 — provisionally authorized and IN PROGRESS; formal G3 and G4 remain BLOCKED on the outstanding G3 verification and review
+**Current phase** Phase 5 in progress. G3 and G4 passed independent review. G5 and submission remain blocked.
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action** Follow [open findings](docs/findings-register.md) and [post-expiry evidence](docs/evidence/g3/minifier-retest/README.md). Complete relevant release checks and targeted reviews before one comprehensive assessment. The public repository exists. Submission requires separate approval.
+**Next action** Verify the published revision and obtain one final comprehensive assessment. Track [open findings](docs/findings-register.md). Submission requires separate approval.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -42,8 +42,8 @@ Never check off a gate because files merely exist, static code appears plausible
 | G0 | 0–8h | PASS (technical) | Requirements traceability, architecture and attack surface, decisions, test and evidence plans, verified dev environment, review of assumptions. | Independent GPT-6.3 Astra High PASS on 382fc260a643b7a719e9f49ad8293e9fc8371b1d; candidate approved Phase 1 |
 | G1 | 8–24h | PASS (technical) | Clean stack start, real generation workflow, actual configured delay, transactional balance and idempotency, crash/outage recovery tests. | GPT-6.3 Astra High PASS on `e93424262742ef54253f479fe11064773068ddfe`; human verification pending |
 | G2 | 24–38h | PASS (technical) | Auth/RBAC/RLS/storage checks, bundle/network audit, WAF/rate/challenge controls, scraping, 2 remediated findings, CI check results. | Independent GPT-6.3 Astra High PASS on `0cf4b38254fdf8b162f0aa03c577d2ea5bb62afb`; human verification pending |
-| G3 | 38–48h | BLOCKED (local technical review PASS) | Real metrics/dashboard, 3 operational + 2 security alerts, captured firing, measured wrong-frontend incident detection <=5 min. | GPT-6.3 Astra High local technical PASS on `222418a` plus `d2e7c12`; the reviewer identified an actual post-expiry dependency-policy check still required. Fresh review after that finding remains pending. |
-| G4 | 48–64h | BLOCKED (local technical review PASS) | Two measured 50-concurrent-user runs, comparable controls, bottleneck analysis, resilience/credit invariants and security retests. | GPT-6.3 Astra High local technical PASS on999317f; formal approval blocked until G3 resolves. |
+| G3 | 38–48h | PASS | Real dashboard, operational and security alerts, correlated logs, observed wrong-URL detection within five minutes. | [Earlier technical review](docs/evidence/g3/independent-g3-local-pass.md), [age and dependency review](docs/evidence/g3/minifier-retest/targeted-review.md), [recovery assessment](docs/evidence/g3/minifier-retest/recovery-review.md). |
+| G4 | 48–64h | PASS | Two measured 50-user runs, bottleneck analysis, resilience, credit invariants and security retests. | [Independent technical PASS](docs/evidence/g4/independent-reassessment-local-pass.md), with its G3 prerequisite satisfied. |
 | G5 | 64–72h | IN PROGRESS (provisional) | Postmortem, diagrams, reports, runbooks, disclosure, clean clone rehearsal, no leaks, candidate review and submission approval. | Pending |
 
 ## Verification checklist
@@ -458,3 +458,5 @@ The candidate supplied the receipt as December 29 at 02:00. The year 2026 and ti
 - Attempt 3 used the same twelve immutable image IDs and repeated every HIGH/CRITICAL scan successfully. The served HTML request failed after edge recreation before detection was measured. The baseline negative control and isolated timeout, wrong-origin and missing-URL fixtures behaved as expected. Attempt 4 adds a health wait at both edge restarts while retaining the original five-minute window. See [drill records](docs/evidence/g3/minifier-retest/README.md).
 
 - [Attempt 4](docs/evidence/g3/minifier-retest/g3-no-minifier-drill-4.txt) completed with exit 0. The timed wrong-URL deployment produced a correlated browser failure, local delivery after 92.18 seconds and observed firing after 92.26 seconds. Recovery, absent-worker handling, dashboard restart, all twelve immutable image scans, teardown and legacy-volume preservation passed. A fresh G3-02 review was requested.
+
+- December 30 UTC, independent GPT-6.3 Astra High [reassessment](docs/evidence/g3/minifier-retest/recovery-review.md) at 95eb1e8 passed G3-02 and G3. The prior independent G4 PASS had only G3 outstanding. G3 and G4 are now PASS. Documentation updated to preserve finding identity and distinguish sampled readiness from continuous availability. G5 remains blocked on final checks, assessment and separate candidate submission approval.
