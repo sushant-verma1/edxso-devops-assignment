@@ -14,6 +14,7 @@ try{
  const response=await query;assert.equal(response.status(),200);
  const result=await response.json();assert.equal(result.status,'success');assert.equal(result.data.result[0].value[1],'7');
  await page.getByText('7',{exact:true}).first().waitFor({timeout:30000});
- await page.screenshot({path:`docs/evidence/g3/prometheus-patched-ui-browser-${mode}.png`,fullPage:true});
+ const output=process.argv[3]||'docs/evidence/g3';
+ await page.screenshot({path:`${output}/prometheus-patched-ui-browser-${mode}.png`,fullPage:true});
  console.log(JSON.stringify({scenario:'prometheus_browser_query',mode,expression:'vector(7)',value:7,result:'PASS'}));
 }finally{await browser.close();}
