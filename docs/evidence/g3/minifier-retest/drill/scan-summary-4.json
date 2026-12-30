@@ -1,0 +1,86 @@
+[
+  {
+    "service": "alert-receiver",
+    "image": "sha256:f25e29f1736c4c24b36e8e09050f0565e0b20f77a6986a7cfce100a97f261423",
+    "created": "2026-12-30T22:48:52.786150673Z",
+    "reportSha256": "349814f3b92325599d186403bb70471061384716d1d7b8872c71ddccfb3e34ba",
+    "highCritical": 0
+  },
+  {
+    "service": "alertmanager",
+    "image": "sha256:587a855a8680125f95219cb33b4b3f5bf4e7c5bb5655afc2ed756575677025ec",
+    "created": "2026-12-30T22:47:57.574373715Z",
+    "reportSha256": "ebf09cc0e0f0d579ee55c142ec95f927a0e94c3099ccf2c0b1c3fae3914a83c3",
+    "highCritical": 0
+  },
+  {
+    "service": "api-fault",
+    "image": "sha256:59e858356512ae5a78cca3e1e73af5e1a4dcada45c437670752fb1c202c25b6f",
+    "created": "2026-12-30T22:49:38.573523945Z",
+    "reportSha256": "da71d084610744a552ada0ec6ca9ad0cd4d91d48e22f03be825c4b9e5e73b082",
+    "highCritical": 0
+  },
+  {
+    "service": "api",
+    "image": "sha256:f377c135cc716825748c6fbfa780bfd022aae210b4fc38d909d39a797728d1f1",
+    "created": "2026-12-30T22:49:12.965400625Z",
+    "reportSha256": "6b57108674db986511303fef2021e953a9ac4c4be916048545e40100a0336637",
+    "highCritical": 0
+  },
+  {
+    "service": "dashboard",
+    "image": "sha256:b16e0a2118e243a10de6a752088bbce42f3c0dc8a8f8e8badf9840b526b69de6",
+    "created": "2026-12-30T22:48:03.29903725Z",
+    "reportSha256": "47849df7b5c2a622151c8716bde7bf9120f5737ac8a60514c66e542dcb096a8c",
+    "highCritical": 0
+  },
+  {
+    "service": "db",
+    "image": "sha256:c557ef145745e41a46cbb3aa76bfc1410d13d63b6109ae76f0358ec65d518e7c",
+    "created": "2026-12-30T22:49:02.149824508Z",
+    "reportSha256": "ce4f05662385fbf8c7ecb4dd6b2b10bb09c8caf1b598cf0e65a9af51e6f90ffc",
+    "highCritical": 0
+  },
+  {
+    "service": "edge",
+    "image": "sha256:a382a12313fd81319d83d15450288828a21ef62bfd5247d44a9f9d622a7f1c44",
+    "created": "2026-12-30T22:49:11.140593223Z",
+    "reportSha256": "6f3c7c6afc5cd3b39b235354e7ec96a50417c72c4bcefc4c0a1f3e14a7d6a6d2",
+    "highCritical": 0
+  },
+  {
+    "service": "migrate",
+    "image": "sha256:d830eea1f3b2cde6068b19049dd538e4bc112944458fcfc6829dffa944288611",
+    "created": "2026-12-30T22:49:15.184826666Z",
+    "reportSha256": "eae1786c7a1475d6ff2889ff810ff9c0c5358c41d41fe42e624628ef21f55a98",
+    "highCritical": 0
+  },
+  {
+    "service": "prometheus",
+    "image": "sha256:5bd90bd25b94c555bc92713e6648ad39a3ba9e61518fa9360fe8d2c9c8654caa",
+    "created": "2026-12-30T22:47:51.763051302Z",
+    "reportSha256": "905b82c77c3dbd8aa3ff6a54309fe457489c30173fc88b78b05fded8b5f0b57c",
+    "highCritical": 0
+  },
+  {
+    "service": "redis",
+    "image": "sha256:6f7dcea195d3536eb33e6aa7e3e12ed35eb2b9ce9fab9796e38c2fd7a749b301",
+    "created": "2026-12-30T22:49:06.203644Z",
+    "reportSha256": "5916cf1d9062755954141e78a86c794e4c8c23e0439dcfbc1cd5a126644be4fa",
+    "highCritical": 0
+  },
+  {
+    "service": "synthetic",
+    "image": "sha256:438732c188d6076a16e182bbafea8c66ad2e38f4226b2d5f71f443985af8ea1e",
+    "created": "2026-12-30T22:48:48.783943857Z",
+    "reportSha256": "c221e146f434c61e94550abc76ded5a101374cc35fb6e9f0f7210e5529ce5b82",
+    "highCritical": 0
+  },
+  {
+    "service": "worker",
+    "image": "sha256:ad96bdbe05b3298743f153297b131cac8069a0bbb5db94aa7b6d79f0e7d711e2",
+    "created": "2026-12-30T22:48:50.696479397Z",
+    "reportSha256": "550137e20529b79fe68f88b7e297dffea10f04f24b050731c92915f56f02ba16",
+    "highCritical": 0
+  }
+]

@@ -1,7 +1,7 @@
 # Submission evidence index and known limitations
 
 - [System architecture](../architecture/system.png) and [security trust boundaries](../architecture/security.png); editable Mermaid sources are alongside them.
-- [Live dashboard and firing alert](../evidence/g3/dashboard-drill-attempt-4/alert-firing.png), [incident timing and recovery](../evidence/g3/dashboard-drill-attempt-4/attempt-4.txt), and [monitoring response runbook](../runbooks/monitoring.md).
+- [Live dashboard and firing alert](../evidence/g3/minifier-retest/drill/alert-firing.png), [incident timing and recovery](../evidence/g3/minifier-retest/g3-no-minifier-drill-4.txt), and [monitoring response runbook](../runbooks/monitoring.md).
 - [Performance report](../evidence/g4/report/performance.md), [queue chart](../evidence/g4/report/queue-comparison.png), and [resilience and security regression](../evidence/g4/regression-attempt-1.txt). The private-API load test does not establish edge capacity; submission p95 rose in the comparison.
 - [Security findings and retests](../security/findings.md), [attack surface and evidence](../security/attack-surface.md), [release workflow](../../.github/workflows/security.yml), and [deployment and rollback runbook](../runbooks/deployment.md).
 - [Fictional incident postmortem PDF](incident-postmortem.pdf) and [editable source](incident-postmortem.md). Refund instructions are a proposed plan, not a deployed capability.
@@ -20,6 +20,6 @@ The initial private k6 baseline summary contained fictional setup session/CSRF d
 
 Independent assessments and their reviewed revisions are recorded in the [G5 evidence directory](../evidence/g5/); the latest completed review estimated 90/100 and kept submission BLOCKED. Later changes require a fresh review and release HEAD scan.
 
-The release-origin CI check and its positive/negative isolated browser results are recorded in [release origin evidence](../evidence/g5/release-origin-browser-check-v2.txt), [negative test diagnostic](../evidence/g5/release-origin-negative-diagnostic.txt) and [tested-image provenance](../evidence/g5/tested-image-provenance.txt). Hosted execution remains unverified. 
+The release-origin CI check and its positive/negative isolated browser results are recorded in [release origin evidence](../evidence/g5/release-origin-browser-check-v2.txt), [negative test diagnostic](../evidence/g5/release-origin-negative-diagnostic.txt) and [tested-image provenance](../evidence/g5/tested-image-provenance.txt). Hosted checks passed at [f06235c](https://github.com/sushant-verma1/edxso-devops-assignment/actions/runs/52625961560).
 
-The tested API image was also scanned by immutable Docker image ID with the pinned Trivy HIGH/CRITICAL gate; [scan output](../evidence/g5/trivy-immutable-id-attempt-3.txt). Two earlier attempts failed due to an empty cache and limited temporary storage; both are retained. Hosted CI remains unverified.
+The tested API image was also scanned by immutable Docker image ID with the pinned Trivy HIGH/CRITICAL gate; [scan output](../evidence/g5/trivy-immutable-id-attempt-3.txt). Two earlier attempts failed due to an empty cache and limited temporary storage; both are retained. The hosted result above applies only to that earlier revision.

@@ -24,6 +24,6 @@ try {
   if (!(await readAsset(bundleUrl)).includes('http://localhost:8000/api')) throw new Error('incorrect_url_absent');
   console.log('SERVED_BAD_GENERATION_URL_PRESENT=true');
 } catch (error) {
-  console.error(JSON.stringify({event:'bundle_verification_failed',step,reason:error.message}));
+  console.error(JSON.stringify({event:'bundle_verification_failed',step,reason:error.message,code:error.cause?.code}));
   process.exitCode = 1;
 }

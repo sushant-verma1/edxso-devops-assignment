@@ -117,7 +117,7 @@ try{
  docker compose @argsCompose up -d --no-deps api
  if($LASTEXITCODE -ne 0){throw 'Fault deployment failed'}
  Assert-Image 'api' $badId; Assert-MonitoringImages
- docker compose @argsCompose up -d --no-deps --force-recreate edge
+ docker compose @argsCompose up -d --no-deps --force-recreate --wait --wait-timeout 60 edge
  if($LASTEXITCODE -ne 0){throw 'Edge restart failed'}
  Assert-Image 'edge' $proofImages['edge']
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(90);while(!(Ready-Host)){if([DateTimeOffset]::UtcNow -gt $deadline){throw 'API did not return healthy during fault'};Start-Sleep -Seconds 2}
@@ -148,7 +148,7 @@ try{
  docker compose @argsCompose up -d --no-deps api
  if($LASTEXITCODE -ne 0){throw 'Recovery deployment failed'}
  Assert-Image 'api' $proofImages['api']; Assert-MonitoringImages
- docker compose @argsCompose up -d --no-deps --force-recreate edge
+ docker compose @argsCompose up -d --no-deps --force-recreate --wait --wait-timeout 60 edge
  if($LASTEXITCODE -ne 0){throw 'Edge recovery failed'}
  Assert-Image 'edge' $proofImages['edge']
  $null=Wait-Series 'synthetic_runs_total > 0 and synthetic_last_run_success == 1' 240
