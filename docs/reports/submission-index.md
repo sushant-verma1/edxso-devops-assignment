@@ -18,7 +18,7 @@ A clean local clone at revision 72d3591 installed locked dependencies, built and
 
 The initial private k6 baseline summary contained fictional setup session/CSRF data. It was removed from the ignored local file before publication and retained summaries contain only metric/state fields; retained evidence cannot establish every transient handling. Security scanners are point-in-time and do not prove exploitability or absence of vulnerabilities. See checkpoint.md for the gate history and current next actions.
 
-Independent assessments and their reviewed revisions are recorded in the [G5 evidence directory](../evidence/g5/); the latest completed review estimated 90/100 and kept submission BLOCKED. Later changes require a fresh review and release HEAD scan.
+The [final independent assessment](../evidence/g5/final-independent-assessment.md) at f2f49c9 estimated 93/100 and passed technical coverage. Hosted results and separate submission approval remained outstanding at review time.
 
 The release-origin CI check and its positive/negative isolated browser results are recorded in [release origin evidence](../evidence/g5/release-origin-browser-check-v2.txt), [negative test diagnostic](../evidence/g5/release-origin-negative-diagnostic.txt) and [tested-image provenance](../evidence/g5/tested-image-provenance.txt). Hosted checks passed at [f06235c](https://github.com/sushant-verma1/edxso-devops-assignment/actions/runs/52625961560).
 

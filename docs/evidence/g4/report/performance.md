@@ -1,6 +1,6 @@
 # Phase 4 measured performance comparison
 
-Status: local measurement completed; the real-service resilience/security regression group passed and independent G4 reassessment returned local technical PASS; formal G4 remains BLOCKED until G3 verification and review resolve. G3 remains formally blocked and G4 cannot pass yet.
+Both measured runs and the resilience and security regression completed. [Independent G4 review](../independent-reassessment-local-pass.md) passed locally. The [G3 reassessment](../../g3/minifier-retest/recovery-review.md) subsequently cleared its outstanding prerequisite.
 
 Both runs used 50 authenticated fictional user workflows, one generation each with a stable-key replay, real PostgreSQL/Redis, 30-second simulated work, fresh volumes and the same host. The change was worker concurrency 2 to 10. The actual measured job-iteration body hash is identical; randomized setup passwords and summary sanitization changed between runs. Runtime filesystem layers match; image labels differ by disposable Compose project.
 

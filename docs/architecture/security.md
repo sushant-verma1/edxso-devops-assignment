@@ -1,6 +1,6 @@
 # Local trust boundaries
 
-API, worker, database, local edge, challenge and monitoring controls have local tests; the CI workflow has not been observed on GitHub. Consult the checkpoint for tested scope, pending dependency verification and limitations.
+Local tests cover the API, worker, database, edge, challenge and monitoring. [GitHub Actions](https://github.com/sushant-verma1/edxso-devops-assignment/actions/runs/52625961560) passed at f06235c. See the [register](../findings-register.md) for later release checks.
 
 ```mermaid
 flowchart LR

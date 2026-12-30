@@ -6,7 +6,7 @@
 **Submission deadline (IST)** January 1, 2027 at 02:00 (December 31, 2026 at 20:30 UTC), confirmed by the candidate.
 **Current phase** Phase 5 in progress. G3 and G4 passed independent review. G5 and submission remain blocked.
 **Working branch / commit:** Git initialized on master; initial commit and review recorded in the latest report below.  
-**Next action** Verify the published revision and obtain one final comprehensive assessment. Track [open findings](docs/findings-register.md). Submission requires separate approval.
+**Next action** Confirm [hosted checks for the release revision](https://github.com/sushant-verma1/edxso-devops-assignment/actions/workflows/security.yml). The public repository exists. Assignment submission needs separate candidate approval.
 
 ## Status conventions
 - **NOT STARTED** — work not yet performed.
@@ -460,3 +460,5 @@ The candidate supplied the receipt as December 29 at 02:00. The year 2026 and ti
 - [Attempt 4](docs/evidence/g3/minifier-retest/g3-no-minifier-drill-4.txt) completed with exit 0. The timed wrong-URL deployment produced a correlated browser failure, local delivery after 92.18 seconds and observed firing after 92.26 seconds. Recovery, absent-worker handling, dashboard restart, all twelve immutable image scans, teardown and legacy-volume preservation passed. A fresh G3-02 review was requested.
 
 - December 30 UTC, independent GPT-6.3 Astra High [reassessment](docs/evidence/g3/minifier-retest/recovery-review.md) at 95eb1e8 passed G3-02 and G3. The prior independent G4 PASS had only G3 outstanding. G3 and G4 are now PASS. Documentation updated to preserve finding identity and distinguish sampled readiness from continuous availability. G5 remains blocked on final checks, assessment and separate candidate submission approval.
+
+- December 30 UTC. The [single final GPT-6.3 Astra High assessment](docs/evidence/g5/final-independent-assessment.md) of public f2f49c9 estimated 93/100. All seven tasks passed technical coverage. G5 remained blocked at review time because hosted checks were queued and the candidate had not approved submission. The [88-commit history scan](docs/evidence/g5/gitleaks-history-f2f49c9.txt) found no leaks. The registry, reports and architecture now direct readers to current evidence. The assessment was completed once. The G3 follow-up schedule was retired after the post-expiry review passed.

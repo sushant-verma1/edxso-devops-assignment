@@ -42,4 +42,4 @@ In our separate local simulation, an intentionally incorrect frontend URL trigge
 
 ## Follow-up and limitations
 
-Owners are roles for this exercise, not assigned people. Set real dates and owners during incident review. Local screenshots, load tests and security retests are evidence of the demo only. The G3 post-expiry dependency-policy check and formal G3/G4 reviews remain pending; hosted CI, branch protection and candidate independent verification are also pending.
+The PDF preserves the original exercise and historical gate snapshot. See the [current register](../findings-register.md) for subsequent verification. Owners are roles for this exercise, not assigned people. Set real dates and owners during incident review. Local screenshots, load tests and security retests are evidence of the demo only. G3 and G4 later passed. The [subsequent drill](../evidence/g3/minifier-retest/README.md) is separate from this exercise.

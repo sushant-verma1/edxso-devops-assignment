@@ -13,7 +13,7 @@
 | CI/dependencies/images | malicious dependency, leaked token, vulnerable image | least-privilege actions, lockfiles, dependency/secret/image scans, release gates; verify actual CI output |
 | External services | unintended testing or disclosure | none required; hosted edge only with explicit domain approval; fictional data only |
 
-Actual findings and retests are recorded in [findings.md](findings.md); candidate independent verification remains pending. The table describes local implementation scope; it does not establish production protection or hosted CI execution.
+See [findings and retests](findings.md) and [candidate verification](../evidence/g5/candidate-verification-bec139d.md). Local controls have not been assessed on a production deployment.
 
 | Tested control / actual finding | Before evidence | Successful retest |
 |---|---|---|
@@ -26,7 +26,7 @@ Actual findings and retests are recorded in [findings.md](findings.md); candidat
 
 ## Local exposure and route inventory
 
-The local browser origin is `http://localhost:<edge-port>`; production origin requires HTTPS and explicit approval. The application edge and authenticated operations dashboard are published on loopback only. Database 5432, Redis 6379, API, worker, Prometheus and alerting remain on private networks. Grafana was removed from the active stack after the approved dashboard replacement. GitHub Actions is configured but has not been observed on a hosted runner; it is not an authorized publishing destination.
+The local browser origin is `http://localhost:<edge-port>`; production origin requires HTTPS and explicit approval. The application edge and authenticated operations dashboard are published on loopback only. Database 5432, Redis 6379, API, worker, Prometheus and alerting remain on private networks. Grafana was removed from the active stack after the approved dashboard replacement. [Hosted security checks](https://github.com/sushant-verma1/edxso-devops-assignment/actions/runs/52625961560) passed at f06235c. See the [register](../findings-register.md) for later revisions.
 
 | Method / path | Principal and object scope | Exposure |
 |---|---|---|
