@@ -6,7 +6,7 @@ The candidate stated receipt was December 29 at 02:00. Assuming 2026 and the com
 
 ## AI Disclosure
 
-I directed the project development and used OpenAI Codex and ChatGPT for planning, implementation, debugging, documentation and AI-assisted technical reviews.
+I directed the project development and used Codex for planning, implementation and documentation.
 
 I independently ran and verified the local application, video generation, credit reservation and settlement, monitoring dashboard, and five integration test scenarios. Additional automated verification and its limitations are documented in the repository.
 
