@@ -73,7 +73,7 @@ notepad './docs/reports/submission-index.md'
 notepad './docs/evidence/g4/report/performance.md'
 notepad './docs/security/findings.md'
 notepad './docs/ai-disclosure.md'
-notepad './checkpoint.md'
+notepad './phase-history.md'
 ```
 
 Expected: the postmortem is two pages, both diagrams are readable, and the performance report discloses the measured submission-p95 increase. Check the linked alert and security retest evidence. Record the date, revision, commands, observed results and any failures you personally saw; tell the agent what you verified before the disclosure is changed.

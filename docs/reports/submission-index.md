@@ -16,7 +16,7 @@ Full-history Gitleaks passed at b3d4716 with 305 individually scoped fingerprint
 
 A clean local clone at revision 72d3591 installed locked dependencies, built and passed core, security and browser integration tests after an initial Docker subnet exhaustion failure; see [clone evidence](../evidence/g5/clean-clone-core-attempt-2.txt). Final eight runtime image scans and root/probe/Alertmanager UI npm audits passed. Load results are one finite comparison on a shared host, not statistical capacity proof. The local work challenge is not comprehensive bot prevention. The legacy database volume is preserved and has not been migration-tested under the newer image.
 
-The initial private k6 baseline summary contained fictional setup session/CSRF data. It was removed from the ignored local file before publication and retained summaries contain only metric/state fields; retained evidence cannot establish every transient handling. Security scanners are point-in-time and do not prove exploitability or absence of vulnerabilities. See checkpoint.md for the gate history and current next actions.
+The initial private k6 baseline summary contained fictional setup session/CSRF data. It was removed from the ignored local file before publication and retained summaries contain only metric/state fields; retained evidence cannot establish every transient handling. Security scanners are point-in-time and do not prove exploitability or absence of vulnerabilities. See phase-history.md for the gate history and current next actions.
 
 The [final independent assessment](../evidence/g5/final-independent-assessment.md) at f2f49c9 estimated 93/100 and passed technical coverage. Hosted results and separate submission approval remained outstanding at review time.
 

@@ -104,7 +104,7 @@ Use actual test cases, commands, commit IDs, output paths and results in the gat
 
 | ID | Gate/task | What was verified | Command / method | Environment / commit | Result | Path |
 |---|---|---|---|---|---|---|
-| G0-env-1 | G0 | Local executable versions and Docker connection inspected; no application/runtime test | Commands and observations in G0 report below | Local Windows; no Git commit | Docker engine unavailable; environment verification incomplete | checkpoint.md |
+| G0-env-1 | G0 | Local executable versions and Docker connection inspected; no application/runtime test | Commands and observations in G0 report below | Local Windows; no Git commit | Docker engine unavailable; environment verification incomplete | phase-history.md |
 | G0-env-2 | G0 | Engine, version pins, image binaries, diagrams and module resolution checked; no application test | See exact commands and sanitized outputs in evidence directory | Windows, Docker Desktop 4.90.0; baseline bdb0bbf plus working-tree remediation | Docker and direct dependency checks successful; fresh review pending | docs/evidence/g0/ |
 | G0-review-1 | G0 | Fresh independent assessment of corrected design, pins, environment and diagrams | GPT-6.3 Astra, High reasoning; reviewer inspected assignment, repository and evidence | Reviewed commit 382fc260a643b7a719e9f49ad8293e9fc8371b1d | PASS; no unresolved G0 findings; human verification pending | This gate report and docs/evidence/g0/ |
 
