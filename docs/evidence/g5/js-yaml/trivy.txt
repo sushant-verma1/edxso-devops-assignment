@@ -1,0 +1,24 @@
+IMAGE_ID=sha256:a791081ecd7718e836ef6d7d4332da9e2c90116fde23f7d5ccdfb9671aeb37e6
+UTC_START=2026-12-31T10:08:19.0511888+00:00
+2026-12-31T10:08:20Z	INFO	[vulndb] Need to update DB
+2026-12-31T10:08:20Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-31T10:08:20Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-31T10:08:45Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-31T10:08:45Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-31T10:08:55Z	INFO	Number of language-specific files	num=2
+2026-12-31T10:08:55Z	INFO	[gobinary] Detecting vulnerabilities...
+
+Report Summary
+
+┌────────────────┬──────────┬─────────────────┐
+│     Target     │   Type   │ Vulnerabilities │
+├────────────────┼──────────┼─────────────────┤
+│ bin/prometheus │ gobinary │        0        │
+├────────────────┼──────────┼─────────────────┤
+│ bin/promtool   │ gobinary │        0        │
+└────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+UTC_END=2026-12-31T10:08:56.3603464+00:00 EXIT=0

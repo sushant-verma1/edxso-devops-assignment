@@ -1,0 +1,42 @@
+UTC_START=2026-12-31T10:06:38.8650322+00:00
+Cloning into '<LOCAL_TEMP>/edxso-prom-ui-audit.VKjXPPWD/source'...
+warning: refs/tags/v3.17.0 c3595012a690631cef3726ae3fdd013cf934991c is not a commit!
+Note: switching to '09044a3c117f4690a75518ae0ef591a9c7181939'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  53% (15/28)
+Updating files:  57% (16/28)
+Updating files:  60% (17/28)
+Updating files:  64% (18/28)
+Updating files:  67% (19/28)
+Updating files:  71% (20/28)
+Updating files:  75% (21/28)
+Updating files:  78% (22/28)
+Updating files:  82% (23/28)
+Updating files:  85% (24/28)
+Updating files:  89% (25/28)
+Updating files:  92% (26/28)
+Updating files:  96% (27/28)
+Updating files: 100% (28/28)
+Updating files: 100% (28/28), done.
+NODE_FORGE_AGE_EXCEPTION_RETIRED
+13 vulnerabilities found
+Severity: 2 low | 11 moderate
+28 vulnerabilities found
+Severity: 3 low | 25 moderate
+Prometheus UI dependency gate PASS
+UTC_END=2026-12-31T10:07:01.4141495+00:00 EXIT=0

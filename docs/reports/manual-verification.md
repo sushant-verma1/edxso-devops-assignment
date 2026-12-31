@@ -78,4 +78,4 @@ notepad './checkpoint.md'
 
 Expected: the postmortem is two pages, both diagrams are readable, and the performance report discloses the measured submission-p95 increase. Check the linked alert and security retest evidence. Record the date, revision, commands, observed results and any failures you personally saw; tell the agent what you verified before the disclosure is changed.
 
-See the [post-expiry retest](../evidence/g3/minifier-retest/README.md) and [current findings](../findings-register.md). The repository is public. The branch was unprotected when checked. Submission requires separate approval.
+See the [post-expiry retest](../evidence/g3/minifier-retest/README.md) and [current findings](../findings-register.md). The repository is public. Master now requires both GitHub Actions checks. See the [hosted failure, dependency fix and protection settings](../evidence/g5/js-yaml/README.md). Submission requires separate approval.

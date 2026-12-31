@@ -1,0 +1,22 @@
+{
+  "verifiedUTC": "2026-12-31T10:08:01.9637568+00:00",
+  "branch": "master",
+  "protected": true,
+  "head": "596ec85c00b9113bdb2091162da41d8af6ac31bc",
+  "settings": {
+    "admins": true,
+    "allow_deletions": false,
+    "allow_force_pushes": false,
+    "checks": [
+      {
+        "app_id": 15368,
+        "context": "checks"
+      },
+      {
+        "app_id": 15368,
+        "context": "release-gate"
+      }
+    ],
+    "strict": true
+  }
+}
